@@ -1,15 +1,63 @@
 body {
-  background-color: #fbc547;
-  color: #333;
-  font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Avenir", "Segoe UI", "Lucida Grande", "Helvetica Neue", "Helvetica", "Fira Sans", "Roboto", "Noto", "Droid Sans", "Cantarell", "Oxygen", "Ubuntu", "Franklin Gothic Medium", "Century Gothic", "Liberation Sans", sans-serif;
-  padding: 18vh 1rem;
+  background-color: white;
+  color: #1c2355;
+  font-family: "Kanit", -apple-system, BlinkMacSystemFont, "Avenir Next", "Avenir", "Segoe UI", "Lucida Grande", "Helvetica Neue", "Helvetica", "Fira Sans", "Roboto", "Noto", "Droid Sans", "Cantarell", "Oxygen", "Ubuntu", "Franklin Gothic Medium", "Century Gothic", "Liberation Sans", sans-serif; }
+
+h2, h3 {
+  font-weight: bold; }
+
+h2 {
+  font-size: 48px; }
+
+h3 {
+  font-size: 32px; }
+
+.loudcolor {
+  color: #ec644b; }
+
+div.hero {
+  background-color: #1c2355;
+  color: white;
+  /* redo-- 
+    To make this be flexible-widthed and centered:
+    Put content in an inner-container that has
+
+    max-width: 1088px;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    */
+  font-size: 24px;
+  padding-top: 180px;
+  padding-left: 200px;
+  padding-bottom: 150px; }
+  div.hero div.language-animation {
+    font-weight: bold;
+    font-size: 104px;
+    color: #ec644b;
+    margin-bottom: 50px; }
+  div.hero p {
+    margin-bottom: 15px; }
+
+div.main-content {
+  font-size: 24px;
+  padding-top: 200px;
+  padding-bottom: 200px; }
+  div.main-content p {
+    line-height: 1.66;
+    margin-bottom: 15px; }
+  div.main-content h3 {
+    margin-bottom: 25px; }
+  div.main-content div.content-wrap {
+    max-width: 840px;
+    margin: auto; }
+
+div.footer {
+  height: 150px;
+  background-color: #f5f7f7;
+  margin: auto;
   text-align: center; }
-
-a {
-  color: rgba(0, 0, 0, 0.7); }
-  a:focus, a:hover {
-    color: rgba(0, 0, 0, 0.6); }
-
-.middleman-logo {
-  margin-bottom: 1rem;
-  width: 10rem; }
+  div.footer div {
+    margin: auto; }

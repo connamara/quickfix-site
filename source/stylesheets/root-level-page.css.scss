@@ -1,0 +1,37 @@
+@import 'colors';
+
+div.root-level-header {
+    background-color: $hero-bg-color;
+    color: $hero-text-color;
+
+    div.content-wrap {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        padding-top: 33px;
+        padding-left: 75px;
+        padding-right: 75px;
+
+        div.logo {
+            padding-left: 0;
+        }
+
+        div.links {
+            padding-left: 300px;
+
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+
+            vertical-align: middle;
+
+            div.link {
+                margin: auto;
+                font-weight: bold;
+                padding-right: 80px;
+            }
+        }
+
+    }
+}
