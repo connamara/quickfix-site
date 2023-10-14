@@ -1,4 +1,6 @@
 @import 'colors';
+@import url('https://fonts.googleapis.com/css2?family=Kanit%3Awght%40300%3B500%3B600%3B700&#038;display=swap&#038;ver=1.0.0');
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans%3Awght%40400%3B700%3B800&#038;display=swap&#038;ver=1.0.0');
 
 body {
     background-color: $standard-bg-color;
@@ -9,7 +11,7 @@ body {
         "Franklin Gothic Medium", "Century Gothic", "Liberation Sans", sans-serif;
 }
 
-h2,h3 { font-weight: bold; }
+h2,h3 { font-weight: 600; }
 h2 { font-size: 48px; }
 h3 { font-size: 32px; }
 
@@ -21,23 +23,17 @@ div.hero {
     background-color: $hero-bg-color;
     color: $hero-text-color;
 
-    /* redo-- 
-    To make this be flexible-widthed and centered:
-    Put content in an inner-container that has
-
-    max-width: 1088px;
-    width: 100%;
-    padding-right: 15px;
-    padding-left: 15px;
-    margin-right: auto;
-    margin-left: auto;
-    */
-
-
+    div.hero-inner {
+        max-width: 1088px;
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
+        margin-right: auto;
+        margin-left: auto;
+    }
 
     font-size: 24px;
     padding-top: 180px;
-    padding-left: 200px;
     padding-bottom: 150px;
 
     div.language-animation {
@@ -47,24 +43,32 @@ div.hero {
         margin-bottom: 50px;
     }
 
-    p { margin-bottom: 15px; }
+    p {
+        margin-bottom: 15px;
+        font-family: "Nunito Sans", sans-serif
+    }
 }
 
-div.main-content {
+div.main {
     font-size: 24px;
-    padding-top: 200px;
+    padding-top: 255px;
     padding-bottom: 200px;
 
     p {
         line-height: 1.66;
         margin-bottom: 15px;
+        font-family: "Nunito Sans", sans-serif
     }
 
     h3 { margin-bottom: 25px; }
 
-    div.content-wrap {
-        max-width: 840px;
-        margin: auto;
+    div.main-inner {
+        max-width: 870px;
+        width: 100%;
+        padding-right: 15px;
+        padding-left: 15px;
+        margin-right: auto;
+        margin-left: auto;
     }
 }
 
