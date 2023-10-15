@@ -1,6 +1,8 @@
 @import 'colors';
 
-div.root-level-header {
+div.general-page-header {
+    position: fixed;
+
     background-color: $hero-bg-color;
     color: $hero-text-color;
 
@@ -29,6 +31,7 @@ div.root-level-header {
             div.link {
                 margin: auto;
                 padding-right: 80px;
+                font-weight: 500;
             }
         }
 

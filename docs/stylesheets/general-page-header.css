@@ -1,21 +1,22 @@
-div.root-level-header {
+div.general-page-header {
+  position: fixed;
   background-color: #1c2355;
   color: white; }
-  div.root-level-header div.content-wrap {
+  div.general-page-header div.content-wrap {
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start;
     padding-top: 33px;
     padding-left: 75px;
     padding-right: 75px; }
-    div.root-level-header div.content-wrap div.logo {
+    div.general-page-header div.content-wrap div.logo {
       padding-left: 0; }
-    div.root-level-header div.content-wrap div.links {
+    div.general-page-header div.content-wrap div.links {
       padding-left: 300px;
       display: flex;
       flex-wrap: nowrap;
       justify-content: center;
       vertical-align: middle; }
-      div.root-level-header div.content-wrap div.links div.link {
+      div.general-page-header div.content-wrap div.links div.link {
         margin: auto;
         padding-right: 80px; }
