@@ -1,14 +1,13 @@
 div.general-page-header {
   position: fixed;
+  width: 100%;
+  padding: 33px 75px 0 75px;
   background-color: #1c2355;
   color: white; }
   div.general-page-header div.content-wrap {
     display: flex;
     flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding-top: 33px;
-    padding-left: 75px;
-    padding-right: 75px; }
+    justify-content: flex-start; }
     div.general-page-header div.content-wrap div.logo {
       padding-left: 0; }
     div.general-page-header div.content-wrap div.links {
@@ -19,4 +18,5 @@ div.general-page-header {
       vertical-align: middle; }
       div.general-page-header div.content-wrap div.links div.link {
         margin: auto;
-        padding-right: 80px; }
+        padding-right: 80px;
+        font-weight: 500; }

@@ -2,6 +2,8 @@
 
 div.general-page-header {
     position: fixed;
+    width: 100%;
+    padding: 33px 75px 0 75px;
 
     background-color: $hero-bg-color;
     color: $hero-text-color;
@@ -10,10 +12,6 @@ div.general-page-header {
         display: flex;
         flex-wrap: nowrap;
         justify-content: flex-start;
-
-        padding-top: 33px;
-        padding-left: 75px;
-        padding-right: 75px;
 
         div.logo {
             padding-left: 0;
