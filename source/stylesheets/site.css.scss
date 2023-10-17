@@ -22,6 +22,8 @@ h3 { font-size: 32px; }
 }
 
 div.hero {
+    position: relative; // so inner elements can use position: fixed
+
     background-color: $hero-bg-color;
     color: $hero-text-color;
     font-size: 24px;
@@ -41,7 +43,7 @@ div.hero {
 
     div.bottom-image {
         position: absolute;
-        bottom: -4px;
+        bottom: -64px;
         right: 0;
     }
 
@@ -68,7 +70,7 @@ div.hero {
 
     a.click-to-down {
         position: absolute;
-        bottom: 90px;
+        bottom: 30px;
         margin-left: 6px;
     }
 }
@@ -97,11 +99,98 @@ div.main {
 }
 
 div.footer {
-    height: 150px;
     background-color: #f5f7f7;
-    margin: auto;
+    letter-spacing: 0.04px;
 
-    text-align: center;
+    padding: 45px 83px 55px 83px;
+    a {
+        text-decoration: none;
+        color: #2246b5;
+        //letter-spacing: 0.02em;
+        transition: 0.3s all;
+    }
+    a:hover {
+//        text-decoration: none;
+        color: $loud-text;
+    }
+    a:visited {
+        color: #2246b5;
+    }
  
-    div { margin: auto; }
+    div.site-info {
+
+        div.top-footer {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding-bottom: 33px;
+
+            border-bottom: 1px solid $hero-bg-color;
+
+            div.menu-container ul.menu {
+                font-size: 16;
+                font-weight: 500px;
+                padding-top: 17px;
+                line-height: 1;
+
+                li {
+                    list-style: none;
+                    display: inline-block;
+                    margin-right: 56px;
+                }
+            }
+
+            @media screen and (min-width: 1300px) {
+                div.menu-container ul.menu {
+                    padding-left: 105px;
+
+                    li {
+                        min-width: 60px;
+                    }
+                }
+            }
+
+            div.link-to-fixorg {
+                padding-top: 10px;
+                font-size: 20px;
+                font-weight: 600;
+
+                a { color: $loud-text; }
+            }
+        }
+
+        div.foot-copyright {
+            display: flex;
+            padding-top: 26px;
+            align-items: center;
+
+            div.privacy-policy {
+                padding-right: 50px;
+            }
+            div.copyright { 
+                flex-grow: 1;
+                font-weight: 300;
+            }
+        }
+
+        div.back-top-icon {
+            position: fixed;
+            right: 20px;
+            bottom: 95px;
+            width: 40px;
+            height: 40px;
+            background-color: $hero-bg-color;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1;
+
+            a {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(270deg);
+                line-height: 0;
+            }
+        }
+    }
 }

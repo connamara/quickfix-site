@@ -20,6 +20,7 @@ h3 {
   color: #ec644b; }
 
 div.hero {
+  position: relative;
   background-color: #1c2355;
   color: white;
   font-size: 24px;
@@ -34,7 +35,7 @@ div.hero {
     left: 0px; }
   div.hero div.bottom-image {
     position: absolute;
-    bottom: -4px;
+    bottom: -64px;
     right: 0; }
   div.hero div.hero-inner {
     max-width: 1088px;
@@ -53,7 +54,7 @@ div.hero {
     font-family: "Nunito Sans", sans-serif; }
   div.hero a.click-to-down {
     position: absolute;
-    bottom: 90px;
+    bottom: 30px;
     margin-left: 6px; }
 
 div.main {
@@ -75,9 +76,67 @@ div.main {
     margin-left: auto; }
 
 div.footer {
-  height: 150px;
   background-color: #f5f7f7;
-  margin: auto;
-  text-align: center; }
-  div.footer div {
-    margin: auto; }
+  letter-spacing: 0.04px;
+  padding: 45px 83px 55px 83px; }
+  div.footer a {
+    text-decoration: none;
+    color: #2246b5;
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all; }
+  div.footer a:hover {
+    color: #ec644b; }
+  div.footer a:visited {
+    color: #2246b5; }
+  div.footer div.site-info div.top-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 33px;
+    border-bottom: 1px solid #1c2355; }
+    div.footer div.site-info div.top-footer div.menu-container ul.menu {
+      font-size: 16;
+      font-weight: 500px;
+      padding-top: 17px;
+      line-height: 1; }
+      div.footer div.site-info div.top-footer div.menu-container ul.menu li {
+        list-style: none;
+        display: inline-block;
+        margin-right: 56px; }
+    @media screen and (min-width: 1300px) {
+      div.footer div.site-info div.top-footer div.menu-container ul.menu {
+        padding-left: 105px; }
+        div.footer div.site-info div.top-footer div.menu-container ul.menu li {
+          min-width: 60px; } }
+    div.footer div.site-info div.top-footer div.link-to-fixorg {
+      padding-top: 10px;
+      font-size: 20px;
+      font-weight: 600; }
+      div.footer div.site-info div.top-footer div.link-to-fixorg a {
+        color: #ec644b; }
+  div.footer div.site-info div.foot-copyright {
+    display: flex;
+    padding-top: 26px;
+    align-items: center; }
+    div.footer div.site-info div.foot-copyright div.privacy-policy {
+      padding-right: 50px; }
+    div.footer div.site-info div.foot-copyright div.copyright {
+      flex-grow: 1;
+      font-weight: 300; }
+  div.footer div.site-info div.back-top-icon {
+    position: fixed;
+    right: 20px;
+    bottom: 95px;
+    width: 40px;
+    height: 40px;
+    background-color: #1c2355;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1; }
+    div.footer div.site-info div.back-top-icon a {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      -webkit-transform: translate(-50%, -50%) rotate(270deg);
+              transform: translate(-50%, -50%) rotate(270deg);
+      line-height: 0; }
