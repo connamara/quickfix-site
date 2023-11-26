@@ -17,8 +17,9 @@ h2,h3 { font-weight: 600; line-height: 1.15 }
 h2 { font-size: 48px; }
 h3 { font-size: 32px; }
 
-.loudcolor {
+.loud {
     color: $loud-text;
+    font-weight: bold;
 }
 
 div.hero {

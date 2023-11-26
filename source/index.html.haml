@@ -10,10 +10,16 @@ layout: general-page
     %img{src: 'images/dot-banner.png'}
 
   %div.hero-inner
-    %div.language-animation /Lang
+
+    = javascript_include_tag 'lang-typer', relative: true
+
+    %div.language-animation
+      \/
+      %span#lang-typer(data-prog="n,C++,Go,J,Python,Ruby")>
+
     %p
       QuickFIX Engine implements the
-      %span.loudcolor FIX Protocol
+      %span.loud FIX Protocol
       for C++, .Net, Go and Java
       %br/
       QuickFIX is 100% free and open source with a liberal license.

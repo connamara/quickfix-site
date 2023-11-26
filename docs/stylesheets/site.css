@@ -16,8 +16,9 @@ h2 {
 h3 {
   font-size: 32px; }
 
-.loudcolor {
-  color: #ec644b; }
+.loud {
+  color: #ec644b;
+  font-weight: bold; }
 
 div.hero {
   position: relative;
