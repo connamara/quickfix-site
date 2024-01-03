@@ -27,12 +27,68 @@ div.general-page-header {
 
             vertical-align: middle;
 
+            font-weight: 500;
+            span.light { font-weight: 300; }
+
+            a {
+                text-decoration: none;
+                color: $hero-text-color;
+            }
+
             div.link {
                 margin: auto;
                 padding-right: 80px;
-                font-weight: 500;
+            }
+
+            div.link.versions {
+                img {
+                    transition: 0.3s all;
+                    margin-left: 8px;
+                    width: 12px;
+                    margin-bottom: 1px;
+                }
+            }
+
+            div.link.versions:hover {
+                img {
+                    //transform: rotate(180deg);
+                    transform: scaleY(-1);
+                }
+
+                .versions-popup {
+                    visibility: visible;
+                }
             }
         }
+    }
 
+    ul.versions-popup {
+        visibility: hidden;
+        transition: 0.3s all;
+
+        display: block;
+        padding: 13px 0;
+        border: 3px solid #2246b5;
+        background-color: $hero-bg-color;
+
+        position: absolute;
+        margin-left: -92px;
+
+        li {
+            width: 100%;
+
+            a {
+                display: block;
+                padding: 2px 22px;
+            }
+            a:hover {
+                background-color: $hero-bg-highlight;
+                color: $loud-text;
+            }
+        }
+    }
+
+    ul.versions-popup.toggle-on {
+        visibility: visible;
     }
 }

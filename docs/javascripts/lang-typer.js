@@ -23,7 +23,6 @@ function typeWriter() {
     pos++;
     setTimeout(typeWriter, speed - 100);
   } else {
-    // setTimeout(erase, speed+100);
     setTimeout(erase, speed + 1000);
   }
 }

@@ -16,8 +16,44 @@ div.general-page-header {
       display: flex;
       flex-wrap: nowrap;
       justify-content: center;
-      vertical-align: middle; }
+      vertical-align: middle;
+      font-weight: 500; }
+      div.general-page-header div.content-wrap div.links span.light {
+        font-weight: 300; }
+      div.general-page-header div.content-wrap div.links a {
+        text-decoration: none;
+        color: white; }
       div.general-page-header div.content-wrap div.links div.link {
         margin: auto;
-        padding-right: 80px;
-        font-weight: 500; }
+        padding-right: 80px; }
+      div.general-page-header div.content-wrap div.links div.link.versions img {
+        -webkit-transition: 0.3s all;
+        transition: 0.3s all;
+        margin-left: 8px;
+        width: 12px;
+        margin-bottom: 1px; }
+      div.general-page-header div.content-wrap div.links div.link.versions:hover img {
+        -webkit-transform: scaleY(-1);
+                transform: scaleY(-1); }
+      div.general-page-header div.content-wrap div.links div.link.versions:hover .versions-popup {
+        visibility: visible; }
+  div.general-page-header ul.versions-popup {
+    visibility: hidden;
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    display: block;
+    padding: 13px 0;
+    border: 3px solid #2246b5;
+    background-color: #1c2355;
+    position: absolute;
+    margin-left: -92px; }
+    div.general-page-header ul.versions-popup li {
+      width: 100%; }
+      div.general-page-header ul.versions-popup li a {
+        display: block;
+        padding: 2px 22px; }
+      div.general-page-header ul.versions-popup li a:hover {
+        background-color: #2246b5;
+        color: #ec644b; }
+  div.general-page-header ul.versions-popup.toggle-on {
+    visibility: visible; }

@@ -17,9 +17,28 @@
         %div.logo
           %img{src: 'images/logo-for-dark-bg.svg'}
         %div.links
-          %div.link Home
-          %div.link Versions - v
-          %div.link Get Help
+          %div.link
+            %a{href: '/'} Home
+          %div.link.versions
+            Versions
+            %img{src: 'images/coolicon.svg' }
+            %ul.versions-popup
+              %li
+                %a{href: '/c'}
+                  \/C++
+                  %span.light (Python, Ruby)
+              %li
+                %a{href: '/n'} /n
+              %li
+                %a{href: '/go'} /Go
+              %li
+                %a{href: '/j'} /J
+
+          %div.link
+            %a{href: '/get-help'} Get Help
+
+
+      
 
     = yield
 
