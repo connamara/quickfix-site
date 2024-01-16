@@ -40,6 +40,19 @@ div.general-page-header {
                 padding-right: 80px;
             }
 
+            div.link.underlined {
+                a {
+                    text-decoration-line: none;
+                    text-decoration-style: solid;
+                    text-underline-offset: 5px;
+                    text-decoration-color: $loud-text;
+                    text-decoration-thickness: 3px;
+                }
+                a:hover, a.active {
+                    text-decoration-line: underline;
+                }
+            }
+
             div.link.versions {
                 img {
                     transition: 0.3s all;

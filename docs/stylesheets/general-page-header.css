@@ -26,6 +26,18 @@ div.general-page-header {
       div.general-page-header div.content-wrap div.links div.link {
         margin: auto;
         padding-right: 80px; }
+      div.general-page-header div.content-wrap div.links div.link.underlined a {
+        -webkit-text-decoration-line: none;
+                text-decoration-line: none;
+        -webkit-text-decoration-style: solid;
+                text-decoration-style: solid;
+        text-underline-offset: 5px;
+        -webkit-text-decoration-color: #ec644b;
+                text-decoration-color: #ec644b;
+        text-decoration-thickness: 3px; }
+      div.general-page-header div.content-wrap div.links div.link.underlined a:hover, div.general-page-header div.content-wrap div.links div.link.underlined a.active {
+        -webkit-text-decoration-line: underline;
+                text-decoration-line: underline; }
       div.general-page-header div.content-wrap div.links div.link.versions img {
         -webkit-transition: 0.3s all;
         transition: 0.3s all;

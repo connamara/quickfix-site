@@ -7,7 +7,7 @@
 <link href="stylesheets/reset.css" rel="stylesheet" />
 <link href="stylesheets/site.css" rel="stylesheet" />
 <link href="stylesheets/general-page-header.css" rel="stylesheet" />
-<script src="javascripts/site.js"></script>
+<script src="javascripts/main.js"></script>
 </head>
 <body>
 <div class='general-page-header'>
@@ -16,8 +16,8 @@
 <img src='images/logo-for-dark-bg.svg'>
 </div>
 <div class='links'>
-<div class='link'>
-<a href='/'>Home</a>
+<div class='link underlined'>
+<a href='/' id='top-link-home'>Home</a>
 </div>
 <div class='link versions'>
 Versions
@@ -40,12 +40,18 @@ Versions
 </li>
 </ul>
 </div>
-<div class='link'>
-<a href='/get-help'>Get Help</a>
+<div class='link underlined'>
+<a href='/get-help' id='top-link-gethelp'>Get Help</a>
 </div>
 </div>
 </div>
 </div>
+<script>
+  ready(function() {
+    document.getElementById('top-link-home').classList.add('active')
+    //document.querySelector('#top-link-home').addClass('active')
+  });
+</script>
 <div class='hero'>
 <div class='left-image'>
 <img src='images/nine-dots.png'>
