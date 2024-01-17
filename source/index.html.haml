@@ -29,10 +29,18 @@ layout: general-page
       %br/
       QuickFIX is 100% free and open source with a liberal license.
 
-    %a#click-to-down{href: '#scroll-to-2'}
+    :javascript
+      function goToMain() {
+        document.getElementById('main').scrollIntoView({behavior: 'smooth'});
+      }
+      ready(function() {
+        document.getElementById('click-to-down').onclick = goToMain;
+      });
+      
+    %a#click-to-down{href: 'javascript:'}
       %img{src: 'images/arrow-down.svg'}>
 
-%div.main
+%div.main#main
   %div.main-inner
     %h3 About QuickFIX
     %p
