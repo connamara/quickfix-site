@@ -1,12 +1,13 @@
 @import 'colors';
 
 div.general-page-header {
+    transition: 0.3s all;
+
     position: fixed;
     z-index: 100;
     width: 100%;
     padding: 33px 75px 0 75px;
 
-    background-color: $hero-bg-color;
     color: $hero-text-color;
 
     div.content-wrap {
@@ -16,6 +17,7 @@ div.general-page-header {
 
         div.logo {
             padding-left: 0;
+            width: 173px;
         }
 
         div.links {
@@ -54,7 +56,7 @@ div.general-page-header {
             }
 
             div.link.versions {
-                img {
+                img { // the down arrow
                     transition: 0.3s all;
                     margin-left: 8px;
                     width: 12px;
@@ -63,7 +65,7 @@ div.general-page-header {
             }
 
             div.link.versions:hover {
-                img {
+                img { // the down arrow
                     //transform: rotate(180deg);
                     transform: scaleY(-1);
                 }
@@ -104,4 +106,11 @@ div.general-page-header {
     ul.versions-popup.toggle-on {
         visibility: visible;
     }
+}
+
+div.general-page-header.sticky {
+    background-color: $hero-bg-color;
+    padding-top: 8px;
+
+    div.logo img { width: 140px; }
 }

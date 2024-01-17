@@ -1,16 +1,18 @@
 div.general-page-header {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all;
   position: fixed;
   z-index: 100;
   width: 100%;
   padding: 33px 75px 0 75px;
-  background-color: #1c2355;
   color: white; }
   div.general-page-header div.content-wrap {
     display: flex;
     flex-wrap: nowrap;
     justify-content: flex-start; }
     div.general-page-header div.content-wrap div.logo {
-      padding-left: 0; }
+      padding-left: 0;
+      width: 173px; }
     div.general-page-header div.content-wrap div.links {
       padding-left: 300px;
       display: flex;
@@ -69,3 +71,9 @@ div.general-page-header {
         color: #ec644b; }
   div.general-page-header ul.versions-popup.toggle-on {
     visibility: visible; }
+
+div.general-page-header.sticky {
+  background-color: #1c2355;
+  padding-top: 8px; }
+  div.general-page-header.sticky div.logo img {
+    width: 140px; }
