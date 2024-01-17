@@ -8,19 +8,18 @@ function ready(fn) {
 
 var stickyHeader = {
   init: function() {
-    console.log("init!");
-    stickyHeader.$header = document.getElementById("page-header");
-    window.addEventListener("load", stickyHeader.runOnScroll);
-    window.addEventListener("scroll", stickyHeader.runOnScroll);
-    console.log("finished init!");
+    stickyHeader.$header = document.getElementById('page-header');
+    stickyHeader.$clickToTop = document.getElementById('click-to-top');
+    window.addEventListener('load', stickyHeader.runOnScroll);
+    window.addEventListener('scroll', stickyHeader.runOnScroll);
   },
   runOnScroll: function() {
     if (document.documentElement.scrollTop >= 50) {
-      console.log("sticky!");
-      stickyHeader.$header.classList.add("sticky");
+      stickyHeader.$header.classList.add('sticky');
+      stickyHeader.$clickToTop.classList.replace('hide', 'show');
     } else {
-      console.log("not!");
-      stickyHeader.$header.classList.remove("sticky");
+      stickyHeader.$header.classList.remove('sticky');
+      stickyHeader.$clickToTop.classList.replace('show', 'hide');
     }
   }
 };

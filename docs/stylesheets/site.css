@@ -53,7 +53,7 @@ div.hero {
     line-height: 1.15; }
   div.hero p {
     font-family: "Nunito Sans", sans-serif; }
-  div.hero a.click-to-down {
+  div.hero a#click-to-down {
     position: absolute;
     bottom: 30px;
     margin-left: 6px; }
@@ -124,7 +124,7 @@ div.footer {
     div.footer div.site-info div.foot-copyright div.copyright {
       flex-grow: 1;
       font-weight: 300; }
-  div.footer div.site-info div.back-top-icon {
+  div.footer div.site-info div#click-to-top {
     position: fixed;
     right: 20px;
     bottom: 95px;
@@ -134,10 +134,15 @@ div.footer {
     border-radius: 50%;
     cursor: pointer;
     z-index: 1; }
-    div.footer div.site-info div.back-top-icon a {
+    div.footer div.site-info div#click-to-top a {
       position: absolute;
       top: 50%;
       left: 50%;
       -webkit-transform: translate(-50%, -50%) rotate(270deg);
               transform: translate(-50%, -50%) rotate(270deg);
       line-height: 0; }
+  div.footer div.site-info div#click-to-top.show {
+    -webkit-transition: opacity 400ms;
+    transition: opacity 400ms; }
+  div.footer div.site-info div#click-to-top.hide {
+    opacity: 0; }

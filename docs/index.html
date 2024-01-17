@@ -71,7 +71,7 @@ for C++, .Net, Go and Java
 <br>
 QuickFIX is 100% free and open source with a liberal license.
 </p>
-<a class='click-to-down' href='#scroll-to-2'><img src='images/arrow-down.svg'></a>
+<a href='#scroll-to-2' id='click-to-down'><img src='images/arrow-down.svg'></a>
 </div>
 </div>
 <div class='main'>
@@ -140,8 +140,16 @@ fixtrading.org
 </a>
 </div>
 </div>
-<div class='back-top-icon'>
-<a href='#'>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href=''>
 <svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
 <path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
 </svg>

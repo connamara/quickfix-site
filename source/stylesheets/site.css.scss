@@ -69,7 +69,7 @@ div.hero {
         font-family: "Nunito Sans", sans-serif
     }
 
-    a.click-to-down {
+    a#click-to-down {
         position: absolute;
         bottom: 30px;
         margin-left: 6px;
@@ -174,7 +174,7 @@ div.footer {
             }
         }
 
-        div.back-top-icon {
+        div#click-to-top {
             position: fixed;
             right: 20px;
             bottom: 95px;
@@ -192,6 +192,12 @@ div.footer {
                 transform: translate(-50%, -50%) rotate(270deg);
                 line-height: 0;
             }
+        }
+        div#click-to-top.show {
+            transition: opacity 400ms;
+        }
+        div#click-to-top.hide {
+            opacity: 0;
         }
     }
 }
