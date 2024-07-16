@@ -6,29 +6,39 @@
 <title>QuickFIX Engine</title>
 <link href="stylesheets/reset.css" rel="stylesheet" />
 <link href="stylesheets/site.css" rel="stylesheet" />
-<link href="stylesheets/general-page-header.css" rel="stylesheet" />
 <script src="javascripts/main.js"></script>
 </head>
 <body>
-<div class='general-page-header' id='page-header'>
-<div class='content-wrap'>
-<div class='logo'>
-<a href='/'>
-<img src='images/logo-for-dark-bg.svg'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div>
+<div class='site-branding'>
+<a class='custom-logo-link' href='/'>
+<img alt='Connamara' class='custom-logo' height='71' src='images/logo-for-dark-bg.svg' width='173'>
 </a>
 </div>
-<div class='links'>
-<div class='link underlined'>
-<a href='/' id='top-link-home'>Home</a>
 </div>
-<div class='link versions'>
-Versions
-<img src='images/coolicon.svg'>
-<ul class='versions-popup'>
+<div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='menu-main-home-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level' id='top-link-home'>
+<a href='/'>Home</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label light'>Versions:</span>
+<ul class='sub-menu'>
 <li>
 <a href='/c'>
 /C++
-<span class='light'>(Python, Ruby)</span>
+<div class='lang-subtext'>(Python, Ruby)</div>
 </a>
 </li>
 <li>
@@ -41,13 +51,16 @@ Versions
 <a href='/j'>/J</a>
 </li>
 </ul>
+</li>
+<li class='menu-item top-level'>
+<a href='get-help/'>Get Help</a>
+</li>
+</ul>
 </div>
-<div class='link underlined'>
-<a href='/get-help' id='top-link-gethelp'>Get Help</a>
+</nav>
 </div>
 </div>
-</div>
-</div>
+</header>
 <script>
   ready(function() {
     document.getElementById('top-link-home').classList.add('active')
@@ -97,7 +110,6 @@ QuickFIX is a free and open source implementation of the FIX protocol.
 </div>
 </div>
 
-</body>
 <div class='footer'>
 <div class='site-info'>
 <div class='top-footer'>
@@ -170,4 +182,5 @@ FIX Engine Ltd &copy;
 </div>
 </div>
 
+</body>
 </html>

@@ -24,21 +24,21 @@ var stickyHeader = {
   }
 };
 
-var mainNavigation = {
+var mainNav = {
   init: function () {
-    this.$mainNavContainer = $('#site-navigation');
-    this.$menuToggler = $('.hamburger');
-    this.$body = $('body');
-    this.windowWidth = $(window).width();
-    this.$mainMenuContainer = this.$mainNavContainer.find('.menu-primary-container');
-    this.$mainMenu = this.$mainNavContainer.find('#primary-menu');
-    this.$menuToggler.on('click', this.toggleMenu.bind(this));
+    mainNav.$body = document.getElementsByTagName("body")[0];
+    mainNav.$menuToggler = document.getElementsByClassName("ham-wrap")[0];
+    mainNav.$menuToggler.addEventListener('click', mainNav.toggleMenu);
+    //mainNav.$mainNavContainer = $('#site-navigation');
+    //mainNav.windowWidth = $(window).width();
+    //mainNav.$mainMenuContainer = mainNav.$mainNavContainer.find('.menu-primary-container');
+    //mainNav.$mainMenu = mainNav.$mainNavContainer.find('#primary-menu');
+    //mainNav.$menuToggler.on('click', mainNav.toggleMenu.bind(mainNav));
   },
-  toggleMenu: function (e) {
-    e.preventDefault();
-    /* open hamburger */
-    this.$body.toggleClass('open-ham');
+  toggleMenu: function () {
+    mainNav.$body.classList.toggle('open-ham');
   }
 };
 
 ready(stickyHeader.init);
+ready(mainNav.init);
