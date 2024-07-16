@@ -139,7 +139,6 @@ body.open-ham nav {
       font-weight: 300;
       font-size: 20px; }
     nav a {
-      display: block;
       color: white;
       text-decoration: none; }
     nav ul#primary-menu {
@@ -153,6 +152,16 @@ body.open-ham nav {
         padding-bottom: 54px; }
       nav ul#primary-menu li.top-level {
         font-weight: 600; }
+        nav ul#primary-menu li.top-level a {
+          position: relative; }
+      nav ul#primary-menu li.top-level.active a::after {
+        position: absolute;
+        content: "" !important;
+        width: 100%;
+        bottom: -4px;
+        height: 3px;
+        background-color: #ec644b;
+        left: 0; }
       nav ul#primary-menu li.versions {
         position: relative;
         padding-bottom: 38px; }
@@ -180,7 +189,10 @@ body.open-ham nav {
           padding-bottom: 19px;
           font-weight: 500; }
         nav ul#primary-menu ul.sub-menu a {
-          line-height: 2; }
+          line-height: 2;
+          display: block;
+          -webkit-transition: 0.3s all;
+          transition: 0.3s all; }
         nav ul#primary-menu ul.sub-menu a:hover {
           color: #ec644b;
           background-color: #2246b5; }

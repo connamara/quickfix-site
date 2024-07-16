@@ -154,7 +154,6 @@ body.open-ham {
         }
     
         a {
-            display: block;
             color: $hero-text-color;
             text-decoration: none;
         }
@@ -170,9 +169,23 @@ body.open-ham {
                 margin-right: 0;
                 padding-bottom: 54px;
             }
-    
-    	li.top-level { font-weight: 600 }
-    
+
+            li.top-level {
+                font-weight: 600;
+
+                a { position: relative; }
+            }
+
+            li.top-level.active a::after {
+                position: absolute;
+                content: "" !important;
+                width: 100%;
+                bottom: -4px;
+                height: 3px;
+                background-color: $loud-text;
+                left: 0;
+            }
+
     
             li.versions {
                 position: relative;
@@ -204,11 +217,15 @@ body.open-ham {
                 border-style: solid;
     
                 li {
-                  padding-bottom: 19px;
-                  font-weight: 500;
+                    padding-bottom: 19px;
+                    font-weight: 500;
                 }
     
-                a { line-height: 2; }
+                a {
+                    line-height: 2;
+                    display: block;
+                    transition: 0.3s all;
+                }
     
                 a:hover {
                     color: $loud-text;
