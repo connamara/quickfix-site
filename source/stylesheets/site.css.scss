@@ -124,6 +124,21 @@ div.nav-hamburger {
     span:nth-child(2) { top: 7px; }
     span:nth-child(3) { top: 14px; }
 }
+body.open-ham div.nav-hamburger {
+        background-color: #203c98;
+        border-radius: 50%;
+
+        span:first-child {
+            -webkit-transform: translate(-2px, 7px) rotate(45deg);
+                    transform: translate(-2px, 7px) rotate(45deg);
+        }
+        span:nth-child(2) {
+            -webkit-transform: rotate(-45deg) translateY(0);
+                    transform: rotate(-45deg) translateY(0);
+        }
+        span:last-child { opacity: 0; }
+        .ham-wrap { width: 35px; }
+}
 @media (min-width: 992px) {
     .nav-hamburger { display: none; }
 }
