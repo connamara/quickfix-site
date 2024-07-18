@@ -264,6 +264,7 @@ body.open-ham {
 
 @media (min-width: 992px) {
     nav {
+        transition: 0.3s all;
 	position: absolute;
 	top: 20px;
         left: 425px;
@@ -350,6 +351,18 @@ body.open-ham {
                     }
 		}
             }
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    nav {
+        transition: 0.3s all;
+        top: 65px;
+        left: 40%;
+
+        li {
+            font-size: 16px;
         }
     }
 }
