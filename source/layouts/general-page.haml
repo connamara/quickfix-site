@@ -32,8 +32,11 @@
                 %li.menu-item.top-level#top-link-home
                   %a{href: '/'} Home
                 %li.menu-item.versions
-                  %span.version-label.light Versions:
-                  %ul.sub-menu
+                  %span.version-label#versions-sub-menu-toggler
+                    %span.version-label-inner
+                      Versions
+                      %img.versions-arrow
+                  %ul.sub-menu#versions-sub-menu
                     %li
                       %a{href: '/c'}
                         \/C++

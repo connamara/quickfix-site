@@ -31,8 +31,6 @@ header {
     z-index: 3;
     transition: 0.3s all;
 
-    .row { align-items: center; }
-
     .site-branding {
         a {
             transition: 0.3s all;
@@ -205,7 +203,11 @@ body.open-ham {
             li.versions {
                 position: relative;
                 padding-bottom: 38px;
-    
+
+                .version-label {
+                    font-weight: 300;
+                    font-size: 20px;
+                }
                 .version-label:before, .version-label:after {
                     content: "";
                     position: absolute;
@@ -220,6 +222,7 @@ body.open-ham {
                 .version-label:after {
                     left: 0;
                 }
+                .version-label-inner:after { content: ":"; }
             }
     
             ul.sub-menu {
@@ -257,6 +260,81 @@ body.open-ham {
         }
     }
 }
+
+
+@media (min-width: 992px) {
+    nav {
+	position: absolute;
+	top: 20px;
+        left: 425px;
+
+        a {
+            text-decoration: none;
+            color: $hero-text-color;
+        }
+
+        li {
+            font-size: 14px;
+            font-weight: 500;
+            color: $hero-text-color;
+            margin-right: 83px;
+        }
+
+        img.versions-arrow {
+            margin-left: 8px;
+            content: url('../images/versions-arrow.svg');
+            transition: 0.3s all;
+        }
+
+        ul#primary-menu.open-versions-sub-menu {
+            li.versions:hover img.versions-arrow {
+                transform: scaleY(-1);
+            }
+
+            li.versions ul.sub-menu {
+                visibility: visible;
+            }
+        }
+
+        ul#primary-menu {
+            display: flex;
+            flex-direction: row;
+
+            li.versions {
+                cursor: pointer;
+
+                ul.sub-menu {
+                    visibility: hidden;
+                    position: absolute;
+
+                    display: block;
+                    width: 200px;
+                    padding: 13px 0;
+                    border: 3px solid $hero-bg-highlight;
+                    margin-left: -70px;
+                    margin-top: 10px;
+
+                    li { width: 100%; }
+
+                    a {
+                        display: block;
+                        padding: 3px 0 3px 20px;
+                    }
+                    a:hover {
+                        color: $loud-text;
+                        background-color: $hero-bg-highlight;
+                    }
+
+		    div.lang-subtext {
+                        display: inline;
+                        font-weight: 300;
+                    }
+		}
+            }
+        }
+    }
+}
+
 
 /*
 @media (max-width: 991px) {
