@@ -221,6 +221,8 @@ body.open-ham nav {
 
 @media (min-width: 992px) {
   nav {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
     position: absolute;
     top: 20px;
     left: 425px; }
@@ -237,11 +239,6 @@ body.open-ham nav {
       content: url("../images/versions-arrow.svg");
       -webkit-transition: 0.3s all;
       transition: 0.3s all; }
-    nav ul#primary-menu.open-versions-sub-menu li.versions:hover img.versions-arrow {
-      -webkit-transform: scaleY(-1);
-              transform: scaleY(-1); }
-    nav ul#primary-menu.open-versions-sub-menu li.versions ul.sub-menu {
-      visibility: visible; }
     nav ul#primary-menu {
       display: flex;
       flex-direction: row; }
@@ -260,7 +257,8 @@ body.open-ham nav {
       nav ul#primary-menu li.menu-item.top-level a:hover:after {
         width: 100%; }
       nav ul#primary-menu li.versions {
-        cursor: pointer; }
+        cursor: pointer;
+        height: 40px; }
         nav ul#primary-menu li.versions ul.sub-menu {
           visibility: hidden;
           position: absolute;
@@ -280,7 +278,21 @@ body.open-ham nav {
             background-color: #2246b5; }
           nav ul#primary-menu li.versions ul.sub-menu div.lang-subtext {
             display: inline;
-            font-weight: 300; } }
+            font-weight: 300; }
+      nav ul#primary-menu li.versions:hover img.versions-arrow {
+        -webkit-transform: scaleY(-1);
+                transform: scaleY(-1); }
+      nav ul#primary-menu li.versions:hover ul.sub-menu {
+        visibility: visible; } }
+
+@media (min-width: 1200px) {
+  nav {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    top: 62px;
+    left: 40%; }
+    nav li {
+      font-size: 16px; } }
 
 /*
 @media (max-width: 991px) {

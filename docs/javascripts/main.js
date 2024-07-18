@@ -39,15 +39,3 @@ var hamburgerNav = {
 ready(hamburgerNav.init);
 
 
-var versionsToggle = {
-  init: function() {
-    versionsToggle.$primaryMenu = document.getElementById('primary-menu');
-    versionsToggle.$submenuToggler = document.getElementById('versions-sub-menu-toggler');
-    versionsToggle.$submenuToggler.addEventListener('click', versionsToggle.toggleIt);
-  },
-  toggleIt: function () {
-    versionsToggle.$primaryMenu.classList.toggle('open-versions-sub-menu');
-  }
-}
-ready(versionsToggle.init);
-

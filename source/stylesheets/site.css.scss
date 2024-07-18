@@ -146,7 +146,7 @@ body.open-ham {
     nav { left: 0%; }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 991px) { // mobile/narrow views
     nav {
         position: fixed;
         left: 100%;
@@ -287,16 +287,6 @@ body.open-ham {
             transition: 0.3s all;
         }
 
-        ul#primary-menu.open-versions-sub-menu {
-            li.versions:hover img.versions-arrow {
-                transform: scaleY(-1);
-            }
-
-            li.versions ul.sub-menu {
-                visibility: visible;
-            }
-        }
-
         ul#primary-menu {
             display: flex;
             flex-direction: row;
@@ -322,6 +312,10 @@ body.open-ham {
 
             li.versions {
                 cursor: pointer;
+
+                // This height eliminates the gap between the Versions box
+                //   and the ul.submenu, so the mouse-hover doesn't break
+                height: 40px;
 
                 ul.sub-menu {
                     visibility: hidden;
@@ -351,6 +345,16 @@ body.open-ham {
                     }
 		}
             }
+
+            li.versions:hover {
+                img.versions-arrow {
+                    transform: scaleY(-1);
+                }
+
+                ul.sub-menu {
+                    visibility: visible;
+                }
+            }
         }
     }
 }
@@ -358,7 +362,7 @@ body.open-ham {
 @media (min-width: 1200px) {
     nav {
         transition: 0.3s all;
-        top: 65px;
+        top: 62px;
         left: 40%;
 
         li {
