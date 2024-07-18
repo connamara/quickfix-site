@@ -23,22 +23,31 @@ var stickyHeader = {
     }
   }
 };
+ready(stickyHeader.init);
 
-var mainNav = {
-  init: function () {
-    mainNav.$body = document.getElementsByTagName("body")[0];
-    mainNav.$menuToggler = document.getElementsByClassName("ham-wrap")[0];
-    mainNav.$menuToggler.addEventListener('click', mainNav.toggleMenu);
-    //mainNav.$mainNavContainer = $('#site-navigation');
-    //mainNav.windowWidth = $(window).width();
-    //mainNav.$mainMenuContainer = mainNav.$mainNavContainer.find('.menu-primary-container');
-    //mainNav.$mainMenu = mainNav.$mainNavContainer.find('#primary-menu');
-    //mainNav.$menuToggler.on('click', mainNav.toggleMenu.bind(mainNav));
+
+var hamburgerNav = {
+  init: function() {
+    hamburgerNav.$body = document.getElementsByTagName("body")[0];
+    hamburgerNav.$menuToggler = document.getElementsByClassName("ham-wrap")[0];
+    hamburgerNav.$menuToggler.addEventListener('click', hamburgerNav.toggleMenu);
   },
-  toggleMenu: function () {
-    mainNav.$body.classList.toggle('open-ham');
+  toggleMenu: function() {
+    hamburgerNav.$body.classList.toggle('open-ham');
   }
 };
+ready(hamburgerNav.init);
 
-ready(stickyHeader.init);
-ready(mainNav.init);
+
+var versionsToggle = {
+  init: function() {
+    versionsToggle.$primaryMenu = document.getElementById('primary-menu');
+    versionsToggle.$submenuToggler = document.getElementById('versions-sub-menu-toggler');
+    versionsToggle.$submenuToggler.addEventListener('click', versionsToggle.toggleIt);
+  },
+  toggleIt: function () {
+    versionsToggle.$primaryMenu.classList.toggle('open-versions-sub-menu');
+  }
+}
+ready(versionsToggle.init);
+
