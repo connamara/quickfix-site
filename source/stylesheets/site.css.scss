@@ -189,7 +189,7 @@ body.open-ham {
                 a { position: relative; }
             }
 
-            li.top-level.active a::after {
+            li.top-level.active a:after {
                 position: absolute;
                 content: "" !important;
                 width: 100%;
@@ -299,6 +299,25 @@ body.open-ham {
         ul#primary-menu {
             display: flex;
             flex-direction: row;
+
+            li.menu-item.top-level a {
+                position: relative;
+            }
+
+            li.menu-item.top-level a:after {
+                position: absolute;
+                content: "" !important;
+                width: 0;
+                bottom: -4px;
+                height: 3px;
+                background-color: $loud-text;
+                left: 0;
+                transition: 0.3s all;
+            }
+
+            li.menu-item.top-level a:hover:after {
+                width: 100%;
+            }
 
             li.versions {
                 cursor: pointer;
