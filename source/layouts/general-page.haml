@@ -22,7 +22,8 @@
         %div
           %div.site-branding
             %a.custom-logo-link{href: '/'}
-              %img.custom-logo{src: 'images/logo-for-dark-bg.svg', alt: 'Connamara', width: 173, height: 71} 
+              =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
+              -#%img.custom-logo{src: 'images/logo-for-dark-bg.svg', alt: 'Connamara', width: 173, height: 71} 
   
         %div
           %nav#site-navigation.site-navigation
@@ -48,7 +49,7 @@
                     %li
                       %a{href: '/j'} /J
   
-                %li.menu-item.top-level
+                %li.menu-item.top-level#top-link-get-help
                   %a{href: 'get-help/'} Get Help
 
 

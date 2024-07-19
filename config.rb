@@ -1,8 +1,9 @@
 # Activate and configure extensions
 # https://middlemanapp.com/advanced/configuration/#configuring-extensions
 
-# for easy gh-pages config
-set :build_dir, 'docs'
+set :build_dir, 'docs' # must use 'docs' for github-pages
+
+set :image_dir, 'images'
 
 activate :autoprefixer do |prefix|
   prefix.browsers = "last 2 versions"

@@ -8,15 +8,19 @@ layout: general-page
     document.getElementById('top-link-home').classList.add('active')
   });
 
+
+
 %div.hero
   %div.left-image
-    %img{src: 'images/nine-dots.png'}
+    =image_tag 'images/nine-dots.png'
   %div.bottom-image
-    %img{src: 'images/dot-banner.png'}
+    =image_tag 'images/dot-banner.png'
 
   %div.hero-inner
 
     = javascript_include_tag 'lang-typer', relative: true
+
+    %p (TODO - this page is still a wip)
 
     %div.language-animation
       \/
@@ -38,7 +42,7 @@ layout: general-page
       });
       
     %a#click-to-down{href: 'javascript:'}
-      %img{src: 'images/arrow-down.svg'}>
+      =image_tag 'images/arrow-down.svg'
 
 %div.main#main
   %div.main-inner
