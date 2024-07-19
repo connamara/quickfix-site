@@ -147,11 +147,12 @@ body.open-ham div.nav-hamburger {
 }
 
 
-body.open-ham {
-    nav { left: 0%; }
-}
 
 @media (max-width: 991px) { // mobile/narrow views
+    body.open-ham {
+        nav { left: 0%; }
+    }
+
     nav {
         position: fixed;
         left: 100%;
