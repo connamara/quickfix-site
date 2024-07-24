@@ -134,8 +134,10 @@ body.open-ham div.nav-hamburger {
     display: none; } }
 
 @media (max-width: 991px) {
-  body.open-ham nav {
-    left: 0%; }
+  body.open-ham {
+    overflow: hidden; }
+    body.open-ham nav {
+      left: 0%; }
   nav {
     position: fixed;
     left: 100%;
@@ -149,6 +151,9 @@ body.open-ham div.nav-hamburger {
     overflow-y: auto;
     color: white;
     font-size: 24px; }
+    nav div.primary-menu-container {
+      min-height: 800px;
+      overflow-y: auto; }
     nav .light {
       font-weight: 300;
       font-size: 20px; }
@@ -219,7 +224,9 @@ body.open-ham div.nav-hamburger {
           margin-top: -5px;
           font-weight: 300;
           font-size: 20px;
-          color: white; } }
+          color: white; }
+  body.language-page.open-ham li.versions .version-label:before, body.language-page.open-ham li.versions .version-label:after {
+    width: 44px !important; } }
 
 @media (min-width: 992px) {
   nav {

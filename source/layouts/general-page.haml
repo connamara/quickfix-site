@@ -9,7 +9,7 @@
     = stylesheet_link_tag 'site', relative: true
     = javascript_include_tag 'main', relative: true
 
-  %body
+  %body.general-page
 
     %header#header
       %div.nav-hamburger
@@ -23,7 +23,6 @@
           %div.site-branding
             %a.custom-logo-link{href: '/'}
               =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
-              -#%img.custom-logo{src: 'images/logo-for-dark-bg.svg', alt: 'Connamara', width: 173, height: 71} 
   
         %div
           %nav#site-navigation.site-navigation

@@ -151,6 +151,7 @@ body.open-ham div.nav-hamburger {
 @media (max-width: 991px) { // mobile/narrow views
     body.open-ham {
         nav { left: 0%; }
+        overflow: hidden;
     }
 
     nav {
@@ -166,6 +167,11 @@ body.open-ham div.nav-hamburger {
     
         color: $hero-text-color;
         font-size: 24px;
+
+        div.primary-menu-container {
+            min-height: 800px;
+            overflow-y: auto;
+        }
     
         .light {
             font-weight: 300;
@@ -262,6 +268,14 @@ body.open-ham div.nav-hamburger {
                     font-size: 20px;
                     color: $hero-text-color;
                 }
+            }
+        }
+    }
+
+    body.language-page.open-ham {
+        li.versions {
+            .version-label:before, .version-label:after {
+                width: 44px !important;
             }
         }
     }

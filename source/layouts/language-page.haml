@@ -1,0 +1,66 @@
+<!doctype html>
+%html
+  %head
+    %meta{charset: 'utf-8'}
+    %meta{name: 'viewport', content: 'width=device-width, initial-scale=1, shrink-to-fit=no'}
+    %title= current_page.data.title || 'QuickFIX Engine'
+    = stylesheet_link_tag 'reset', relative: true
+    = stylesheet_link_tag 'site', relative: true
+    = javascript_include_tag 'main', relative: true
+
+  - lang = current_page.url.match(/^\/(\w+)/)[0]
+  - isDoc = current_page.url.include?('documentation')
+  - isDownload = current_page.url.include?('download')
+  - isSupport = current_page.url.include?('support')
+  - isAbout = !(isDoc || isDownload || isSupport)
+
+  %body.language-page
+
+    %header#header
+      %div.nav-hamburger
+        %div.ham-wrap
+          %span
+          %span
+          %span
+  
+      %div.row
+        %div
+          %div.site-branding
+            %a.custom-logo-link{href: '/'}
+              =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
+          %div.slash /
+          %div.lang current_page.data.language || "??"
+  
+        %div
+          %nav#site-navigation.site-navigation
+            %div.primary-menu-container
+              %ul#primary-menu
+  
+                %li.menu-item.top-level#top-link-about{class: isAbout && 'active'}
+                  %a{href: '/'} About
+                %li.menu-item.top-level#top-link-documentation{class: isDoc && 'active'}
+                  %a{href: '/'} Documentation
+                %li.menu-item.top-level#top-link-download{class: isDownload && 'active'}
+                  %a{href: '/'} Download
+                %li.menu-item.top-level#top-link-support{class: isSupport && 'active'}
+                  %a{href: '/'} Support
+                %li.menu-item.versions
+                  %span.version-label#versions-sub-menu-toggler
+                    %span.version-label-inner Other versions
+                    %span
+                      %img.versions-arrow
+                  %ul.sub-menu#versions-sub-menu
+                    %li
+                      %a{href: '/c', class: lang=='c' && 'active'}
+                        \/C++
+                        %div.lang-subtext (Python, Ruby)
+                    %li
+                      %a{href: '/n', class: lang=='n' && 'active'} /n
+                    %li
+                      %a{href: '/go', class: lang=='go' && 'active'} /Go
+                    %li
+                      %a{href: '/j', class: lang=='j' && 'active'} /J
+
+    = yield
+
+    = partial(:'partials/footer')
