@@ -28,8 +28,8 @@
           %div.site-branding
             %a.custom-logo-link{href: '/'}
               =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
-          %div.slash /
-          %div.lang current_page.data.language || "??"
+              -#%span.slash /
+              -#%span.lang= current_page.data.language || "??"
   
         %div
           %nav#site-navigation.site-navigation
@@ -37,13 +37,13 @@
               %ul#primary-menu
   
                 %li.menu-item.top-level#top-link-about{class: isAbout && 'active'}
-                  %a{href: '/'} About
+                  %a{href: ''} About
                 %li.menu-item.top-level#top-link-documentation{class: isDoc && 'active'}
-                  %a{href: '/'} Documentation
+                  %a{href: '/documentation'} Documentation
                 %li.menu-item.top-level#top-link-download{class: isDownload && 'active'}
-                  %a{href: '/'} Download
+                  %a{href: 'download'} Download
                 %li.menu-item.top-level#top-link-support{class: isSupport && 'active'}
-                  %a{href: '/'} Support
+                  %a{href: 'support'} Support
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
                     %span.version-label-inner Other versions
@@ -60,6 +60,10 @@
                       %a{href: '/go', class: lang=='go' && 'active'} /Go
                     %li
                       %a{href: '/j', class: lang=='j' && 'active'} /J
+
+                -# This will never be active, because that page uses the general-page template
+                %li.menu-item.top-level#top-link-get-help
+                  %a{href: '/get-help'} Get Help
 
     = yield
 

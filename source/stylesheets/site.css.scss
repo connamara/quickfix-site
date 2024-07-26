@@ -40,6 +40,7 @@ header {
         a {
             transition: 0.3s all;
             display: inline-block;
+            color: white;
         }
         img {
             height: auto;
@@ -272,10 +273,38 @@ body.open-ham div.nav-hamburger {
         }
     }
 
-    body.language-page.open-ham {
-        li.versions {
-            .version-label:before, .version-label:after {
-                width: 44px !important;
+    body.language-page.open-ham header#header div.row div nav.site-navigation {
+        background-color: $hero-bg-highlight;
+
+        div.primary-menu-container {
+            background-color: $hero-bg-color;
+
+            ul#primary-menu {
+                max-width: 100%;
+                min-height: 940px;
+
+                li.menu-item.top-level {
+                    width: 100%;
+                    background-color: $hero-bg-highlight;
+                }
+
+                li.versions {
+                    max-width: 260px;
+                    margin-top: 40px;
+                    margin-left: auto;
+                    margin-right: auto;
+
+                    .version-label:before, .version-label:after {
+                        width: 44px !important;
+                    }
+                }
+
+
+                li.menu-item.top-level#top-link-get-help {
+                    background-color: $hero-bg-color;
+                    padding-top: 20px;
+                    flex-grow: 1;
+                }
             }
         }
     }
@@ -285,8 +314,8 @@ body.open-ham div.nav-hamburger {
 @media (min-width: 992px) {
     nav {
         transition: 0.3s all;
-	position: absolute;
-	top: 20px;
+        position: absolute;
+        top: 20px;
         left: 425px;
 
         a {
@@ -359,11 +388,11 @@ body.open-ham div.nav-hamburger {
                         background-color: $hero-bg-highlight;
                     }
 
-		    div.lang-subtext {
+                    div.lang-subtext {
                         display: inline;
                         font-weight: 300;
                     }
-		}
+                }
             }
 
             li.versions:hover {
