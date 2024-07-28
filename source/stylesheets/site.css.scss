@@ -1,6 +1,8 @@
 @import 'colors';
 @import url('https://fonts.googleapis.com/css2?family=Kanit%3Awght%40300%3B500%3B600%3B700&#038;display=swap&#038;ver=1.0.0');
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans%3Awght%40400%3B700%3B800&#038;display=swap&#038;ver=1.0.0');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&#038;display=swap&#038;ver=1.0.0');
+@import url('https://fonts.googleapis.com/css2?family=Lobster+Two%3Awght%40700&#038;display=swap&#038;ver=1.0.0');
 
 body {
     background-color: $standard-bg-color;
@@ -37,27 +39,63 @@ header {
     transition: 0.3s all;
 
     .site-branding {
+        color: white;
         a {
             transition: 0.3s all;
             display: inline-block;
-            color: white;
+            text-decoration: none;
         }
         img {
+            transition: 0.3s all;
             height: auto;
             max-width: 100%;
+        }
+        span.slash {
+            transition: 0.3s all;
+            font-family: "Lobster", cursive;
+            vertical-align: text-bottom;
+            position: relative;
+        }
+        span.lang {
+            transition: 0.3s all;
+            font-family: "Lobster Two", cursive;
+            font-style: italic;
+            vertical-align: text-bottom;
+            position: relative;
         }
     }
 
     @media (max-width: 991px) {
-        .site-branding a {
+        .site-branding {
             position: relative;
             z-index: 9;
+        }
+        img {
             width: 173px;
+        }
+        span.slash {
+            font-size: 49px;
+            top: -3px;
+        }
+        span.lang {
+            font-size: 46px;
+            top: 2px;
+            left: -2px;
+            font-weight: 700;
         }
     }
     @media (max-width: 767px) {
-        .site-branding a {
+        img {
             width: 117px;
+        }
+        span.slash {
+            font-size: 32px;
+            top: -3px;
+        }
+        span.lang {
+            font-size: 32px;
+            top: 2px;
+            left: -2px;
         }
     }
 }
@@ -96,7 +134,7 @@ header.sticky { background-color: $hero-bg-color; }
 div.nav-hamburger {
     position: absolute;
     right: 0;
-    z-index: 2;
+    z-index: 50;
     width: 45px;
     height: 45px;
     right: 15px;
