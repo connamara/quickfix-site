@@ -40,28 +40,16 @@ header {
 
     .site-branding {
         color: white;
-        a {
-            transition: 0.3s all;
-            display: inline-block;
-            text-decoration: none;
-        }
         img {
             transition: 0.3s all;
             height: auto;
             max-width: 100%;
         }
-        span.slash {
-            transition: 0.3s all;
-            font-family: "Lobster", cursive;
-            vertical-align: text-bottom;
-            position: relative;
-        }
-        span.lang {
-            transition: 0.3s all;
-            font-family: "Lobster Two", cursive;
-            font-style: italic;
-            vertical-align: text-bottom;
-            position: relative;
+    }
+
+    @media (max-width: 767px) {
+        img {
+            width: 117px;
         }
     }
 
@@ -72,30 +60,6 @@ header {
         }
         img {
             width: 173px;
-        }
-        span.slash {
-            font-size: 49px;
-            top: -3px;
-        }
-        span.lang {
-            font-size: 46px;
-            top: 2px;
-            left: -2px;
-            font-weight: 700;
-        }
-    }
-    @media (max-width: 767px) {
-        img {
-            width: 117px;
-        }
-        span.slash {
-            font-size: 32px;
-            top: -3px;
-        }
-        span.lang {
-            font-size: 32px;
-            top: 2px;
-            left: -2px;
         }
     }
 }
@@ -129,6 +93,71 @@ header.sticky { background-color: $hero-bg-color; }
 }
 
 
+body.language-page {
+    header {
+        .site-branding {
+            a {
+                transition: 0.3s all;
+                display: inline-block;
+                text-decoration: none;
+            }
+            span.slash {
+                transition: 0.3s all;
+                font-family: "Lobster", cursive;
+                vertical-align: text-bottom;
+                position: relative;
+            }
+            span.lang {
+                transition: 0.3s all;
+                font-family: "Lobster Two", cursive;
+                font-style: italic;
+                vertical-align: text-bottom;
+                position: relative;
+            }
+        }
+
+        @media (max-width: 767px) {
+            span.slash {
+                font-size: 32px;
+                top: -3px;
+            }
+            span.lang {
+                font-size: 32px;
+                top: 2px;
+                left: -2px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            span.slash {
+                font-size: 49px;
+                top: -3px;
+            }
+            span.lang {
+                font-size: 46px;
+                top: 2px;
+                left: -2px;
+                font-weight: 700;
+            }
+        }
+
+        @media (min-width: 992px) {
+            span.slash {
+                font-size: 49px;
+                top: -3px;
+            }
+            span.lang {
+                font-size: 46px;
+                top: 2px;
+                left: -2px;
+                font-weight: 700;
+                background-color: $lang-menu-bg-color;
+            }
+
+            ul#primary-menu { background-color: $lang-menu-bg-color; }
+        }
+    }
+}
 
 
 div.nav-hamburger {
