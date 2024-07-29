@@ -6,7 +6,7 @@ function ready(fn) {
   }
 }
 
-/*
+
 var stickyHeader = {
   init: function() {
     stickyHeader.$header = document.getElementById('header');
@@ -25,7 +25,6 @@ var stickyHeader = {
   }
 };
 ready(stickyHeader.init);
-*/
 
 
 var hamburgerNav = {
