@@ -297,6 +297,25 @@ body {
         nav {
             margin-top: 16px;
 
+            div.primary-menu-container {
+                height: 100%;
+                padding-left: 20%;
+
+                ul#primary-menu {
+                    height: 100%;
+
+                    li.menu-item > a, .version-label {
+                        margin-left: 50px;
+                        margin-right: 50px;
+                        display: inline-block;
+                        margin-top: 15px;
+                    }
+
+                    ul.sub-menu {
+                        margin-left: -50px !important;
+                    }
+                }
+            }
         }
     }
 
