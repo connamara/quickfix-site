@@ -39,11 +39,15 @@
           %div.site-branding
             %a.custom-logo-link{href: '/'}
               =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
-            %span.slash /
-            %span.lang= pretty_lang
+            %div.lang-version.mobile
+              %span.slash /
+              %span.lang= pretty_lang
   
-        %div
           %nav#site-navigation.site-navigation
+            %div.lang-version.browser
+              %span.slash /
+              %span.lang= pretty_lang
+
             %div.primary-menu-container
               %ul#primary-menu
   

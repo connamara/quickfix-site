@@ -108,7 +108,24 @@ header.sticky { background-color: $hero-bg-color; }
 body.language-page {
     header {
         div.site-branding {
-border: solid 1px cyan;
+            display: inline-block;
+        }
+
+        .lang-version.mobile {
+             @media(min-width: 992px) {
+                 display: none;
+             }
+        }
+
+        .lang-version.browser {
+             @media(max-width: 991px) {
+                 display: none;
+             }
+        }
+
+        div.lang-version {
+            display: inline-block;
+            color: $hero-text-color;
 
             a {
                 transition: 0.3s all;
@@ -116,7 +133,7 @@ border: solid 1px cyan;
                 text-decoration: none;
             }
             span {
-border: solid 1px magenta;
+                                         border: solid 1px magenta;
                 transition: 0.3s all;
                 position: relative;
             }
@@ -128,48 +145,64 @@ border: solid 1px magenta;
                 font-family: "Lobster Two", cursive;
                 font-style: italic;
             }
+
+            @media (min-width: 992px) {
+                span.slash {
+                    font-size: 49px;
+                    top: -3px;
+                }
+                span.lang {
+                    font-size: 46px;
+                    top: 2px;
+                    left: -2px;
+                    font-weight: 700;
+                    background-color: $lang-menu-bg-color;
+                }
+
+            }
+
+            @media (max-width: 991px) {
+                span.slash {
+                    font-size: 49px;
+                    top: -18px;
+                }
+                span.lang {
+                    font-size: 46px;
+                    top: -12px;
+                    left: -2px;
+                    font-weight: 700;
+                }
+            }
+
+            @media (max-width: 767px) {
+                span.slash {
+                    font-size: 32px;
+                    top: -12px;
+                }
+                span.lang {
+                    font-size: 32px;
+                    top: -8px;
+                    left: -8px;
+                }
+            }
         }
 
-        @media (min-width: 992px) {
-            span.slash {
-                font-size: 49px;
-                top: -3px;
-            }
-            span.lang {
-                font-size: 46px;
-                top: 2px;
-                left: -2px;
-                font-weight: 700;
-                background-color: $lang-menu-bg-color;
-            }
+        nav {
+            display: inline-block;
+            position: static;
 
-            ul#primary-menu { background-color: $lang-menu-bg-color; }
-        }
+            @media (min-width: 992px) {
+                div.primary-menu-container {
+                    display: inline-block;
 
-        @media (max-width: 991px) {
-            span.slash {
-                font-size: 49px;
-                top: -3px;
-            }
-            span.lang {
-                font-size: 46px;
-                top: 2px;
-                left: -2px;
-                font-weight: 700;
+                    .menu-item { margin-right: 0; }
+                    
+                }
             }
         }
 
-        @media (max-width: 767px) {
-            span.slash {
-                font-size: 32px;
-                top: -12px;
-            }
-            span.lang {
-                font-size: 32px;
-                top: 2px;
-                left: -8px;
-            }
-        }
+        ul#primary-menu { background-color: $lang-menu-bg-color; }
+
     }
 }
 
