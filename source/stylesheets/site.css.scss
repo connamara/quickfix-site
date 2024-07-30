@@ -345,13 +345,15 @@ body {
                 ul#primary-menu {
                     height: 100%;
 
-                    li.menu-item {
-                        padding-left: 35px;
+                    li.menu-item { padding-left: 35px; }
+                    li.menu-item > a, .version-label {
+                        display: inline-block;
+                        margin-top: 15px;
+                    }
 
-                        a, .version-label {
-                            display: inline-block;
-                            margin-top: 15px;
-                        }
+                    li.menu-item.versions {
+                        padding-left: 10px;
+                        margin-left: 25px;
                     }
 
                     li#top-link-support {
@@ -423,13 +425,14 @@ body {
 
                 // This height eliminates the gap between the Versions box
                 //   and the ul.submenu, so the mouse-hover doesn't break
-                height: 40px;
+                height: 60px;
 
                 ul.sub-menu {
                     visibility: hidden;
                     position: absolute;
 
                     display: block;
+                    background-color: $hero-bg-color;
                     width: 200px;
                     padding: 13px 0;
                     border: 3px solid $hero-bg-highlight;
