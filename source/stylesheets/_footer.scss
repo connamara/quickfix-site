@@ -1,0 +1,176 @@
+footer.site-footer {
+    letter-spacing: 0.04px;
+
+    a {
+        text-decoration: none;
+        color: $hero-bg-highlight;
+        // letter-spacing: 0.02em;
+        transition: 0.3s all;
+    }
+    a:hover {
+        color: $loud-text;
+    }
+    a:visited {
+        color: $hero-bg-highlight;
+    }
+
+    div.link-to-fixorg {
+        a {
+            white-space: nowrap;
+            color: $loud-text;
+            transition: 0.3s all;
+            path {
+                fill: $loud-text;
+                transition: 0.3s all;
+            }
+        }
+        a:hover {
+            color: $hero-bg-highlight;
+            path { fill: $hero-bg-highlight; }
+        }
+        a:visited {
+            color: $loud-text;
+            path { fill: $loud-text; }
+        }
+    }
+
+    div.copyright {
+        font-size: 14px;
+        font-weight: 400;
+        font-family: "Nunito Sans", sans-serif;
+    }
+
+    div#click-to-top {
+        position: fixed;
+        right: 20px;
+        bottom: 95px;
+        width: 40px;
+        height: 40px;
+        background-color: $hero-bg-color;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 1;
+
+        a {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(270deg);
+            line-height: 0;
+        }
+    }
+    div#click-to-top.show {
+        transition: opacity 400ms;
+    }
+    div#click-to-top.hide {
+        opacity: 0;
+    }
+
+}
+
+
+@media (max-width: 990px) {
+    footer.site-footer {
+        text-align: center;
+
+        div.site-footer-inner {
+
+            img { max-width: 100%; } // don't exceed container width
+
+            div.top-footer {
+                display: block;
+                padding-top: 50px;
+                padding-bottom: 120px;
+                background-color: $footer-bg-color;
+
+                div.link-to-fixorg {
+                    display: none;
+                }
+
+                div.site-branding {
+                    margin-bottom: 30px;
+                }
+
+                div.menu-container {
+                    margin-bottom: 40px;
+
+                    li {
+                      margin-bottom: 20px;
+                    }
+                }
+            }
+
+            div.bottom-footer {
+                padding-top: 20px;
+                div.privacy-policy {
+                }
+                div.sponsor {
+                    position: relative;
+                    top: -210px;
+                }
+
+            }
+        }
+    }
+}
+
+@media (min-width: 991px) {
+    footer.site-footer {
+        background-color: $footer-bg-color;
+        padding: 45px 83px 55px 83px;
+
+        div.site-footer-inner {
+            div.top-footer {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                padding-bottom: 33px;
+
+                border-bottom: 1px solid $hero-bg-color;
+
+                div.menu-container {
+                    max-width: 800px;
+                    flex-grow: 1;
+
+                    ul.menu {
+                        white-space: nowrap;
+                        font-size: 16px;
+                        font-weight: 500;
+                        padding-top: 17px;
+                        line-height: 1;
+                        padding-left: 40px;
+                        padding-right: 40px;
+
+                        display: flex;
+                        justify-content: space-evenly;
+
+                        li {
+                            list-style: none;
+                            display: inline-block;
+                        }
+                    }
+                }
+
+                div.link-to-fixorg {
+                    padding-top: 10px;
+                    font-size: 20px;
+                    font-weight: 600;
+                }
+            }
+
+            div.bottom-footer {
+                display: flex;
+                padding-top: 26px;
+                align-items: center;
+
+                div.privacy-policy {
+                    padding-right: 50px;
+                }
+                div.copyright {
+                    flex-grow: 1;
+                    padding-top: 5px;
+                }
+            }
+        }
+    }
+}

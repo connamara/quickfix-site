@@ -1,0 +1,53 @@
+div.hero {
+    position: relative; // so inner elements can use position: fixed
+
+    background-color: $hero-bg-color;
+    color: $hero-text-color;
+    font-size: 24px;
+
+    background-image: url(../images/blue-diagonal-drips-on-right.png);
+    background-repeat: no-repeat;
+    background-position: top right;
+
+    padding-top: 274px;
+    padding-bottom: 173px;
+
+    div.left-image {
+        position: absolute;
+        top: 300px;
+        left: 0px;
+    }
+
+    div.bottom-image {
+        position: absolute;
+        bottom: -64px;
+        right: 0;
+    }
+
+    div.hero-inner {
+        max-width: 1088px;
+        padding-right: 15px;
+        padding-left: 15px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    div.language-animation {
+        font-weight: bold;
+        font-size: 104px;
+        color: $loud-text;
+        margin-bottom: 21px;
+        line-height: 1.15;
+    }
+
+    p {
+        font-family: "Nunito Sans", sans-serif
+    }
+
+    a#click-to-down {
+        position: absolute;
+        bottom: 30px;
+        margin-left: 6px;
+    }
+}
+
