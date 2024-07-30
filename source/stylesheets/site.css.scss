@@ -38,7 +38,7 @@ header {
     z-index: 3;
     transition: 0.3s all;
 
-    .site-branding {
+    div.site-branding {
         color: white;
         img {
             transition: 0.3s all;
@@ -47,19 +47,28 @@ header {
         }
     }
 
-    @media (max-width: 767px) {
-        img {
-            width: 117px;
+    @media (max-width: 1199px) {
+        div.site-branding {
+            position: relative;
+            z-index: 9;
+        }
+        .custom-logo-link img {
+            height: auto;
+            max-width: 100%
+// TODO decide if this will work
+//            width: 117px;
         }
     }
 
     @media (max-width: 991px) {
-        .site-branding {
-            position: relative;
-            z-index: 9;
-        }
-        img {
+        .custom-logo-link img {
             width: 173px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .custom-logo-link img {
+            width: 117px;
         }
     }
 }
@@ -67,6 +76,9 @@ header {
     header { padding: 33px 30px 0; }
 }
 @media (max-width: 1199px) {
+    header { padding: 0 25px; }
+}
+@media (max-width: 992px) {
     header { padding: 0 25px; }
 }
 @media (max-width: 767px) {
@@ -79,7 +91,7 @@ header.sticky { background-color: $hero-bg-color; }
     header.sticky {
         padding-top: 0;
         padding-bottom: 8px;
-        .site-branding a {
+        div.site-branding a {
             width: 140px;
         }
     }
@@ -95,49 +107,26 @@ header.sticky { background-color: $hero-bg-color; }
 
 body.language-page {
     header {
-        .site-branding {
+        div.site-branding {
+border: solid 1px cyan;
+
             a {
                 transition: 0.3s all;
                 display: inline-block;
                 text-decoration: none;
             }
-            span.slash {
+            span {
+border: solid 1px magenta;
                 transition: 0.3s all;
-                font-family: "Lobster", cursive;
-                vertical-align: text-bottom;
                 position: relative;
+            }
+            span.slash {
+                font-family: "Lobster", cursive;
             }
             span.lang {
                 transition: 0.3s all;
                 font-family: "Lobster Two", cursive;
                 font-style: italic;
-                vertical-align: text-bottom;
-                position: relative;
-            }
-        }
-
-        @media (max-width: 767px) {
-            span.slash {
-                font-size: 32px;
-                top: -3px;
-            }
-            span.lang {
-                font-size: 32px;
-                top: 2px;
-                left: -2px;
-            }
-        }
-
-        @media (max-width: 991px) {
-            span.slash {
-                font-size: 49px;
-                top: -3px;
-            }
-            span.lang {
-                font-size: 46px;
-                top: 2px;
-                left: -2px;
-                font-weight: 700;
             }
         }
 
@@ -155,6 +144,31 @@ body.language-page {
             }
 
             ul#primary-menu { background-color: $lang-menu-bg-color; }
+        }
+
+        @media (max-width: 991px) {
+            span.slash {
+                font-size: 49px;
+                top: -3px;
+            }
+            span.lang {
+                font-size: 46px;
+                top: 2px;
+                left: -2px;
+                font-weight: 700;
+            }
+        }
+
+        @media (max-width: 767px) {
+            span.slash {
+                font-size: 32px;
+                top: -12px;
+            }
+            span.lang {
+                font-size: 32px;
+                top: 2px;
+                left: -8px;
+            }
         }
     }
 }
