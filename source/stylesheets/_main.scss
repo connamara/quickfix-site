@@ -1,22 +1,24 @@
+// divs with "hero" class should also have "section"
+
 div.main {
-    font-size: 24px;
-    padding-top: 255px;
-    padding-bottom: 160px;
+    background-color: $standard-bg-color;
+    color: $standard-text-color;
 
-    p {
-        line-height: 1.66;
-        margin-bottom: 15px;
-        font-family: "Nunito Sans", sans-serif
+    // many pages override these paddings, but they're something to start with.
+    padding-top: 140px;
+    padding-bottom: 150px;
+
+    a, a:visited {
+        color: $loud-text;
+        text-decoration: none;
     }
-
-    h3 { margin-bottom: 25px; }
-
-    div.main-inner {
-        max-width: 870px;
-        padding-right: 15px;
-        padding-left: 15px;
-        margin-right: auto;
-        margin-left: auto;
+    a:hover {
+        color: $hero-bg-highlight;
     }
 }
 
+body.privacy-policy div.main {
+    p {
+        font-size: 24px;
+    }
+}

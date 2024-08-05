@@ -1,6 +1,6 @@
-div.hero {
-    position: relative; // so inner elements can use position: fixed
+// divs with "hero" class should also have "section"
 
+div.hero {
     background-color: $hero-bg-color;
     color: $hero-text-color;
 
@@ -8,54 +8,9 @@ div.hero {
     background-repeat: no-repeat;
     background-position: top right;
 
-    padding-top: 235px;
-    padding-bottom: 173px;
-
-
-    p {
-        font-size: 20px;
-    }
-
-    h1, h2 {
-        font-size: 32px;
-        font-weight: 700;
-        margin-bottom: 26px;
-        letter-spacing: 0.02em;
-
-        @media (min-width: 767px) {
-            font-size: 48px;
-        }
-    }
-
-    div.hero-inner {
-        width: 100%;
-        margin-right: auto;
-        margin-left: auto;
-
-        @media (min-width: 1200px) {
-            max-width: 1088px;
-        }
-
-        @media (min-width: 992px) {
-            max-width: 960px;
-        }
-
-        @media (min-width: 576px) {
-            max-width: 540px;
-        }
-
-        @media (min-width: 767px) {
-            max-width: 720px;
-            //TODO h2 bump size?
-        }
-
-        @media (max-width: 767px) {
-            padding-left: 23px;
-            padding-right: 23px;
-        }
-    }
-
-
+    // many pages override these paddings, but they're something to start with.
+    padding-top: 230px;
+    padding-bottom: 170px;
 
     div.left-image {
         position: absolute;
@@ -84,3 +39,7 @@ div.hero {
     }
 }
 
+body.privacy-policy div.hero {
+    padding-top: 215px;
+    padding-bottom: 85px;
+}
