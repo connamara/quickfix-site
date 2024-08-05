@@ -13,6 +13,14 @@ body {
         "Franklin Gothic Medium", "Century Gothic", "Liberation Sans", sans-serif;
 
     line-height: 1.66;
+
+    p {
+        font-family: "Nunito Sans", sans-serif;
+    }
+}
+
+h1,h2,h3,h4 {
+    transition: 0.3s all;
 }
 
 h2,h3 { font-weight: 600; line-height: 1.15 }

@@ -3,14 +3,59 @@ div.hero {
 
     background-color: $hero-bg-color;
     color: $hero-text-color;
-    font-size: 24px;
 
     background-image: url(../images/blue-diagonal-drips-on-right.png);
     background-repeat: no-repeat;
     background-position: top right;
 
-    padding-top: 274px;
+    padding-top: 235px;
     padding-bottom: 173px;
+
+
+    p {
+        font-size: 20px;
+    }
+
+    h1, h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 26px;
+        letter-spacing: 0.02em;
+
+        @media (min-width: 767px) {
+            font-size: 48px;
+        }
+    }
+
+    div.hero-inner {
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+
+        @media (min-width: 1200px) {
+            max-width: 1088px;
+        }
+
+        @media (min-width: 992px) {
+            max-width: 960px;
+        }
+
+        @media (min-width: 576px) {
+            max-width: 540px;
+        }
+
+        @media (min-width: 767px) {
+            max-width: 720px;
+            //TODO h2 bump size?
+        }
+
+        @media (max-width: 767px) {
+            padding-left: 23px;
+            padding-right: 23px;
+        }
+    }
+
+
 
     div.left-image {
         position: absolute;
@@ -24,24 +69,12 @@ div.hero {
         right: 0;
     }
 
-    div.hero-inner {
-        max-width: 1088px;
-        padding-right: 15px;
-        padding-left: 15px;
-        margin-right: auto;
-        margin-left: auto;
-    }
-
     div.language-animation {
         font-weight: bold;
         font-size: 104px;
         color: $loud-text;
         margin-bottom: 21px;
         line-height: 1.15;
-    }
-
-    p {
-        font-family: "Nunito Sans", sans-serif
     }
 
     a#click-to-down {
