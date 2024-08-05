@@ -7,6 +7,12 @@ body {
   color: #1c2355;
   font-family: "Kanit", -apple-system, BlinkMacSystemFont, "Avenir Next", "Avenir", "Segoe UI", "Lucida Grande", "Helvetica Neue", "Helvetica", "Fira Sans", "Roboto", "Noto", "Droid Sans", "Cantarell", "Oxygen", "Ubuntu", "Franklin Gothic Medium", "Century Gothic", "Liberation Sans", sans-serif;
   line-height: 1.66; }
+  body p {
+    font-family: "Nunito Sans", sans-serif; }
+
+h1, h2, h3, h4 {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all; }
 
 h2, h3 {
   font-weight: 600;
@@ -80,12 +86,13 @@ footer.site-footer {
   footer.site-footer a {
     text-decoration: none;
     color: #2246b5;
+    letter-spacing: 0.02em;
     -webkit-transition: 0.3s all;
     transition: 0.3s all; }
-  footer.site-footer a:hover {
-    color: #ec644b; }
   footer.site-footer a:visited {
     color: #2246b5; }
+  footer.site-footer a:hover {
+    color: #ec644b; }
   footer.site-footer div.link-to-fixorg a {
     white-space: nowrap;
     color: #ec644b;
@@ -95,14 +102,14 @@ footer.site-footer {
       fill: #ec644b;
       -webkit-transition: 0.3s all;
       transition: 0.3s all; }
-  footer.site-footer div.link-to-fixorg a:hover {
-    color: #2246b5; }
-    footer.site-footer div.link-to-fixorg a:hover path {
-      fill: #2246b5; }
   footer.site-footer div.link-to-fixorg a:visited {
     color: #ec644b; }
     footer.site-footer div.link-to-fixorg a:visited path {
       fill: #ec644b; }
+  footer.site-footer div.link-to-fixorg a:hover {
+    color: #2246b5; }
+    footer.site-footer div.link-to-fixorg a:hover path {
+      fill: #2246b5; }
   footer.site-footer div.copyright {
     font-size: 14px;
     font-weight: 400;
@@ -194,16 +201,59 @@ footer.site-footer {
         flex-grow: 1;
         padding-top: 5px; } }
 
-div.hero {
+div.section {
   position: relative;
+  padding-top: 230px;
+  padding-bottom: 170px; }
+  div.section p {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    font-size: 20px;
+    font-family: "Nunito Sans", sans-serif; }
+  div.section p + p {
+    margin-top: 15px; }
+  div.section h1, div.section h2 {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 26px;
+    letter-spacing: 0.02em; }
+    @media (min-width: 767px) {
+      div.section h1, div.section h2 {
+        font-size: 48px; } }
+  div.section p + h1, div.section p + h2, div.section p + h3 {
+    margin-top: 70px; }
+  div.section div.section-inner {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto; }
+    @media (min-width: 576px) {
+      div.section div.section-inner {
+        max-width: 540px; } }
+    @media (min-width: 767px) {
+      div.section div.section-inner {
+        max-width: 720px; } }
+    @media (min-width: 992px) {
+      div.section div.section-inner {
+        max-width: 960px; } }
+    @media (min-width: 1200px) {
+      div.section div.section-inner {
+        max-width: 1088px; } }
+    @media (max-width: 767px) {
+      div.section div.section-inner {
+        padding-left: 23px;
+        padding-right: 23px; } }
+div.hero {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all;
   background-color: #1c2355;
   color: white;
-  font-size: 24px;
   background-image: url(../images/blue-diagonal-drips-on-right.png);
   background-repeat: no-repeat;
   background-position: top right;
-  padding-top: 274px;
-  padding-bottom: 173px; }
+  padding-top: 230px;
+  padding-bottom: 170px; }
   div.hero div.left-image {
     position: absolute;
     top: 300px;
@@ -212,41 +262,50 @@ div.hero {
     position: absolute;
     bottom: -64px;
     right: 0; }
-  div.hero div.hero-inner {
-    max-width: 1088px;
-    padding-right: 15px;
-    padding-left: 15px;
-    margin-right: auto;
-    margin-left: auto; }
-  div.hero div.language-animation {
-    font-weight: bold;
-    font-size: 104px;
-    color: #ec644b;
-    margin-bottom: 21px;
-    line-height: 1.15; }
-  div.hero p {
-    font-family: "Nunito Sans", sans-serif; }
   div.hero a#click-to-down {
     position: absolute;
     bottom: 30px;
     margin-left: 6px; }
 
+body.homepage div.hero {
+  padding-top: 274px; }
+  @media (max-width: 767px) {
+    body.homepage div.hero {
+      padding-top: 240px; } }
+  body.homepage div.hero div.language-animation {
+    font-weight: bold;
+    font-size: 104px;
+    color: #ec644b;
+    margin-bottom: 21px;
+    line-height: 1.15; }
+    @media (max-width: 767px) {
+      body.homepage div.hero div.language-animation {
+        font-size: 75px; } }
+  body.homepage div.hero p {
+    font-size: 20px; }
+    @media (min-width: 992px) {
+      body.homepage div.hero p br {
+        display: none; } }
+    @media (min-width: 767px) {
+      body.homepage div.hero p {
+        font-size: 24px; } }
+body.privacy-policy div.hero {
+  padding-top: 215px;
+  padding-bottom: 85px; }
+
 div.main {
-  font-size: 24px;
-  padding-top: 255px;
-  padding-bottom: 160px; }
-  div.main p {
-    line-height: 1.66;
-    margin-bottom: 15px;
-    font-family: "Nunito Sans", sans-serif; }
-  div.main h3 {
-    margin-bottom: 25px; }
-  div.main div.main-inner {
-    max-width: 870px;
-    padding-right: 15px;
-    padding-left: 15px;
-    margin-right: auto;
-    margin-left: auto; }
+  background-color: white;
+  color: #1c2355;
+  padding-top: 140px;
+  padding-bottom: 150px; }
+  div.main a, div.main a:visited {
+    color: #ec644b;
+    text-decoration: none; }
+  div.main a:hover {
+    color: #2246b5; }
+
+body.privacy-policy div.main p {
+  font-size: 24px; }
 
 /************************************
  Header and top menu and stuff

@@ -8,7 +8,7 @@
 <link href="stylesheets/site.css" rel="stylesheet" />
 <script src="javascripts/main.js"></script>
 </head>
-<body class='general-page'>
+<body class='general-page homepage'>
 <header id='header'>
 <div class='nav-hamburger'>
 <div class='ham-wrap'>
@@ -69,24 +69,21 @@
     document.getElementById('top-link-home').classList.add('active')
   });
 </script>
-<div class='hero'>
-<div class='left-image'>
-<img src="/images/nine-dots.png" alt="" />
-</div>
-<div class='bottom-image'>
-<img src="/images/dot-banner.png" alt="" />
-</div>
-<div class='hero-inner'>
+<div class='hero section'>
+<div class='section-inner'>
 <script src="javascripts/lang-typer.js"></script>
-<p>(TODO - this page is still a wip)</p>
 <div class='language-animation'>
 /<span data-prog='n,C++,Go,J,Python,Ruby' id='lang-typer'></span></div>
 <p>
 QuickFIX Engine implements the
+<br>
 <span class='loud'>FIX Protocol</span>
 for C++, .Net, Go and Java
+</p>
+<p>
+QuickFIX is 100% free and open
 <br>
-QuickFIX is 100% free and open source with a liberal license.
+source with a liberal license.
 </p>
 <script>
   function goToMain() {
@@ -101,9 +98,9 @@ QuickFIX is 100% free and open source with a liberal license.
 </a>
 </div>
 </div>
-<div class='main' id='main'>
-<div class='main-inner'>
-<h3>About QuickFIX</h3>
+<div class='main section' id='main'>
+<div class='section-inner'>
+<h1>About QuickFIX</h1>
 <p>
 The Financial Information Exchange (FIX) Protocol is a message standard
 developed to facilitate the electronic exchange of information related
