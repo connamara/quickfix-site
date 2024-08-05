@@ -4,14 +4,14 @@ footer.site-footer {
     a {
         text-decoration: none;
         color: $hero-bg-highlight;
-        // letter-spacing: 0.02em;
+        letter-spacing: 0.02em;
         transition: 0.3s all;
-    }
-    a:hover {
-        color: $loud-text;
     }
     a:visited {
         color: $hero-bg-highlight;
+    }
+    a:hover {
+        color: $loud-text;
     }
 
     div.link-to-fixorg {
@@ -24,13 +24,13 @@ footer.site-footer {
                 transition: 0.3s all;
             }
         }
-        a:hover {
-            color: $hero-bg-highlight;
-            path { fill: $hero-bg-highlight; }
-        }
         a:visited {
             color: $loud-text;
             path { fill: $loud-text; }
+        }
+        a:hover {
+            color: $hero-bg-highlight;
+            path { fill: $hero-bg-highlight; }
         }
     }
 

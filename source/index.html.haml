@@ -1,6 +1,7 @@
 ---
 title: QuickFIX Engine
 layout: general-page
+add_body_class: homepage
 ---
 
 :javascript
@@ -10,28 +11,29 @@ layout: general-page
 
 
 
-%div.hero
-  %div.left-image
+%div.hero.section
+  -# TODO restore these dot graphics
+  -#%div.left-image
     =image_tag 'images/nine-dots.png'
-  %div.bottom-image
+  -#%div.bottom-image
     =image_tag 'images/dot-banner.png'
 
-  %div.hero-inner
+  %div.section-inner
 
     = javascript_include_tag 'lang-typer', relative: true
-
-    %p (TODO - this page is still a wip)
-
     %div.language-animation
       \/
       %span#lang-typer(data-prog="n,C++,Go,J,Python,Ruby")>
 
     %p
       QuickFIX Engine implements the
+      %br/
       %span.loud FIX Protocol
       for C++, .Net, Go and Java
+    %p
+      QuickFIX is 100% free and open
       %br/
-      QuickFIX is 100% free and open source with a liberal license.
+      source with a liberal license.
 
     :javascript
       function goToMain() {
@@ -40,13 +42,12 @@ layout: general-page
       ready(function() {
         document.getElementById('click-to-down').onclick = goToMain;
       });
-      
     %a#click-to-down{href: 'javascript:'}
       =image_tag 'images/arrow-down.svg'
 
-%div.main#main
-  %div.main-inner
-    %h3 About QuickFIX
+%div.main.section#main
+  %div.section-inner
+    %h1 About QuickFIX
     %p
       The Financial Information Exchange (FIX) Protocol is a message standard
       developed to facilitate the electronic exchange of information related
@@ -54,3 +55,4 @@ layout: general-page
       wishing to automate communications.
     %p
       QuickFIX is a free and open source implementation of the FIX protocol.
+

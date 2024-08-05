@@ -1,6 +1,8 @@
 // divs with "hero" class should also have "section"
 
 div.hero {
+    transition: 0.3s all;
+
     background-color: $hero-bg-color;
     color: $hero-text-color;
 
@@ -24,18 +26,43 @@ div.hero {
         right: 0;
     }
 
+
+
+    a#click-to-down {
+        position: absolute;
+        bottom: 30px;
+        margin-left: 6px;
+    }
+}
+
+body.homepage div.hero {
+    padding-top: 274px;
+    @media (max-width: 767px) {
+        padding-top: 240px;
+    }
+
     div.language-animation {
         font-weight: bold;
         font-size: 104px;
         color: $loud-text;
         margin-bottom: 21px;
         line-height: 1.15;
+
+        @media (max-width: 767px) {
+            font-size: 75px;
+        }
     }
 
-    a#click-to-down {
-        position: absolute;
-        bottom: 30px;
-        margin-left: 6px;
+    p {
+        font-size: 20px;
+
+        @media (min-width: 992px) {
+            br { display: none; }
+        }
+
+        @media (min-width: 767px) {
+            font-size: 24px;
+        }
     }
 }
 
