@@ -1,25 +1,46 @@
 ---
 title: Get Help - QuickFIX Engine
 layout: general-page
+add_body_class: get-help
 ---
 
--# TODO This can be in the layout, using a param
-:javascript
-  ready(function() {
-    document.getElementById('top-link-get-help').classList.add('active')
-  });
+
+%div.hero.section
+  %div.dot-banner-littledots-mobile
+    =image_tag 'images/dot-banner-littledots.png'
+  %div.dot-banner
+    =image_tag 'images/dot-banner.png'
+
+  %div.section-inner
+    %h1 Get Help
+    %p
+      There are professionals who can give
+      %br/
+      assistance on projects for analysis
+      %br/
+      or engineering
 
 
+%div.main.section#main
+  %div.section-inner
+    %h2 Contact Us
+    %p
+      If you have any questions simply contact us
+      %br/
+      with the form below.
+    %p{style: "border: 1px orange solid; padding: 30px;"} TODO: insert formspree.io form here
 
-%div.hero
-  %div.hero-inner
 
-    %p (TODO this page is still a wip)
+-# This style is in _main.scss also (even though it's not really main)
+%div.commercial-support.section
+  %div.section-inner
+    %div.connamara-logo
+      =image_tag 'images/connamara-logo.png'
 
-    %p Get Help
-    %p There are professionals who can give assistance on projects for analysis or engineering
-
-%div.main#main
-  %div.main-inner
-    %p form goes here
-
+    %h2 Commercial Support
+    %p
+      Connamara offers commercial support for developers who are
+      integrating any of the QuickFIX implementations (C++, Java, .NET).
+      The support is offered in 20-hour bundles and grants developers access,
+      via telephone or email, to the team that created QuickFIX/n and are
+      maintainers of QuickFIX.

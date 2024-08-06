@@ -10,7 +10,6 @@
     = javascript_include_tag 'main', relative: true
 
   :ruby
-    puts current_page.url
     is_homepage = current_page.url == '/'
     is_gethelp = current_page.url.include?('get-help')
 

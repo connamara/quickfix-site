@@ -1,6 +1,7 @@
 // divs with "hero" class should also have "section"
 
 div.main {
+    transition: 0.3s all;
     background-color: $standard-bg-color;
     color: $standard-text-color;
 
@@ -14,6 +15,45 @@ div.main {
     }
     a:hover {
         color: $hero-bg-highlight;
+    }
+}
+
+body.get-help {
+    h2 {
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    div.main {
+        background-color: $off-white-bg;
+        padding-top: 120px;
+
+        @media (min-width: 767px) {
+          background-image: url(../images/blue-twotone-diagonal-drips-on-right.png);
+          background-repeat: no-repeat;
+          background-position: top right;
+          background-size: 310px;
+        }
+
+        p {
+            font-size: 24px;
+            @media (min-width: 992px) {
+                br { display: none; }
+            }
+        }
+    }
+
+    div.commercial-support {
+        transition: 0.3s all;
+        background-color: $hero-bg-color;
+        color: $hero-text-color;
+        padding-top: 150px;
+        padding-bottom: 200px;
+
+        div.connamara-logo {
+            margin-bottom: 40px;
+        }
     }
 }
 
