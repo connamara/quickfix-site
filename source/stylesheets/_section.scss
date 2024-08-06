@@ -1,5 +1,5 @@
 div.section {
-    position: relative; // so inner elements can use position: fixed
+    position: relative; // so inner elements can use 'position: absolute'
 
     // many pages override these paddings, but they're something to start with.
     padding-top: 230px;

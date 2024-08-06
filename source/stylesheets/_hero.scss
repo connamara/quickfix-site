@@ -14,18 +14,6 @@ div.hero {
     padding-top: 230px;
     padding-bottom: 170px;
 
-    div.left-image {
-        position: absolute;
-        top: 300px;
-        left: 0px;
-    }
-
-    div.bottom-image {
-        position: absolute;
-        bottom: -64px;
-        right: 0;
-    }
-
 
 
     a#click-to-down {
@@ -40,6 +28,41 @@ body.homepage div.hero {
     @media (max-width: 767px) {
         padding-top: 240px;
     }
+
+    div.dot-banner-mobile img {
+        position: absolute;
+        right: 0;
+        bottom: -38px;
+        z-index: 10;
+
+        @media (min-width: 767px) { display: none; }
+    }
+
+    div.dot-banner {
+        position: absolute;
+        right: 0;
+        bottom: -60px;
+        z-index: 10;
+
+        @media (max-width: 768px) { display: none; }
+    }
+
+    div.nine-dots {
+        position: absolute;
+
+        @media (max-width: 768px) { display: none; }
+
+        @media (min-width: 768px) {
+            top: 160px;
+            left: 0px;
+        }
+
+        @media (min-width: 1310px) {
+            top: 300px;
+            left: 0px;
+        }
+    }
+
 
     div.language-animation {
         font-weight: bold;
