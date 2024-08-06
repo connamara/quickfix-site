@@ -268,7 +268,7 @@ body.homepage div.hero {
     position: absolute;
     right: 0;
     bottom: -38px;
-    z-index: 10; }
+    z-index: 5; }
     @media (min-width: 767px) {
       body.homepage div.hero div.dot-banner-mobile img {
         display: none; } }
@@ -276,7 +276,7 @@ body.homepage div.hero {
     position: absolute;
     right: 0;
     bottom: -60px;
-    z-index: 10; }
+    z-index: 5; }
     @media (max-width: 768px) {
       body.homepage div.hero div.dot-banner {
         display: none; } }
@@ -310,11 +310,42 @@ body.homepage div.hero {
     @media (min-width: 767px) {
       body.homepage div.hero p {
         font-size: 24px; } }
+body.get-help div.hero {
+  padding-top: 200px;
+  padding-bottom: 220px; }
+  body.get-help div.hero h1 {
+    font-size: 48px; }
+  body.get-help div.hero div.dot-banner-littledots-mobile img {
+    position: absolute;
+    right: 0;
+    bottom: -38px;
+    z-index: 5; }
+    @media (min-width: 767px) {
+      body.get-help div.hero div.dot-banner-littledots-mobile img {
+        display: none; } }
+  body.get-help div.hero div.dot-banner {
+    position: absolute;
+    left: -509px;
+    bottom: -52px;
+    z-index: 5; }
+    @media (max-width: 768px) {
+      body.get-help div.hero div.dot-banner {
+        display: none; } }
+  body.get-help div.hero p {
+    font-size: 20px; }
+    @media (min-width: 992px) {
+      body.get-help div.hero p br {
+        display: none; } }
+    @media (min-width: 767px) {
+      body.get-help div.hero p {
+        font-size: 24px; } }
 body.privacy-policy div.hero {
   padding-top: 215px;
   padding-bottom: 85px; }
 
 div.main {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all;
   background-color: white;
   color: #1c2355;
   padding-top: 140px;
@@ -324,6 +355,35 @@ div.main {
     text-decoration: none; }
   div.main a:hover {
     color: #2246b5; }
+
+body.get-help h2 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px; }
+
+body.get-help div.main {
+  background-color: #f4f6f6;
+  padding-top: 120px; }
+  @media (min-width: 767px) {
+    body.get-help div.main {
+      background-image: url(../images/blue-twotone-diagonal-drips-on-right.png);
+      background-repeat: no-repeat;
+      background-position: top right;
+      background-size: 310px; } }
+  body.get-help div.main p {
+    font-size: 24px; }
+    @media (min-width: 992px) {
+      body.get-help div.main p br {
+        display: none; } }
+body.get-help div.commercial-support {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all;
+  background-color: #1c2355;
+  color: white;
+  padding-top: 150px;
+  padding-bottom: 200px; }
+  body.get-help div.commercial-support div.connamara-logo {
+    margin-bottom: 40px; }
 
 body.privacy-policy div.main p {
   font-size: 24px; }
@@ -338,7 +398,7 @@ header {
   width: 100%;
   padding: 0 75px;
   padding-top: 33px;
-  z-index: 3;
+  z-index: 10;
   -webkit-transition: 0.3s all;
   transition: 0.3s all; }
   header div.site-branding {
@@ -534,6 +594,14 @@ body header div.site-branding {
           margin-right: 50px;
           display: inline-block;
           margin-top: 15px; }
+        body.general-page nav div.primary-menu-container ul#primary-menu li.top-level.active a:after {
+          position: absolute;
+          content: "" !important;
+          width: 100%;
+          bottom: -4px;
+          height: 3px;
+          background-color: #ec644b;
+          left: 0; }
         body.general-page nav div.primary-menu-container ul#primary-menu ul.sub-menu {
           margin-left: -50px !important; }
   body.language-page nav {
