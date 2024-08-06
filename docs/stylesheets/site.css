@@ -254,14 +254,6 @@ div.hero {
   background-position: top right;
   padding-top: 230px;
   padding-bottom: 170px; }
-  div.hero div.left-image {
-    position: absolute;
-    top: 300px;
-    left: 0px; }
-  div.hero div.bottom-image {
-    position: absolute;
-    bottom: -64px;
-    right: 0; }
   div.hero a#click-to-down {
     position: absolute;
     bottom: 30px;
@@ -272,6 +264,35 @@ body.homepage div.hero {
   @media (max-width: 767px) {
     body.homepage div.hero {
       padding-top: 240px; } }
+  body.homepage div.hero div.dot-banner-mobile img {
+    position: absolute;
+    right: 0;
+    bottom: -38px;
+    z-index: 10; }
+    @media (min-width: 767px) {
+      body.homepage div.hero div.dot-banner-mobile img {
+        display: none; } }
+  body.homepage div.hero div.dot-banner {
+    position: absolute;
+    right: 0;
+    bottom: -60px;
+    z-index: 10; }
+    @media (max-width: 768px) {
+      body.homepage div.hero div.dot-banner {
+        display: none; } }
+  body.homepage div.hero div.nine-dots {
+    position: absolute; }
+    @media (max-width: 768px) {
+      body.homepage div.hero div.nine-dots {
+        display: none; } }
+    @media (min-width: 768px) {
+      body.homepage div.hero div.nine-dots {
+        top: 160px;
+        left: 0px; } }
+    @media (min-width: 1310px) {
+      body.homepage div.hero div.nine-dots {
+        top: 300px;
+        left: 0px; } }
   body.homepage div.hero div.language-animation {
     font-weight: bold;
     font-size: 104px;
