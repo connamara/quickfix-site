@@ -208,25 +208,45 @@ div.section {
   position: relative;
   padding-top: 230px;
   padding-bottom: 170px; }
-  div.section p {
+  div.section p, div.section ul {
     -webkit-transition: 0.3s all;
     transition: 0.3s all;
     font-size: 20px;
-    font-family: "Nunito Sans", sans-serif; }
+    font-family: "Nunito Sans", sans-serif;
+    margin-bottom: 10px; }
   div.section p + p {
     margin-top: 15px; }
+  div.section a, div.section a:visited {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    color: #ec644b;
+    text-decoration: none; }
+    div.section a path, div.section a:visited path {
+      fill: #ec644b;
+      -webkit-transition: 0.3s all;
+      transition: 0.3s all; }
+  div.section a:hover {
+    color: #2246b5; }
+    div.section a:hover path {
+      fill: #2246b5; }
   div.section h1, div.section h2 {
     -webkit-transition: 0.3s all;
     transition: 0.3s all;
     font-size: 32px;
     font-weight: 700;
     margin-bottom: 26px;
-    letter-spacing: 0.02em; }
+    letter-spacing: 0.02em;
+    line-height: 1.25; }
     @media (min-width: 767px) {
       div.section h1, div.section h2 {
         font-size: 48px; } }
   div.section p + h1, div.section p + h2, div.section p + h3 {
     margin-top: 70px; }
+  div.section ul {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    list-style: disc;
+    padding-left: 40px; }
   div.section div.section-inner {
     width: 100%;
     margin-right: auto;
@@ -262,6 +282,53 @@ div.hero {
     bottom: 30px;
     margin-left: 6px; }
 
+div.hero.lang-hero {
+  padding-top: 286px;
+  padding-bottom: 190px; }
+  div.hero.lang-hero h1 {
+    font-size: 48px; }
+  div.hero.lang-hero div.dot-banner-littledots-mobile img {
+    position: absolute;
+    right: 0;
+    bottom: -38px;
+    z-index: 5; }
+    @media (min-width: 992px) {
+      div.hero.lang-hero div.dot-banner-littledots-mobile img {
+        display: none; } }
+  div.hero.lang-hero div.nine-dots {
+    position: absolute; }
+    @media (max-width: 768px) {
+      div.hero.lang-hero div.nine-dots {
+        display: none; } }
+    @media (min-width: 768px) {
+      div.hero.lang-hero div.nine-dots {
+        top: 160px;
+        left: 0px; } }
+    @media (min-width: 1310px) {
+      div.hero.lang-hero div.nine-dots {
+        top: 300px;
+        left: 0px; } }
+  div.hero.lang-hero div.dot-banner {
+    position: absolute;
+    right: 0;
+    bottom: -52px;
+    z-index: 5; }
+    @media (max-width: 993px) {
+      div.hero.lang-hero div.dot-banner {
+        display: none; } }
+  div.hero.lang-hero h1 {
+    font-size: 32px; }
+    @media (min-width: 767px) {
+      div.hero.lang-hero h1 {
+        font-size: 64px; } }
+  div.hero.lang-hero p {
+    font-size: 20px; }
+    @media (min-width: 992px) {
+      div.hero.lang-hero p br {
+        display: none; } }
+    @media (min-width: 767px) {
+      div.hero.lang-hero p {
+        font-size: 24px; } }
 body.homepage div.hero {
   padding-top: 274px; }
   @media (max-width: 767px) {
@@ -353,12 +420,20 @@ div.main {
   color: #1c2355;
   padding-top: 140px;
   padding-bottom: 150px; }
-  div.main a, div.main a:visited {
-    color: #ec644b;
-    text-decoration: none; }
-  div.main a:hover {
-    color: #2246b5; }
 
+@media (min-width: 767px) {
+  div.main.lang-main ul {
+    font-size: 24px; } }
+
+div.main.lang-main div.more-info {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em; }
+  @media (min-width: 767px) {
+    div.main.lang-main div.more-info {
+      font-size: 24px; } }
 body.get-help h2 {
   font-size: 32px;
   font-weight: 600;
@@ -648,9 +723,11 @@ body header div.site-branding {
         body.language-page nav div.primary-menu-container ul#primary-menu li.menu-item.versions {
           padding-left: 10px;
           margin-left: 25px; }
-        body.language-page nav div.primary-menu-container ul#primary-menu li#top-link-support {
+        body.language-page nav div.primary-menu-container ul#primary-menu li.rounded-right {
           padding-right: 60px;
           border-radius: 0 35px 35px 0; }
+        body.language-page nav div.primary-menu-container ul#primary-menu li.extra-margin {
+          margin-right: 400px; }
     body.language-page nav li.lang-item {
       background-color: #212f79; }
   nav {
