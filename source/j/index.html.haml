@@ -1,0 +1,64 @@
+---
+title: J - QuickFIX Engine
+layout: language-page
+---
+
+%div.hero.lang-hero.section
+  %div.dot-banner-littledots-mobile
+    =image_tag 'images/dot-banner-littledots.png'
+  %div.nine-dots
+    =image_tag 'images/nine-dots.png'
+  %div.dot-banner
+    =image_tag 'images/dot-banner.png'
+
+  %div.section-inner
+    %h1
+      QuickFIX/J is a full-featured messaging engine for the FIX protocol
+    %p
+      QuickFIX/J is a 100% Java open-source implementation of the popular
+      #{link_to 'C++ QuickFIX engine', '/c', target: '_blank'}.
+
+%div.main.lang-main.section#main
+  %div.section-inner
+
+    %h2 Features
+    %ul
+      %li
+        Free! It costs nothing and has a very liberal
+        #{link_to 'open source license', 'https://quickfixj.org/documentation/license.html', target: '_blank'}.
+      %li Full source code available (also at no cost).
+      %li Supports FIX versions 4.0 – 4.4, 5.0/FIXT1.1.
+      %li Runs on any hardware and operating system supported by 1.4+ Java SE or compatible VM.
+      %li Compatibility with QuickFIX C++ Java Native Wrapper API (easy to upgrade)
+      %li
+        Java NIO asynchronous network communications for scalability (using Apache
+        #{link_to 'MINA', 'http://directory.apache.org/subprojects/mina/', target: '_blank'})
+      %li Supports embedded SSL with Java 5+
+      %li Provides standard JMX MBeans for FIX engine management
+      %li Easy to embed in existing Java applications.
+      %li Choice of message processing threading strategies
+      %li Communication transports for TCP sockets and VM pipes.
+      %li Metadata-driven parsing and validation.
+      %li Metadata-driven code generation of type-safe FIX message-related classes.
+      %li Metadata API for use at application level (for example, FIX messaging UI).
+      %li Support for protocol customizations (new messages, fields, constraints).
+      %li
+        Session state storage plugins: JDBC, File,
+        #{link_to 'SleepyCat/JE', 'http://www.sleepycat.com/products/bdbje.html', target: '_blank'},
+        In-memory
+      %li
+        Logging plugins: JDBC, File,
+        #{link_to 'SFL4J', 'http://www.slf4j.org/'}
+        (supports JDK1.4 logging, Log4J, Commons Logging), Console, Composite
+      %li Failover and High Availability.
+      %li Scheduling of session connections.
+      %li Many automated unit and acceptance tests.
+      %li Example applications: Simple Swing order entry UI and a console-based order execution simulator.
+      %li Commercial support available.
+    %div.more-info
+      %a{href: 'https://quickfixj.org', target: '_blank'}
+        More information
+        %svg{xmlns: 'http://www.w3.org/2000/svg', width: 15, height: 16, viewBox: '0 0 15 16', fill: 'none'}
+          %path{fill: '#EC644B', d: 'M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z'}
+    
+

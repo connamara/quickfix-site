@@ -49,14 +49,21 @@
             %div.primary-menu-container
               %ul#primary-menu
   
-                %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
-                  %a{href: url_lang} About
-                %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
-                  %a{href: "#{url_lang}/documentation"} Documentation
-                %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
-                  %a{href: "#{url_lang}/download"} Download
-                %li.menu-item.top-level.lang-item#top-link-support{class: is_support && 'active'}
-                  %a{href: "#{url_lang}/support"} Support
+
+                -# QF/j doesn't have any language pages
+                - if url_lang == 'j'
+                  %li.menu-item.top-level.lang-item.rounded-right.extra-margin#top-link-about{class: is_about && 'active'}
+                    %a{href: url_lang} About
+                - else
+                  %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
+                    %a{href: url_lang} About
+                  %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
+                    %a{href: "#{url_lang}/documentation"} Documentation
+                  %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
+                    %a{href: "#{url_lang}/download"} Download
+                  %li.menu-item.top-level.lang-item.rounded-right#top-link-support{class: is_support && 'active'}
+                    %a{href: "#{url_lang}/support"} Support
+
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
                     %span.version-label-inner Other versions

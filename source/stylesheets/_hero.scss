@@ -21,6 +21,61 @@ div.hero {
     }
 }
 
+div.hero.lang-hero {
+    h1 { font-size: 48px; }
+    padding-top: 286px;
+    padding-bottom: 190px;
+
+    div.dot-banner-littledots-mobile img {
+        position: absolute;
+        right: 0;
+        bottom: -38px;
+        z-index: 5;
+
+        @media (min-width: 992px) { display: none; }
+    }
+
+    div.nine-dots {
+        position: absolute;
+        @media (max-width: 768px) { display: none; }
+        @media (min-width: 768px) {
+            top: 160px;
+            left: 0px;
+        }
+        @media (min-width: 1310px) {
+            top: 300px;
+            left: 0px;
+        }
+    }
+
+    div.dot-banner {
+        position: absolute;
+        right: 0;
+        bottom: -52px;
+        z-index: 5;
+
+        @media (max-width: 993px) { display: none; }
+    }
+
+    h1 {
+        font-size: 32px;
+        @media (min-width: 767px) {
+            font-size: 64px;
+        }
+
+    }
+
+    p {
+        font-size: 20px;
+        @media (min-width: 992px) {
+            br { display: none; }
+        }    
+        @media (min-width: 767px) {
+            font-size: 24px;
+        }
+    }    
+}
+
 body.homepage div.hero {
     padding-top: 274px;
     @media (max-width: 767px) {

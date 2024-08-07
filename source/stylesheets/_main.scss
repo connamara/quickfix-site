@@ -8,13 +8,24 @@ div.main {
     // many pages override these paddings, but they're something to start with.
     padding-top: 140px;
     padding-bottom: 150px;
+}
 
-    a, a:visited {
-        color: $loud-text;
-        text-decoration: none;
+div.main.lang-main {
+    ul {
+        @media (min-width: 767px) {
+            font-size: 24px;
+        }
     }
-    a:hover {
-        color: $hero-bg-highlight;
+
+    div.more-info {
+        transition: 0.3s all;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+
+        @media (min-width: 767px) {
+            font-size: 24px;
+        }
     }
 }
 

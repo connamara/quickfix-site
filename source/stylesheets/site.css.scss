@@ -398,9 +398,13 @@ body {
                         margin-left: 25px;
                     }
 
-                    li#top-link-support {
+                    li.rounded-right {
                         padding-right: 60px;
                         border-radius: 0 35px 35px 0;
+                    }
+
+                    li.extra-margin {
+                        margin-right: 400px;
                     }
                 }
             }
