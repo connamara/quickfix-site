@@ -1,6 +1,8 @@
 # Activate and configure extensions
 # https://middlemanapp.com/advanced/configuration/#configuring-extensions
 
+set :http_prefix, '/quickfix-site'
+
 set :build_dir, 'docs' # must use 'docs' for github-pages
 
 set :image_dir, 'images'
