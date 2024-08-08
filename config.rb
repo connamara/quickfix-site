@@ -1,5 +1,4 @@
 # comment this out for local dev!
-set :images_dir, '/quickfix-site/images'
 set :http_prefix, '/quickfix-site/'
 
 
