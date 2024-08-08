@@ -1,9 +1,11 @@
+# comment this out for local dev!
+set :images_dir, 'quickfix-site/images'
+
+
 # Activate and configure extensions
 # https://middlemanapp.com/advanced/configuration/#configuring-extensions
 
 set :build_dir, 'docs' # must use 'docs' for github-pages
-
-#set :image_dir, 'quickfix-site/'
 
 activate :autoprefixer do |prefix|
   prefix.browsers = "last 2 versions"
