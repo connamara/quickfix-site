@@ -9,18 +9,19 @@
     = javascript_include_tag 'main'
 
   :ruby
-    url_lang = current_page.url.match(/^\/(\w+)/)[1]
     is_doc = current_page.url.include?('documentation')
     is_download = current_page.url.include?('download')
     is_support = current_page.url.include?('support')
     is_about = !(is_doc || is_download || is_support)
 
-    pretty_lang = case url_lang.downcase
-      when 'c' then 'C++'
+    pagelang = current_page.data.language.downcase
+
+    pretty_lang = case pagelang.downcase
+      when 'c++' then 'C++'
       when 'go' then 'Go'
       when 'n' then 'n'
       when 'j' then 'J'
-      else url_lang
+      else pagelang
     end
 
 
@@ -51,7 +52,7 @@
   
 
                 -# QF/j doesn't have any language pages
-                - if url_lang == 'j'
+                - if pagelang == 'j'
                   %li.menu-item.top-level.lang-item.rounded-right.extra-margin#top-link-about{class: is_about && 'active'}
                     =link_to('About', './')
                 - else
@@ -71,15 +72,15 @@
                       %img.versions-arrow
                   %ul.sub-menu#versions-sub-menu
                     %li
-                      =link_to('/c', class: url_lang=='c' && 'active') do
+                      =link_to('/c', class: pagelang=='c++' && 'active') do
                         \/C++
                         %div.lang-subtext (Python, Ruby)
                     %li
-                      =link_to('/n', '/n', class: url_lang=='n' && 'active')
+                      =link_to('/n', '/n', class: pagelang=='n' && 'active')
                     %li
-                      =link_to('/Go', '/go', class: url_lang=='go' && 'active')
+                      =link_to('/Go', '/go', class: pagelang=='go' && 'active')
                     %li
-                      =link_to('/J', '/j', class: url_lang=='j' && 'active')
+                      =link_to('/J', '/j', class: pagelang=='j' && 'active')
 
                 -# This will never be active, because that page uses the general-page template
                 %li.menu-item.top-level#top-link-get-help
