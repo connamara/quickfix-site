@@ -25,7 +25,7 @@
       %div.row
         %div.header-container
           %div.site-branding
-            %a.custom-logo-link{href: '/'}
+            =link_to('/', class: 'custom-logo-link') do
               =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
   
           %nav#site-navigation.site-navigation
@@ -33,7 +33,7 @@
               %ul#primary-menu
   
                 %li.menu-item.top-level#top-link-home{class: is_homepage && 'active'}
-                  %a{href: '/'} Home
+                  =link_to('Home', '/')
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
                     %span.version-label-inner Versions
@@ -41,18 +41,18 @@
                       %img.versions-arrow
                   %ul.sub-menu#versions-sub-menu
                     %li
-                      %a{href: '/c'}
+                      =link_to('c') do
                         \/C++
                         %div.lang-subtext (Python, Ruby)
                     %li
-                      %a{href: '/n'} /n
+                      =link_to('/n', 'n')
                     %li
-                      %a{href: '/go'} /Go
+                      =link_to('/Go', 'go')
                     %li
-                      %a{href: '/j'} /J
+                      =link_to('/J', 'j')
   
                 %li.menu-item.top-level#top-link-get-help{class: is_gethelp && 'active'}
-                  %a{href: 'get-help/'} Get Help
+                  =link_to('Get Help', 'get-help/')
 
 
 

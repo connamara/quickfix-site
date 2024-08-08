@@ -3,23 +3,23 @@
     %div.top-footer
 
       %div.site-branding
-        %a{href: '/'}
+        =link_to('/') do
           =image_tag 'images/logo-for-white-bg.png'
 
       %div.menu-container
         %ul.menu
           %li
-            %a{href: '/'} Home
+            =link_to 'Home', '/'
           %li
-            %a{href: '/get-help'} Get Help
+            =link_to 'Get Help', 'get-help'
           %li
-            %a{href: '/c'} /C++
+            =link_to '/C++', 'c'
           %li
-            %a{href: '/go'} /Go
+            =link_to '/Go', 'go'
           %li
-            %a{href: '/n'} /n
+            =link_to '/n', 'n'
           %li
-            %a{href: '/j'} /J
+            =link_to '/J', 'j'
 
       %div.link-to-fixorg
         %a{href: 'https://www.fixtrading.org', target: '_blank'}
@@ -29,7 +29,7 @@
 
     %div.bottom-footer
       %div.privacy-policy
-        %a{href: '/privacy-policy'} Privacy Policy
+        =link_to 'Privacy Policy', 'privacy-policy'
       %div.copyright
         FIX Engine Ltd &copy;
         = Time.now.year

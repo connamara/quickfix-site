@@ -36,7 +36,7 @@
       %div.row
         %div.header-container
           %div.site-branding
-            %a.custom-logo-link{href: '/'}
+            =link_to('/', class: 'custom-logo-link') do
               =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
             %div.lang-version.mobile
               %span.slash /
@@ -53,16 +53,16 @@
                 -# QF/j doesn't have any language pages
                 - if url_lang == 'j'
                   %li.menu-item.top-level.lang-item.rounded-right.extra-margin#top-link-about{class: is_about && 'active'}
-                    %a{href: url_lang} About
+                    =link_to('About', url_lang)
                 - else
                   %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
-                    %a{href: url_lang} About
+                    =link_to('About', url_lang)
                   %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
-                    %a{href: "#{url_lang}/documentation"} Documentation
+                    =link_to('Documentation', "#{url_lang}/documentation")
                   %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
-                    %a{href: "#{url_lang}/download"} Download
+                    =link_to('Download', "#{url_lang}/download")
                   %li.menu-item.top-level.lang-item.rounded-right#top-link-support{class: is_support && 'active'}
-                    %a{href: "#{url_lang}/support"} Support
+                    =link_to('Support', "#{url_lang}/support")
 
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
@@ -71,19 +71,19 @@
                       %img.versions-arrow
                   %ul.sub-menu#versions-sub-menu
                     %li
-                      %a{href: '/c', class: url_lang=='c' && 'active'}
+                      =link_to('c', class: url_lang=='c' && 'active') do
                         \/C++
                         %div.lang-subtext (Python, Ruby)
                     %li
-                      %a{href: '/n', class: url_lang=='n' && 'active'} /n
+                      =link_to('/n', 'n', class: url_lang=='n' && 'active')
                     %li
-                      %a{href: '/go', class: url_lang=='go' && 'active'} /Go
+                      =link_to('/Go', 'go', class: url_lang=='go' && 'active')
                     %li
-                      %a{href: '/j', class: url_lang=='j' && 'active'} /J
+                      =link_to('/J', 'j', class: url_lang=='j' && 'active')
 
                 -# This will never be active, because that page uses the general-page template
                 %li.menu-item.top-level#top-link-get-help
-                  %a{href: '/get-help'} Get Help
+                  =link_to('Get Help', 'get-help/')
 
     = yield
 
