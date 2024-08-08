@@ -1,5 +1,8 @@
 # comment this out for local dev!
-set :images_dir, 'quickfix-site/images'
+set :images_dir, '/quickfix-site/images'
+set :http_prefix, '/quickfix-site/'
+
+
 
 
 # Activate and configure extensions
