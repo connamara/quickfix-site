@@ -4,9 +4,9 @@
     %meta{charset: 'utf-8'}
     %meta{name: 'viewport', content: 'width=device-width, initial-scale=1, shrink-to-fit=no'}
     %title= current_page.data.title || 'QuickFIX Engine'
-    = stylesheet_link_tag 'reset', relative: true
-    = stylesheet_link_tag 'site', relative: true
-    = javascript_include_tag 'main', relative: true
+    = stylesheet_link_tag 'reset'
+    = stylesheet_link_tag 'site'
+    = javascript_include_tag 'main'
 
   :ruby
     url_lang = current_page.url.match(/^\/(\w+)/)[1]
