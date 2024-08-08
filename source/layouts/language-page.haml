@@ -53,16 +53,16 @@
                 -# QF/j doesn't have any language pages
                 - if url_lang == 'j'
                   %li.menu-item.top-level.lang-item.rounded-right.extra-margin#top-link-about{class: is_about && 'active'}
-                    =link_to('About', url_lang)
+                    =link_to('About', './')
                 - else
                   %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
-                    =link_to('About', url_lang)
+                    =link_to('About', './')
                   %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
-                    =link_to('Documentation', "#{url_lang}/documentation")
+                    =link_to('Documentation', "documentation")
                   %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
-                    =link_to('Download', "#{url_lang}/download")
+                    =link_to('Download', "download")
                   %li.menu-item.top-level.lang-item.rounded-right#top-link-support{class: is_support && 'active'}
-                    =link_to('Support', "#{url_lang}/support")
+                    =link_to('Support', "support")
 
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
@@ -71,19 +71,19 @@
                       %img.versions-arrow
                   %ul.sub-menu#versions-sub-menu
                     %li
-                      =link_to('c', class: url_lang=='c' && 'active') do
+                      =link_to('/c', class: url_lang=='c' && 'active') do
                         \/C++
                         %div.lang-subtext (Python, Ruby)
                     %li
-                      =link_to('/n', 'n', class: url_lang=='n' && 'active')
+                      =link_to('/n', '/n', class: url_lang=='n' && 'active')
                     %li
-                      =link_to('/Go', 'go', class: url_lang=='go' && 'active')
+                      =link_to('/Go', '/go', class: url_lang=='go' && 'active')
                     %li
-                      =link_to('/J', 'j', class: url_lang=='j' && 'active')
+                      =link_to('/J', '/j', class: url_lang=='j' && 'active')
 
                 -# This will never be active, because that page uses the general-page template
                 %li.menu-item.top-level#top-link-get-help
-                  =link_to('Get Help', 'get-help/')
+                  =link_to('Get Help', '/get-help')
 
     = yield
 
