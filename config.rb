@@ -3,6 +3,8 @@
 
 set :build_dir, 'docs' # must use 'docs' for github-pages
 
+set :image_dir, 'images'
+
 activate :autoprefixer do |prefix|
   prefix.browsers = "last 2 versions"
 end
