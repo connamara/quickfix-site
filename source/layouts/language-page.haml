@@ -37,7 +37,7 @@
       %div.row
         %div.header-container
           %div.site-branding
-            =link_to('/', class: 'custom-logo-link') do
+            =link_to(root_url('/'), class: 'custom-logo-link') do
               =image_tag 'logo-for-dark-bg.svg', alt: 'QuickFIX Engine Logo', width: 173, height: 71
             %div.lang-version.mobile
               %span.slash /
@@ -59,11 +59,11 @@
                   %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
                     =link_to('About', './')
                   %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
-                    =link_to('Documentation', "documentation")
+                    =link_to('Documentation', "./documentation/")
                   %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
-                    =link_to('Download', "download")
+                    =link_to('Download', "./download/")
                   %li.menu-item.top-level.lang-item.rounded-right#top-link-support{class: is_support && 'active'}
-                    =link_to('Support', "support")
+                    =link_to('Support', "support/", relative: true)
 
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
@@ -72,19 +72,19 @@
                       %img.versions-arrow
                   %ul.sub-menu#versions-sub-menu
                     %li
-                      =link_to('/c', class: pagelang=='c++' && 'active') do
+                      =link_to(root_url('/c/'), class: pagelang=='c++' && 'active') do
                         \/C++
                         %div.lang-subtext (Python, Ruby)
                     %li
-                      =link_to('/n', '/n', class: pagelang=='n' && 'active')
+                      =link_to('/n', root_url('/n/'), class: pagelang=='n' && 'active')
                     %li
-                      =link_to('/Go', '/go', class: pagelang=='go' && 'active')
+                      =link_to('/Go', root_url('/go/'), class: pagelang=='go' && 'active')
                     %li
-                      =link_to('/J', '/j', class: pagelang=='j' && 'active')
+                      =link_to('/J', root_url('/j/'), class: pagelang=='j' && 'active')
 
                 -# This will never be active, because that page uses the general-page template
                 %li.menu-item.top-level#top-link-get-help
-                  =link_to('Get Help', '/get-help')
+                  =link_to('Get Help', root_url('/get-help/'))
 
     = yield
 
