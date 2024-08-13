@@ -1,0 +1,77 @@
+---
+title: Go - QuickFIX Engine
+layout: language-page
+language: go
+---
+
+%div.hero.lang-hero.section
+  %div.dot-banner-littledots-mobile
+    =image_tag 'dot-banner-littledots.png'
+  %div.nine-dots
+    =image_tag 'nine-dots.png'
+  %div.dot-banner
+    =image_tag 'dot-banner.png'
+
+  %div.section-inner
+    %h1 A full-featured messaging engine for FIX, in Go
+    %p QuickFIX/Go is a FIX Protocol implementation for the Go programming language.
+
+
+%div.main.section.lang-main#main
+  %div.section-inner
+    %p{style: "border: 1px orange solid; padding: 30px;"} TODO: fill in download/docs/github links here
+
+    %h2 About QuickFIX/Go
+    %ul
+      %li
+        100% free and open source with a liberal
+        #{link_to 'license', 'https://github.com/quickfixgo/quickfix/blob/master/LICENSE.txt', target: '_blank'}
+      %li
+        Full source code available on
+        #{link_to 'GitHub', 'https://github.com/quickfixgo/quickfix', target: '_blank'}
+      %li Supports FIX versions 4.0 – 5.0SP2
+      %li Runs on any hardware and operating system supported by Go (1.18+ required)
+      %li Spec driven run-time message validation
+      %li Spec driven code generation of type-safe FIX messages, fields, and repeating groups
+      %li Support for protocol customizations
+      %li Session state storage options: SQL, File, In Memory
+      %li Logging options: File, Screen
+      %li Failover and High Availability
+      %li Daily and weekly scheduling of session connections
+      %li Integrated support for SSL communicaitons
+      %li Automated unit and acceptance tests
+      %li= link_to 'Example applications', 'https://github.com/quickfixgo/examples', target: '_blank'
+      %li= link_to 'Commercial Support available', root_url('/get-help/')
+    %div.arrow-link
+      %a{href: 'https://quickfixj.org', target: '_blank'}
+        Documentation
+        = right_arrow
+
+
+    %h2 Contribute
+    %p Visit the Github repo to contribute
+    %div.arrow-link
+      %a{href: 'https://github.com/quickfixgo/quickfix', target: '_blank'}
+        Visit Github
+        = right_arrow
+
+    %h2 Credits
+    %ul
+      %li Thanks to Oren Miller, the creator of QuickFIX
+      %li
+        Thanks to Jim Downs, CEO of
+        = link_to 'Connamara Systems', 'https://connamara.com', target: '_blank'
+
+      -# This site is not showing the gopher artwork, so comment this out
+      -#%li
+        Go Gopher artwork by
+        = link_to 'Olga Shalakhina', 'https://www.facebook.com/olga.shalakhina', target: '_blank'
+        under
+        = link_to 'CC 3.0 license', 'http://creativecommons.org/licenses/by/3.0/', target: '_blank'
+        based on original artwork by
+        = link_to 'Renée French', 'http://reneefrench.blogspot.com/', target: '_blank'
+    %div.arrow-link
+      %a{href: 'https://github.com/quickfixgo/quickfix/releases', target: '_blank'}
+        Downloads
+        = right_arrow
+

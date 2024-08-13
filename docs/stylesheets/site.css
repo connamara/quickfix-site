@@ -240,7 +240,8 @@ div.section {
     @media (min-width: 767px) {
       div.section h1, div.section h2 {
         font-size: 48px; } }
-  div.section p + h1, div.section p + h2, div.section p + h3 {
+  div.section p + h1, div.section p + h2, div.section p + h3,
+  div.section div + h1, div.section div + h2, div.section div + h3 {
     margin-top: 70px; }
   div.section ul {
     -webkit-transition: 0.3s all;
@@ -425,14 +426,14 @@ div.main {
   div.main.lang-main ul {
     font-size: 24px; } }
 
-div.main.lang-main div.more-info {
+div.main.lang-main div.arrow-link {
   -webkit-transition: 0.3s all;
   transition: 0.3s all;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: 0.02em; }
   @media (min-width: 767px) {
-    div.main.lang-main div.more-info {
+    div.main.lang-main div.arrow-link {
       font-size: 24px; } }
 body.get-help h2 {
   font-size: 32px;

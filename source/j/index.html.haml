@@ -4,6 +4,10 @@ layout: language-page
 language: j
 ---
 
+:ruby
+  puts foo
+  puts right_arrow
+
 %div.hero.lang-hero.section
   %div.dot-banner-littledots-mobile
     =image_tag 'dot-banner-littledots.png'
@@ -56,10 +60,8 @@ language: j
       %li Many automated unit and acceptance tests.
       %li Example applications: Simple Swing order entry UI and a console-based order execution simulator.
       %li Commercial support available.
-    %div.more-info
+    %div.arrow-link
       %a{href: 'https://quickfixj.org', target: '_blank'}
         More information
-        %svg{xmlns: 'http://www.w3.org/2000/svg', width: 15, height: 16, viewBox: '0 0 15 16', fill: 'none'}
-          %path{fill: '#EC644B', d: 'M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z'}
-    
+        = right_arrow
 
