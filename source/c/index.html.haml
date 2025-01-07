@@ -14,16 +14,45 @@ language: c++
 
   %div.section-inner
     %h1 FIX for C++, Python, and Ruby
-    %p The original QuickFIX engine!
-    %p It implements the FIX Protocol in C++.
+    %p
+      %strong The original QuickFIX engine!
+    %p
+      It implements the
+      = link_to('FIX Protocol', 'http://fixtradingcommunity.org/', target: '_blank')
+      in C++.
     %p Ruby and Python interface bindings are also available!
     %p QuickFIX/C++ is 100% free and open source with a liberal license.
 
 
-%div.main.section.lang_main#main
-  %div.section-inner
-    %p{style: "border: 1px orange solid; padding: 30px;"} TODO: fill in download/docs/github links here
+%div.main.section.lang-main#main
 
+  %div.action-links
+    %div.action-link
+      = link_to('download/') do
+        = image_tag 'icons/cloud-download.svg'
+        %div.text
+          %div.top Visit the
+          %div.bottom
+            downloads page
+            = right_arrow
+    %div.action-link
+      = link_to('documentation') do
+        = image_tag 'icons/document.svg'
+        %div.text
+          %div.top View
+          %div.bottom
+            the docs
+            = right_arrow
+    %div.action-link
+      = link_to('https://github.com/quickfix/quickfix') do
+        = image_tag 'icons/code-tag.svg'
+        %div.text
+          %div.top Visit the
+          %div.bottom
+            github
+            = right_arrow
+
+  %div.section-inner
     %h2 Credits
     %p
       Thanks to Oren Miller, the creator of QuickFIX.
@@ -33,6 +62,6 @@ language: c++
       #{link_to 'Connamara Systems', 'https://connamara.com', target: '_blank'},
       for supporting the open-source initiative for QuickFIX.
     %p
-      And of course, thanks to
+      And of course, thanks to those
       who have helped make make QuickFIX the robust project that it is today.
 

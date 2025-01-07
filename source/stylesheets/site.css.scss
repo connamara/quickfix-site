@@ -36,6 +36,14 @@ nav {
     font-weight: bold;
 }
 
+svg.right-arrow {
+    vertical-align: middle;
+
+    path: {
+        //stroke: black;
+    }
+}
+
 @import 'nav-hamburger';
 @import 'footer';
 @import 'section';
