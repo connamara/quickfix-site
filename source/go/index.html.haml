@@ -14,13 +14,44 @@ language: go
 
   %div.section-inner
     %h1 A full-featured messaging engine for FIX, in Go
-    %p QuickFIX/Go is a FIX Protocol implementation for the Go programming language.
+    %p
+      QuickFIX/Go is a
+      = link_to('FIX Protocol', 'http://fixtradingcommunity.org/', target: '_blank')
+      implementation for the
+      #{link_to('Go programming language', 'https://golang.org/')}.
 
 
 %div.main.section.lang-main#main
-  %div.section-inner
-    %p{style: "border: 1px orange solid; padding: 30px;"} TODO: fill in download/docs/github links here
 
+  %div.action-links-container
+    %div.action-links
+      %div.action-link
+        = link_to('https://github.com/quickfixgo/quickfix/releases') do
+          = image_tag 'icons/cloud-download.svg'
+          %div.text
+            %div.top Visit the
+            %div.bottom
+              downloads page
+              = right_arrow
+      %div.action-link
+        = link_to('documentation') do
+          = image_tag 'icons/document.svg'
+          %div.text
+            %div.top View
+            %div.bottom
+              the docs
+              = right_arrow
+      %div.action-link
+        = link_to('https://github.com/quickfixgo/examples') do
+          = image_tag 'icons/code-tag.svg'
+          %div.text
+            %div.top Examine some
+            %div.bottom
+              example applications
+              = right_arrow
+
+
+  %div.section-inner
     %h2 About QuickFIX/Go
     %ul
       %li
@@ -43,7 +74,7 @@ language: go
       %li= link_to 'Example applications', 'https://github.com/quickfixgo/examples', target: '_blank'
       %li= link_to 'Commercial Support available', root_url('/get-help/')
     %div.arrow-link
-      %a{href: 'https://quickfixj.org', target: '_blank'}
+      %a{href: 'documentation'}
         Documentation
         = right_arrow
 
