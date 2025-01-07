@@ -26,13 +26,17 @@ div.hero.lang-hero {
     padding-top: 286px;
     padding-bottom: 190px;
 
+    @media (max-width: 768px) {
+        padding-top: 235px;
+    }
+
     div.dot-banner-littledots-mobile img {
         position: absolute;
         right: 0;
-        bottom: -38px;
+        bottom: -90px;
         z-index: 5;
 
-        @media (min-width: 992px) { display: none; }
+        @media (min-width: 769px) { display: none; }
     }
 
     div.nine-dots {
@@ -51,10 +55,10 @@ div.hero.lang-hero {
     div.dot-banner {
         position: absolute;
         right: 0;
-        bottom: -52px;
+        bottom: -60px;
         z-index: 5;
 
-        @media (max-width: 993px) { display: none; }
+        @media (max-width: 768px) { display: none; }
     }
 
     h1 {

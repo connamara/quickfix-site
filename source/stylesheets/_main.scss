@@ -27,6 +27,121 @@ div.main.lang-main {
             font-size: 24px;
         }
     }
+
+    div.action-links {
+        display: flex;
+        flex-direction: column;
+
+        position: relative;
+        top: -220px;
+        background-color: white;
+        border-radius: 16px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 330px;
+        z-index: 7;
+        padding: 51px 15px 43px 15px;
+        box-shadow: 0px 7px 64px rgba(0, 0, 0, 0.07);
+
+        @media (min-width: 767px) {
+            flex-direction: row;
+            flex-wrap: wrap;
+
+            width: 100%;
+            max-width: 690px;
+            border-radius: 0 16px 16px 0;
+            z-index: 6;
+
+        }
+
+        @media (min-width: 992px) {
+            max-width: 960px;
+            padding-bottom: 20px;
+        }
+
+        @media (min-width: 1200px) {
+            max-width: 1088px;
+        }
+
+        @media (max-width: 767px) {
+            padding-left: 23px;
+            padding-right: 23px;
+        }
+    }
+
+    @media (min-width: 767px) {
+        div.action-links::before {
+            position: absolute;
+            content: "";
+            width: 5%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: $standard-bg-color;
+            z-index: 1;
+        }
+
+        div.action-links::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            left: -100%;
+            top: 0;
+            background: $standard-bg-color;
+            box-shadow: 0px 7px 64px rgba(0, 0, 0, 0.07);
+            z-index: 0;
+        }
+    }
+
+    div.action-links {
+        div.action-link {
+            margin-bottom: 51px;
+            z-index: 2;
+
+            img {
+                display: inline-block;
+                height: 42px;
+                width: 42px;
+                vertical-align: top;
+
+                @media (min-width: 767px) {
+                    height: 48px;
+                    width: 48px;
+		}
+            }
+            div.text {
+                display: inline-block;
+                font-size: 20px;
+		margin-left: 18px;
+                div.top {
+                    display: block;
+                    color: $standard-text-color !important;
+                }
+                div.bottom {
+                    display: block;
+                    font-weight: 600;
+                    // path { stroke: red; }
+                    @media (min-width: 767px) {
+                        font-size: 24px;
+                    }
+                }
+            }
+
+            @media (min-width: 767px) {
+                margin-right: 57px;
+                img { vertical-align: baseline; }
+                div.text { line-height: 1.3; }
+            }
+
+        }
+
+        div.action-link:last-child { margin-bottom: 0; }
+    }
+}
+
+div.main.lang-main .section-inner {
+    margin-top: -80px;
 }
 
 body.get-help {

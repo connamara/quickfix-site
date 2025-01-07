@@ -13,25 +13,55 @@ language: n
     =image_tag 'dot-banner.png'
 
   %div.section-inner
-    %h1 Free, Fast, Native.
-    %h1 The best FIX Engine for .NET
-    %p QuickFIX/n implements the FIX Protocol on .NET.
+    %h1
+      Free, Fast, Native.
+      %br
+      The best FIX Engine for .NET
+    %p
+      QuickFIX/n implements the
+      = link_to('FIX Protocol', 'http://fixtradingcommunity.org/', target: '_blank')
+      on .NET.
     %p QuickFIX/n is 100% free and open source with a liberal license.
 
 
 %div.main.section.lang-main#main
-  %div.section-inner
-    %p{style: "border: 1px orange solid; padding: 30px;"} TODO: fill in download/docs/github links here
 
-    %h2 Comparisons to the Original
+  %div.action-links-container
+    %div.action-links
+      %div.action-link
+        = link_to('download') do
+          = image_tag 'icons/cloud-download.svg'
+          %div.text
+            %div.top Visit the
+            %div.bottom
+              downloads page
+              = right_arrow
+      %div.action-link
+        = link_to('documentation') do
+          = image_tag 'icons/document.svg'
+          %div.text
+            %div.top View
+            %div.bottom
+              the docs
+              = right_arrow
+      %div.action-link
+        = link_to('examples') do
+          = image_tag 'icons/code-tag.svg'
+          %div.text
+            %div.top Examine some
+            %div.bottom
+              example applications
+              = right_arrow
+
+  %div.section-inner
+    %h2 Inspired by the Original
     %p
       QuickFIX/n is a C#-based port of QuickFIX for .NET platforms, based on the original
       #{link_to 'C++ QuickFIX engine', '/c', target: '_blank'}.
-      C++ QuickFIX.
     %p
-      The goal of QuickFIX/n is to create an open-source FIX engine that
+      The goal for QuickFIX/n is to be an open-source FIX engine that
       feels native to C#.  (The C++ QuickFIX project used to maintain a C# wrapper
-      which had been used successfully in .NET for many years, but it resulted in code
+      which had been used successfully in .NET for many years, but resulted in code
       that was not idiomatic to C#.)
 
     %p
@@ -43,14 +73,33 @@ language: n
       QuickFIX/n uses the QuickFIX name with the full backing and support of QuickFIX
       and its creator Oren Miller.
 
+    %h2 Contribute
+    %p
+      QuickFIX/n is an open source project and we welcome your contributions to
+      the project on github.
+    %p
+      Start by forking the
+      =link_to('repository', 'http://github.com/connamara/quickfixn', target: '_blank')
+      on github.  
+      Information on code generation, how to build the project, tests, etc. can
+      be found in README.md at the top level of the project.
+    %p
+      When your changes are complete, create a pull request.
+      Every pull request should have a accompanying unit tests to ensure fast
+      acceptance of your contributions. We will run your tests in addition to
+      reviewing your changes. See the UnitTests directory for examples of
+      existing unit tests.
+    
+
     %h2 Credits
     %p
-      Work on QuickFIX/n is sponsored by 
+      QuickFIX/n was created and continues to be sponsored by 
       #{link_to 'Connamara Systems', 'https://connamara.com', target: '_blank'},
+      who have been involved with the original QuickFIX project since its inception.
     %p
-      And special thanks to all the code contributors
+      Special thanks to all the code contributors
       who have spent time analyzing code and submitting fixes.
       This project would not be where it is without all of you.
     %p
-      TODO: put the contributor name list in here.  It's really long, so maybe put it on a new page.
+      %strong TODO: put the contributor name list in here.  It's really long, so maybe put it on a new page.
 
