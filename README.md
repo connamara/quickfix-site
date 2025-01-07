@@ -16,6 +16,13 @@ Use Middleman to create the website in `docs/`.
 > bundle exec middleman build
 ```
 
+## for development:
+
+This command will run a server at `http://localhost:4567` and always serve your latest changes:
+
+```
+> bundle exec middleman server
+```
 
 
 # Page structure notes:
