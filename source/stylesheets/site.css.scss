@@ -36,6 +36,27 @@ nav {
     font-weight: bold;
 }
 
+.bang-command {
+    padding: 20px 25px 20px 15px;
+    color: #e83e8c;
+    background-color: #eeeff4;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: "Roboto Mono", monospace;
+
+    img {
+        display: inline-block;
+        height: 33px;
+        width: 33px;
+        vertical-align: middle;
+    }
+
+    div.content {
+        display: inline-block;
+        vertical-align: middle;
+    }
+}
+
 svg.right-arrow {
     vertical-align: middle;
 
