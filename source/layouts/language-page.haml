@@ -59,11 +59,13 @@
                   %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
                     =link_to('About', './')
                   %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
-                    =link_to('Documentation', "./documentation/")
+                    =link_to('Documentation', './documentation')
                   %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
-                    =link_to('Download', "./download/")
+                    - dl_name = pagelang=='go' ? 'Releases' : 'Download'
+                    - dl_url = pagelang=='go' ? './releases' : './download'
+                    =link_to(dl_name, dl_url)
                   %li.menu-item.top-level.lang-item.rounded-right#top-link-support{class: is_support && 'active'}
-                    =link_to('Support', "support/", relative: true)
+                    =link_to('Support', 'support', relative: true)
 
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler

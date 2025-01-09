@@ -5,7 +5,7 @@ language: go
 ---
 
 %div.hero.lang-hero.section
-  %div.dot-banner-littledots-mobile
+  %div.dot-banner-littledots-mobile.below-the-line
     =image_tag 'dot-banner-littledots.png'
   %div.nine-dots
     =image_tag 'nine-dots.png'
@@ -18,14 +18,14 @@ language: go
       QuickFIX/Go is a
       = link_to('FIX Protocol', 'http://fixtradingcommunity.org/', target: '_blank')
       implementation for the
-      #{link_to('Go programming language', 'https://golang.org/')}.
+      #{link_to('Go programming language', 'https://golang.org/', target: '_blank')}.
 
 
 %div.main.section.lang-main#main
 
   %div.action-links
     %div.action-link
-      = link_to('https://github.com/quickfixgo/quickfix/releases') do
+      = link_to('https://github.com/quickfixgo/quickfix/releases', target: '_blank') do
         = image_tag 'icons/cloud-download.svg'
         %div.text
           %div.top Visit the
@@ -41,7 +41,7 @@ language: go
             the docs
             = right_arrow
     %div.action-link
-      = link_to('https://github.com/quickfixgo/examples') do
+      = link_to('https://github.com/quickfixgo/examples', target: '_blank') do
         = image_tag 'icons/code-tag.svg'
         %div.text
           %div.top Examine some
@@ -73,7 +73,7 @@ language: go
       %li= link_to 'Example applications', 'https://github.com/quickfixgo/examples', target: '_blank'
       %li= link_to 'Commercial Support available', root_url('/get-help/')
     %div.arrow-link
-      %a{href: 'documentation'}
+      = link_to('documentation') do
         Documentation
         = right_arrow
 
@@ -81,7 +81,7 @@ language: go
     %h2 Contribute
     %p Visit the Github repo to contribute
     %div.arrow-link
-      %a{href: 'https://github.com/quickfixgo/quickfix', target: '_blank'}
+      = link_to('https://github.com/quickfixgo/quickfix', target: '_blank') do
         Visit Github
         = right_arrow
 
@@ -101,7 +101,7 @@ language: go
         based on original artwork by
         = link_to 'Renée French', 'http://reneefrench.blogspot.com/', target: '_blank'
     %div.arrow-link
-      %a{href: 'https://github.com/quickfixgo/quickfix/releases', target: '_blank'}
+      = link_to('https://github.com/quickfixgo/quickfix/releases', target: '_blank') do
         Downloads
         = right_arrow
 

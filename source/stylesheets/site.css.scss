@@ -36,6 +36,27 @@ nav {
     font-weight: bold;
 }
 
+.bang-container {
+    display: flex;
+    flex-direction: row;
+    padding: 20px 25px 20px 15px;
+    background-color: $bang-bg;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: "Nunito Sans", sans-serif;
+
+    img {
+        padding-right: 10px;
+        height: 40px;
+        width: 40px;
+    }
+}
+
+.bang-container.code {
+    color: $bang-code;
+    font-family: "Roboto Mono", monospace;
+}
+
 svg.right-arrow {
     vertical-align: middle;
 

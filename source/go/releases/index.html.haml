@@ -1,0 +1,46 @@
+---
+title: Go Releases - QuickFIX Engine
+layout: language-page
+language: go 
+---
+
+%div.hero.lang-hero.download.section
+  %div.dot-banner-littledots-mobile
+    =image_tag 'dot-banner-littledots.png'
+
+  %div.section-inner
+    %h1
+      The latest version
+      %br
+      of QuickFIX/Go
+
+    %div.hero-download-buttons
+      = link_to('https://github.com/quickfixgo/quickfix', target: '_blank', class: 'normal') do
+        = image_tag('github.svg', width: '16px', height: '16px')
+        View the project on GitHub
+
+%div.main.section.download-buttons-section#main
+  %div.section-inner.download-buttons-section
+    %h2 Releases
+
+    %p
+      QuickFIX/Go releases are subject to
+      = "#{link_to('Semantic Versioning', 'http://semver.org/', target: '_blank')}."
+      Major version zero (0.y.z) is for initial development.
+      Anything may change at any time.
+      The public API should not be considered stable;
+      however, we do not expect any major breaking changes
+      should you decide to start writing apps with QuickFIX/Go.
+
+    %p
+      Check out the
+      =link_to('docs', '/go/documentation/')
+      and
+      =link_to('examples', 'https://github.com/quickfixgo/examples', target: '_blank')
+      to get started.
+      Bug reports, bug fixes and pull requests are very welcome!
+
+    %div.arrow-link
+      =link_to('https://github.com/quickfixgo/quickfix', target: '_blank') do
+        To get started, check out the project readme on GitHub
+        = right_arrow

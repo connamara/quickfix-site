@@ -13,15 +13,15 @@ helpers do
     "#{config.http_prefix}#{relative_to_root}"
   end
 
-  #def foo
-  #  content_tag(:div, class: 'some_class') do
-  #    content_tag(:div, "foo", id: "id")
-  #  end
-  #end
-
   def right_arrow
     content_tag(:svg, xmlns: 'http://www.w3.org/2000/svg', width: 15, height: 16, viewBox: '0 0 15 16', fill: 'none', class: 'right-arrow') do
       tag('path', fill: '#EC644B', d: 'M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z', open: false)
+    end
+  end
+
+  def download_icon
+    content_tag(:svg, xmlns: 'http://www.w3.org/2000/svg', width: 17, height: 16, viewBox: '0 0 17 16', fill: 'none', class: 'download-icon') do
+      tag('path', fill: 'white', d: 'M12.9115 14.6666H3.57812V13.3333H12.9115V14.6666ZM8.24479 11.9999L4.24479 7.99992L5.18479 7.05992L7.57812 9.44659V1.33325H8.91146V9.44659L11.3048 7.05992L12.2448 7.99992L8.24479 11.9999Z')
     end
   end
 end

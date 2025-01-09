@@ -5,7 +5,7 @@ language: c++
 ---
 
 %div.hero.lang-hero.section
-  %div.dot-banner-littledots-mobile
+  %div.dot-banner-littledots-mobile.below-the-line
     =image_tag 'dot-banner-littledots.png'
   %div.nine-dots
     =image_tag 'nine-dots.png'
@@ -28,7 +28,7 @@ language: c++
 
   %div.action-links
     %div.action-link
-      = link_to('download/') do
+      = link_to('download') do
         = image_tag 'icons/cloud-download.svg'
         %div.text
           %div.top Visit the
@@ -44,7 +44,7 @@ language: c++
             the docs
             = right_arrow
     %div.action-link
-      = link_to('https://github.com/quickfix/quickfix') do
+      = link_to('https://github.com/quickfix/quickfix', target: '_blank') do
         = image_tag 'icons/code-tag.svg'
         %div.text
           %div.top Visit the
