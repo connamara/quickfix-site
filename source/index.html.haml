@@ -36,7 +36,7 @@ add_body_class: homepage
       ready(function() {
         document.getElementById('click-to-down').onclick = goToMain;
       });
-    %a#click-to-down{href: 'javascript:'}
+    =link_to('javascript:', id: 'click-to-down') do
       =image_tag 'arrow-down.svg'
 
 %div.main.section#main

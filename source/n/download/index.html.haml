@@ -1,5 +1,5 @@
 ---
-title: n Downloads - QuickFIX Engine
+title: .NET Downloads - QuickFIX Engine
 layout: language-page
 language: n 
 ---
@@ -19,7 +19,7 @@ language: n
         = download_icon
         \.zip
       = " "
-      = link_to('https://github.com/connamara/quickfixn', class: 'normal') do
+      = link_to('https://github.com/connamara/quickfixn', target: '_blank', class: 'normal') do
         = image_tag('github.svg', width: '16px', height: '16px')
         View the code on GitHub
 
@@ -29,16 +29,16 @@ language: n
     %h2 NuGet
     %p{style: "margin-bottom: 30px"} We began publishing NuGet packages starting with v1.10.0.
     %div.download-buttons
-      =link_to('https://www.nuget.org/packages/QuickFIXn.Core/') do
+      =link_to('https://www.nuget.org/packages/QuickFIXn.Core/', target: '_blank') do
         %div.primary-text QuickFIXn.Core
         %div.secondary-text The Engine Core
         = image_tag('arrow-up-right.svg', class: 'arrow')
-      =link_to('https://www.nuget.org/packages/QuickFIXn.FIXT1.1/') do
+      =link_to('https://www.nuget.org/packages/QuickFIXn.FIXT1.1/', target: '_blank') do
         %div.primary-text QuickFIXn.FIXT1.1
         %div.secondary-text Transport message definitions for FIX5+
         = image_tag('arrow-up-right.svg', class: 'arrow')
       -['4.0','4.1','4.2','4.3','4.4','5.0','5.0SP1','5.0SP2'].each do |ver|
-        =link_to("https://www.nuget.org/packages/QuickFIXn.FIX#{ver}/") do
+        =link_to("https://www.nuget.org/packages/QuickFIXn.FIX#{ver}/", target: '_blank') do
           %div.primary-text
             = "QuickFIXn.FIX#{ver}"
           %div.secondary-text
@@ -61,6 +61,6 @@ language: n
           = download_icon
 
     %div.arrow-link
-      %a{href: 'https://github.com/quickfix/quickfix', target: '_blank'}
+      =link_to('https://github.com/quickfix/quickfix', target: '_blank') do
         View the tagged sources for these older versions on GitHub
         = right_arrow

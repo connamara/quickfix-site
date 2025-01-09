@@ -19,7 +19,7 @@ language: c++
         = download_icon
         \.zip
       = " "
-      = link_to('https://github.com/quickfix/quickfix', class: 'normal') do
+      = link_to('https://github.com/quickfix/quickfix', class: 'normal', target: '_blank') do
         = image_tag('github.svg', width: '16px', height: '16px')
         View the code on GitHub
 
@@ -28,27 +28,27 @@ language: c++
     %h2 Downloads
 
     %div.download-buttons
-      =link_to("http://prdownloads.sourceforge.net/quickfix/quickfix-1.15.1.zip") do
+      =link_to('http://prdownloads.sourceforge.net/quickfix/quickfix-1.15.1.zip') do
         %div.primary-text QuickFIX/C++ - v 1.15.1
         %div.secondary-text Source .Zip
         = image_tag('arrow-up-right.svg', class: 'arrow')
-      =link_to("http://prdownloads.sourceforge.net/quickfix/quickfix-1.15.1.tar.gz") do
+      =link_to('http://prdownloads.sourceforge.net/quickfix/quickfix-1.15.1.tar.gz') do
         %div.primary-text QuickFIX/C++ - v 1.15.1
         %div.secondary-text Source Tar
         = image_tag('arrow-up-right.svg', class: 'arrow')
-      =link_to("http://prdownloads.sourceforge.net/quickfix/quickfix-bin-vs12-1.15.1.zip") do
+      =link_to('http://prdownloads.sourceforge.net/quickfix/quickfix-bin-vs12-1.15.1.zip') do
         %div.primary-text QuickFIX/C++ - v 1.15.1
         %div.secondary-text VS12 Binary
         = image_tag('arrow-up-right.svg', class: 'arrow')
-      =link_to("http://prdownloads.sourceforge.net/quickfix/quickfix-bin-vs14-1.15.1.zip") do
+      =link_to('http://prdownloads.sourceforge.net/quickfix/quickfix-bin-vs14-1.15.1.zip') do
         %div.primary-text QuickFIX/C++ - v 1.15.1
         %div.secondary-text VS14 Binary
         = image_tag('arrow-up-right.svg', class: 'arrow')
-      =link_to("http://prdownloads.sourceforge.net/quickfix/quickfix-bin-vs15-1.15.1.zip") do
+      =link_to('http://prdownloads.sourceforge.net/quickfix/quickfix-bin-vs15-1.15.1.zip') do
         %div.primary-text QuickFIX/C++ - v 1.15.1
         %div.secondary-text VS15 Binary
         = image_tag('arrow-up-right.svg', class: 'arrow')
-      =link_to("https://sourceforge.net/projects/quickfix/files/quickfix/") do
+      =link_to('https://sourceforge.net/projects/quickfix/files/quickfix/', target: '_blank') do
         %div.primary-text QuickFIX/C++ - v 1.15.1
         %div.secondary-text Older Versions
         = image_tag('arrow-up-right.svg', class: 'arrow')
@@ -63,6 +63,6 @@ language: c++
 
     %h2 Github Repository
     %div.arrow-link
-      %a{href: 'https://github.com/quickfix/quickfix', target: '_blank'}
+      =link_to('https://github.com/quickfix/quickfix', target: '_blank') do
         https://github.com/quickfix/quickfix
         = right_arrow
