@@ -112,6 +112,17 @@ div.hero.lang-hero.download {
             padding-bottom: 5px;
 
             img { margin-bottom: -3px; }
+            svg {
+                margin-right: 5px;
+                width: 16px;
+                height: 17px;
+                margin-bottom: -3px;
+                path {
+                    fill: $hero-text-color;
+                    color: $hero-text-color;
+                    stroke: $hero-text-color;
+                }
+            }
         }
         @media (max-width: 767px) {
             a {

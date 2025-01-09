@@ -7,10 +7,6 @@ language: c++
 %div.hero.lang-hero.download.section
   %div.dot-banner-littledots-mobile
     =image_tag 'dot-banner-littledots.png'
-  -# %div.nine-dots
-    =image_tag 'nine-dots.png'
-  -# %div.dot-banner
-    =image_tag 'dot-banner.png'
 
   %div.section-inner
     %h1
@@ -20,7 +16,7 @@ language: c++
 
     %div.hero-download-buttons
       = link_to('http://prdownloads.sourceforge.net/quickfix/quickfix-1.15.1.zip', class: 'loud') do
-        =image_tag('download.svg', width: '17px', height: '18px', style: 'margin-right: 15px;')
+        = download_icon
         \.zip
       = " "
       = link_to('https://github.com/quickfix/quickfix', class: 'normal') do
@@ -54,13 +50,16 @@ language: c++
         = image_tag('arrow-up-right.svg', class: 'arrow')
       =link_to("https://sourceforge.net/projects/quickfix/files/quickfix/") do
         %div.primary-text QuickFIX/C++ - v 1.15.1
-        %div.secondary-text Older Version
+        %div.secondary-text Older Versions
         = image_tag('arrow-up-right.svg', class: 'arrow')
 
-    %h2 Python pip
-    %div.bang-command
+    %h2 Python/Ruby
+    %div.bang-container.code
       = image_tag('bang-circle.svg')
-      %div.content $ pip install quickfix | $ gem install quickfix_ruby
+      %div.content{style: 'margin-top: 0px'}
+        \$ pip install quickfix
+        %br
+        \$ gem install quickfix_ruby
 
     %h2 Github Repository
     %div.arrow-link

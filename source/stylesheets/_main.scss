@@ -192,7 +192,7 @@ body.privacy-policy div.main {
 div.main.download-buttons-section {
     padding-top: 100px;
     background-color: $off-white-bg;
-    padding-bottom: 50px;
+    padding-bottom: 80px;
     background-color: white;
 
     h2 {
@@ -221,12 +221,25 @@ div.main.download-buttons-section {
             color: $hero-bg-color;
             padding: 8px 30px 12px 30px;
 
-            img.arrow {
+            img, svg {
                 position: absolute;
                 width: 24px;
                 height: 24px;
+            }
+
+            img.arrow {
                 top: 10px;
                 right: 12px;
+            }
+
+            svg.download-icon {
+                top: 16px;
+                right: 12px;
+                path {
+                   fill: $loud-text;
+                   color: $loud-text;
+                   stroke: $loud-text;
+                }
             }
 
             div.primary-text {
