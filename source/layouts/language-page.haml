@@ -25,8 +25,8 @@
     end
 
     urlprefix = case pagelang.downcase
-      when 'c++' then root_url('/c/')
-      else root_url("/#{pagelang.downcase}/")
+      when 'c++' then root_url('c/')
+      else root_url("#{pagelang.downcase}/")
     end
 
 

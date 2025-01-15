@@ -28,7 +28,7 @@ language: c++
 
   %div.action-links
     %div.action-link
-      = link_to('download') do
+      = link_to(root_url('download')) do
         = image_tag 'icons/cloud-download.svg'
         %div.text
           %div.top Visit the
@@ -36,7 +36,7 @@ language: c++
             downloads page
             = right_arrow
     %div.action-link
-      = link_to('documentation') do
+      = link_to(root_url('documentation')) do
         = image_tag 'icons/document.svg'
         %div.text
           %div.top View

@@ -28,7 +28,7 @@ language: n
 
   %div.action-links
     %div.action-link
-      = link_to('download') do
+      = link_to(root_url('n/download')) do
         = image_tag 'icons/cloud-download.svg'
         %div.text
           %div.top Visit the
@@ -36,7 +36,7 @@ language: n
             downloads page
             = right_arrow
     %div.action-link
-      = link_to('documentation') do
+      = link_to(root_url('n/documentation')) do
         = image_tag 'icons/document.svg'
         %div.text
           %div.top View
@@ -58,7 +58,7 @@ language: n
     %h2 Inspired by the Original
     %p
       QuickFIX/n is a C#-based port of QuickFIX for .NET platforms, based on the original
-      #{link_to 'C++ QuickFIX engine', '/c', target: '_blank'}.
+      #{link_to 'C++ QuickFIX engine', root_url('c')}.
     %p
       The goal for QuickFIX/n is to be an open-source FIX engine that
       feels native to C#.  (The C++ QuickFIX project used to maintain a C# wrapper
