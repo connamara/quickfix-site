@@ -8,7 +8,7 @@ end
 helpers do
   def root_url(relative_to_root)
     if relative_to_root[0]=='/'
-      relative_to_root = relative_to_root[1..-1]
+      relative_to_root = relative_to_root[1..-1] #chop off first char
     end
     "#{config.http_prefix}#{relative_to_root}"
   end

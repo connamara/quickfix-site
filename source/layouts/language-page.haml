@@ -24,6 +24,11 @@
       else pagelang
     end
 
+    urlprefix = case pagelang.downcase
+      when 'c++' then root_url('/c/')
+      else root_url("/#{pagelang.downcase}/")
+    end
+
 
   %body.language-page
 
@@ -54,18 +59,18 @@
                 -# QF/j doesn't have any language pages
                 - if pagelang == 'j'
                   %li.menu-item.top-level.lang-item.rounded-right.extra-margin#top-link-about{class: is_about && 'active'}
-                    =link_to('About', './')
+                    =link_to('About', urlprefix)
                 - else
                   %li.menu-item.top-level.lang-item#top-link-about{class: is_about && 'active'}
-                    =link_to('About', './')
+                    =link_to('About', urlprefix)
                   %li.menu-item.top-level.lang-item#top-link-documentation{class: is_doc && 'active'}
-                    =link_to('Documentation', './documentation')
+                    =link_to('Documentation', urlprefix + 'documentation')
                   %li.menu-item.top-level.lang-item#top-link-download{class: is_download && 'active'}
                     - dl_name = pagelang=='go' ? 'Releases' : 'Download'
-                    - dl_url = pagelang=='go' ? './releases' : './download'
-                    =link_to(dl_name, dl_url)
+                    - dl_url = pagelang=='go' ? 'releases' : 'download'
+                    =link_to(dl_name, urlprefix + dl_url)
                   %li.menu-item.top-level.lang-item.rounded-right#top-link-support{class: is_support && 'active'}
-                    =link_to('Support', 'support', relative: true)
+                    =link_to('Support', urlprefix + 'support')
 
                 %li.menu-item.versions
                   %span.version-label#versions-sub-menu-toggler
