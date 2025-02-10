@@ -6,7 +6,6 @@ function ready(fn) {
   }
 }
 
-
 var stickyHeader = {
   init: function() {
     stickyHeader.$header = document.getElementById('header');
@@ -38,5 +37,13 @@ var hamburgerNav = {
   }
 };
 ready(hamburgerNav.init);
+
+
+
+
+
+function smoothScrollTo(targetId) {
+  document.getElementById(targetId).scrollIntoView({behavior: 'smooth'});
+}
 
 
