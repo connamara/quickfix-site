@@ -57,7 +57,7 @@ nav {
     font-family: "Roboto Mono", monospace;
 }
 
-svg.right-arrow {
+svg.right-arrow, svg.arrow-up-right {
     vertical-align: middle;
 
     path: {
@@ -70,6 +70,7 @@ svg.right-arrow {
 @import 'section';
 @import 'hero';
 @import 'main';
+@import 'support';
 
 /************************************
  Header and top menu and stuff

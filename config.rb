@@ -24,6 +24,12 @@ helpers do
       tag('path', fill: 'white', d: 'M12.9115 14.6666H3.57812V13.3333H12.9115V14.6666ZM8.24479 11.9999L4.24479 7.99992L5.18479 7.05992L7.57812 9.44659V1.33325H8.91146V9.44659L11.3048 7.05992L12.2448 7.99992L8.24479 11.9999Z')
     end
   end
+
+  def arrow_up_right
+    content_tag(:svg, xmlns: 'http://www.w3.org/2000/svg', width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', class: 'arrow-up-right') do
+      tag('path', fill: '#EC644B', stroke: '#EC644B', 'stroke-width': 0.5, d: 'M16.7302 9.05237L16.736 12.0005L16.7365 12.25H16.986H19H19.25V12V5V4.75H19H12H11.75V5V7.014V7.26351L11.9995 7.264L14.9476 7.26981L4.82322 17.3942L4.64645 17.571L4.82322 17.7478L6.25222 19.1768L6.429 19.3536L6.60578 19.1768L16.7302 9.05237Z', open: false)
+    end
+  end
 end
 
 
