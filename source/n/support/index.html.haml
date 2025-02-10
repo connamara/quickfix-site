@@ -4,6 +4,13 @@ layout: language-page
 language: n 
 ---
 
+:javascript
+  ready(function() {
+    document.getElementById('jump-to-mailing-list').addEventListener('click', function(){ smoothScrollTo('mailing-list') })
+    document.getElementById('jump-to-stackoverflow').addEventListener('click', function(){ smoothScrollTo('stackoverflow') })
+    document.getElementById('jump-to-github').addEventListener('click', function(){ smoothScrollTo('github') })
+  });
+
 %div.support-wrapper
 
   %div.hero.lang-hero.section
@@ -18,21 +25,21 @@ language: n
   %div.nav-links-wrapper
     %div.nav-links-inner
       %div.nav-links
-        =link_to('#mailing-list') do
+        =link_to('javascript:', id: 'jump-to-mailing-list') do
           %div.link-content
             %div.text Mailing list
             =image_tag('arrow-down.svg')
-        =link_to('#stackoverflow') do
+        =link_to('javascript:', id: 'jump-to-stackoverflow') do
           %div.link-content
             %div.text StackOverflow
             =image_tag('arrow-down.svg')
-        =link_to('#github') do
+        =link_to('javascript:', id: 'jump-to-github') do
           %div.link-content
             %div.text Bugs and issues on GitHub
             =image_tag('arrow-down.svg')
           
 
-  %div.main.section.odd#mailing-list
+  %div.main.section.odd.first-section#mailing-list
     %div.section-inner
       %h2 Mailing list
       %p
@@ -59,7 +66,7 @@ language: n
           Subscribe
           = arrow_up_right
 
-  %div.section.even#stackoverflow
+  %div.section.even.second-section#stackoverflow
     %div.section-inner
       %h2 StackOverflow
 
@@ -75,7 +82,7 @@ language: n
           Go to StackOverflow
           = arrow_up_right
 
-  %div.section.odd#github
+  %div.section.odd.third-section#github
     %div.section-inner
       %h2 GitHub: Bugs and issues
 
@@ -84,15 +91,15 @@ language: n
 
       %p
         %strong
-          The GitHub issues list is for engine bugs & features,
-          %u not help requests.
+          The GitHub issues list is for engine bugs & features, but
+          %u not for help requests.
           All help requests will be closed without helping you and
           you will be advised to use the options above instead.
 
       %p
         If you have found a potential bug or missing feature,
         please visit
-        #{link_to('the github repository issues list', 'https://github.com/connamara/quickfixn/issues', target: '_blank')}.
+        #{link_to('our GitHub repository issues list', 'https://github.com/connamara/quickfixn/issues', target: '_blank')}.
 
       %p
         In your bug report, please provide sample code, logs,

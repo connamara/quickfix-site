@@ -106,6 +106,7 @@ div.support-wrapper {
                 text-align: center;
                 padding-top: 5px;
                 padding-bottom: 5px;
+                font-weight: 600;
     
                 img { margin-bottom: -3px; }
                 svg {
@@ -143,7 +144,7 @@ div.support-wrapper {
                 border: solid 3px $loud-text;
                 background-color: $loud-text;
                 color: $hero-text-color;
-                font-weight: normal;
+                letter-spacing: 0.02em;
             }
             a.loud:hover {
                 border: solid 3px $hero-bg-highlight;
@@ -191,7 +192,7 @@ div.support-wrapper {
         @media (min-width: 768px) {
             flex-direction: row;
             max-width: 720px;
-            gap: 20px;
+            gap: 30px;
             margin-left: auto;
             margin-right: auto;
             padding-left: 0;
@@ -256,7 +257,8 @@ div.support-wrapper {
         }
     }
 
-    #mailing-list {
+    .first-section {
+        padding-bottom: 120px !important;
         .section-inner {
             padding-top: 170px;
 
@@ -266,14 +268,14 @@ div.support-wrapper {
         }
     }
 
-    #stackoverflow {
-        padding-top: 140px;
-        padding-bottom: 100px;
+    .second-section {
+        padding-top: 120px;
+        padding-bottom: 120px !important;
     }
 
-    #github {
-        padding-top: 140px;
-        padding-bottom: 100px;
+    .third-section {
+        padding-top: 120px;
+        padding-bottom: 120px !important;
     }
 
     .salespitch {
