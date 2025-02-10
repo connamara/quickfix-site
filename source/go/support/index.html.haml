@@ -1,0 +1,122 @@
+---
+title: Go Support - QuickFIX Engine
+layout: language-page
+language: go 
+---
+
+:javascript
+  ready(function() {
+    document.getElementById('jump-to-discussions').addEventListener('click', function(){ smoothScrollTo('mailing-list') })
+    document.getElementById('jump-to-fixprotocol').addEventListener('click', function(){ smoothScrollTo('stackoverflow') })
+    document.getElementById('jump-to-github').addEventListener('click', function(){ smoothScrollTo('github') })
+  });
+
+%div.support-wrapper
+
+  %div.hero.lang-hero.section
+    %div.section-inner
+      %h1
+        Support
+      %p
+        Getting Help with QuickFIX/Go
+
+      %div.hero-buttons
+        = link_to('/get-help', class: 'loud') do
+          Commercial Help Inquiries
+
+  %div.nav-links-wrapper
+    %div.nav-links-inner
+      %div.nav-links
+        =link_to('#discussions', id: 'jump-to-discussions') do
+          %div.link-content
+            %div.text GitHub Discussions
+            =image_tag('arrow-down.svg')
+        =link_to('#fixprotocol', id: 'jump-to-fixprotocol') do
+          %div.link-content
+            %div.text FIX Protocol
+            =image_tag('arrow-down.svg')
+        =link_to('#github', id: 'jump-to-github') do
+          %div.link-content
+            %div.text Bugs and issues on GitHub
+            =image_tag('arrow-down.svg')
+          
+
+  %div.main.section.odd.first-section#discussions
+    %div.section-inner
+      %h2 GitHub Discussions
+      %p
+        Our
+        =link_to('Github Discussions Board', 'https://github.com/quickfixgo/quickfix/discussions/categories/q-a', target: '_blank')
+        is free, public, and easily searchable.
+        It's the preferred method of user support from the QuickFIX/Go team.
+      %p
+        Please provide as much detail as you can when asking a question,
+        and include relevant configurations and code snippets.
+
+  %div.section.even.second-section#fixprotocol
+    %div.section-inner
+      %h2 FIX Protocol
+
+      %p
+        More information about the FIX protocol can be found at the
+        = "#{link_to('FIX Protocol website', 'https://fixtradingcommunity.org/', target: '_blank')}."
+
+      %div.arrow-link
+        =link_to('https://fixtradingcommunity.org/', target: '_blank') do
+          Go to the FIX website
+          = arrow_up_right
+
+  %div.section.odd.third-section#github
+    %div.section-inner
+      %h2 GitHub: Bugs and issues
+
+      %p 
+        Bugs and issues can be submitted by anyone through our GitHub repository issues list.
+
+      %p
+        %strong
+          The GitHub issues list is for engine bugs & features, but
+          %u not for help requests.
+          All help requests will be closed without helping you and
+          you will be advised to use the options above instead.
+
+      %p
+        If you have found a potential bug or missing feature,
+        please visit
+        #{link_to('the GitHub repository issues list', 'https://github.com/quickfixgo/quickfix/issues', target: '_blank')}.
+
+      %p
+        In your bug report, please provide sample code, logs,
+        and a detailed description of the problem.
+
+      %p
+        We try to address new issues as quickly as possible,
+        and we invite any interested developers to try their hand at fixing
+        bugs and adding improvements by forking the repo and submitting pull requests.
+
+      %div.arrow-link
+        =link_to('https://github.com/quickfixgo/quickfix/issues', target: '_blank') do
+          Go to GitHub repository issues list
+          = arrow_up_right
+
+      %div.bang-container{style: 'margin-top: 20px;'}
+        = image_tag('bang-circle.svg')
+        %div{style: 'padding-top: 8px;'}
+          %strong Do not submit help requests as GitHub issues.
+      
+      
+  %div.section.salespitch
+    %div.section-inner
+      %div.connamara-logo
+        =image_tag 'connamara-logo.png'
+
+      %h2 Commercial Support
+      %p
+        Connamara offers commercial support for developers who are
+        integrating any of the QuickFIX implementations (C++, Java, .NET).
+        The support is offered in 20-hour bundles and grants developers access,
+        via telephone or email, to the team that created QuickFIX/Go and are maintainers of QuickFIX.
+
+      = link_to('/get-help', class: 'loud-button-link') do
+        = arrow_up_right
+        Contact Us

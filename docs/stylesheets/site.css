@@ -48,7 +48,7 @@ nav {
   color: #e83e8c;
   font-family: "Roboto Mono", monospace; }
 
-svg.right-arrow {
+svg.right-arrow, svg.arrow-up-right {
   vertical-align: middle; }
 
 div.nav-hamburger {
@@ -249,7 +249,8 @@ div.section {
   div.section a:hover {
     color: #2246b5; }
     div.section a:hover path {
-      fill: #2246b5; }
+      fill: #2246b5;
+      stroke: #2246b5; }
   div.section h1, div.section h2 {
     -webkit-transition: 0.3s all;
     transition: 0.3s all;
@@ -718,6 +719,223 @@ div.main.download-buttons-section {
     letter-spacing: 0.01em; }
   div.main.download-buttons-section h2 + div.arrow-link {
     margin-top: 0; }
+
+div.support-wrapper p {
+  margin-bottom: 35px; }
+
+div.support-wrapper code {
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: "Roboto Mono", monospace;
+  color: #e83e8c; }
+
+div.support-wrapper h1, div.support-wrapper h2 {
+  font-size: 32px;
+  letter-spacing: 0.02em; }
+
+div.support-wrapper div.section {
+  padding-bottom: 80px; }
+
+div.support-wrapper div.section.odd {
+  background-color: #f4f6f6; }
+  @media (min-width: 768px) {
+    div.support-wrapper div.section.odd {
+      background-color: white; } }
+div.support-wrapper div.section.even {
+  background-color: white; }
+  @media (min-width: 768px) {
+    div.support-wrapper div.section.even {
+      background-color: #f4f6f6; } }
+div.support-wrapper div.section.salespitch {
+  background-color: #1c2355;
+  color: white;
+  padding-top: 50px; }
+  div.support-wrapper div.section.salespitch h2 {
+    margin-top: 40px; }
+
+div.support-wrapper div.arrow-link {
+  margin-top: 44px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em; }
+  div.support-wrapper div.arrow-link .arrow-up-right {
+    vertical-align: sub; }
+  @media (min-width: 768px) {
+    div.support-wrapper div.arrow-link {
+      font-size: 24px; } }
+div.support-wrapper a.loud-button-link {
+  display: block;
+  text-align: center;
+  border: solid 3px #ec644b;
+  background-color: #ec644b;
+  color: white;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  max-width: 220px;
+  font-weight: 600;
+  letter-spacing: 0.02em; }
+  div.support-wrapper a.loud-button-link path {
+    fill: white !important;
+    stroke: white !important; }
+
+div.support-wrapper a.loud-button-link:hover {
+  border: solid 3px #2246b5;
+  background-color: #2246b5;
+  color: white; }
+
+div.support-wrapper div.hero.lang-hero {
+  padding-top: 200px;
+  padding-bottom: 174px; }
+  @media (min-width: 768px) {
+    div.support-wrapper div.hero.lang-hero h1 {
+      font-size: 48px; } }
+  div.support-wrapper div.hero.lang-hero div.hero-buttons {
+    display: flex;
+    flex-direction: column;
+    max-width: 300px;
+    margin-top: 60px; }
+    @media (min-width: 768px) {
+      div.support-wrapper div.hero.lang-hero div.hero-buttons {
+        flex-direction: row;
+        max-width: 100%; } }
+    div.support-wrapper div.hero.lang-hero div.hero-buttons a {
+      -webkit-box-sizing: border-box;
+              box-sizing: border-box;
+      display: block;
+      text-align: center;
+      padding-top: 5px;
+      padding-bottom: 5px;
+      font-weight: 600; }
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a img {
+        margin-bottom: -3px; }
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a svg {
+        margin-right: 5px;
+        width: 16px;
+        height: 17px;
+        margin-bottom: -3px; }
+        div.support-wrapper div.hero.lang-hero div.hero-buttons a svg path {
+          fill: white;
+          color: white;
+          stroke: white; }
+    @media (max-width: 767px) {
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a {
+        width: 100%; }
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a + a {
+        margin-top: 23px; } }
+    @media (min-width: 768px) {
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a {
+        max-width: 300px;
+        padding-left: 50px;
+        padding-right: 50px; }
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a + a {
+        margin-left: 25px; } }
+    div.support-wrapper div.hero.lang-hero div.hero-buttons a.loud {
+      border: solid 3px #ec644b;
+      background-color: #ec644b;
+      color: white;
+      letter-spacing: 0.02em; }
+    div.support-wrapper div.hero.lang-hero div.hero-buttons a.loud:hover {
+      border: solid 3px #2246b5;
+      background-color: #2246b5;
+      color: white; }
+    div.support-wrapper div.hero.lang-hero div.hero-buttons a.normal {
+      border: solid 3px white;
+      color: white; }
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a.normal img {
+        padding-right: 5px; }
+    div.support-wrapper div.hero.lang-hero div.hero-buttons a.normal:hover {
+      color: white;
+      border-color: #2246b5; }
+    @media (min-width: 768px) {
+      div.support-wrapper div.hero.lang-hero div.hero-buttons a {
+        max-width: 360px; } }
+div.support-wrapper div.nav-links-inner {
+  width: 100%;
+  position: absolute;
+  z-index: 1; }
+
+div.support-wrapper div.nav-links {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  margin-top: -50px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-left: 23px;
+  padding-right: 23px; }
+  @media (min-width: 768px) {
+    div.support-wrapper div.nav-links {
+      flex-direction: row;
+      max-width: 720px;
+      gap: 30px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 0;
+      padding-right: 0; } }
+  @media (min-width: 992px) {
+    div.support-wrapper div.nav-links {
+      max-width: 960px; } }
+  div.support-wrapper div.nav-links a {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    width: 100%;
+    max-width: 495px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    -webkit-box-shadow: 0px 7px 64px rgba(0, 0, 0, 0.07);
+            box-shadow: 0px 7px 64px rgba(0, 0, 0, 0.07);
+    border-radius: 16px;
+    background-color: white;
+    padding: 24px 38px 24px 34px;
+    margin-bottom: 16px;
+    text-decoration: none; }
+    @media (min-width: 768px) {
+      div.support-wrapper div.nav-links a {
+        padding: 24px 16px 30px 16px; } }
+    div.support-wrapper div.nav-links a div.link-content {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between; }
+      div.support-wrapper div.nav-links a div.link-content div.text {
+        color: #2246b5;
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 24px;
+        letter-spacing: 0.02em;
+        margin-right: 10px; }
+      div.support-wrapper div.nav-links a div.link-content img {
+        width: 14px; }
+      @media (min-width: 768px) {
+        div.support-wrapper div.nav-links a div.link-content {
+          flex-direction: column;
+          text-align: center;
+          padding-top: 20px; }
+          div.support-wrapper div.nav-links a div.link-content div {
+            height: 65px; }
+          div.support-wrapper div.nav-links a div.link-content img {
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 10px; } }
+div.support-wrapper .first-section {
+  padding-bottom: 120px !important; }
+  div.support-wrapper .first-section .section-inner {
+    padding-top: 170px; }
+    @media (min-width: 768px) {
+      div.support-wrapper .first-section .section-inner {
+        padding-top: 140px; } }
+div.support-wrapper .second-section {
+  padding-top: 120px;
+  padding-bottom: 120px !important; }
+
+div.support-wrapper .third-section {
+  padding-top: 120px;
+  padding-bottom: 120px !important; }
+
+@media (min-width: 768px) {
+  div.support-wrapper .salespitch {
+    padding-top: 120px !important;
+    padding-bottom: 140px !important; } }
 
 /************************************
  Header and top menu and stuff

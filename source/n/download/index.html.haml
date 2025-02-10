@@ -12,10 +12,10 @@ language: n
     %h1
       The latest version
       %br
-      of QuickFIX/n is v1.12.0
+      of QuickFIX/n is v1.13.0
 
     %div.hero-download-buttons
-      = link_to('http://quickfixn.s3.amazonaws.com/quickfixn-v1.12.0.zip', class: 'loud') do
+      = link_to('http://quickfixn.s3.amazonaws.com/quickfixn-v1.13.0.zip', class: 'loud') do
         = download_icon
         \.zip
       = " "
@@ -27,7 +27,7 @@ language: n
   %div.section-inner.download-buttons-section
 
     %h2 NuGet
-    %p{style: "margin-bottom: 30px"} We began publishing NuGet packages starting with v1.10.0.
+    %p{style: 'margin-bottom: 30px'} (We began publishing NuGet packages starting with v1.10.0)
     %div.download-buttons
       =link_to('https://www.nuget.org/packages/QuickFIXn.Core/', target: '_blank') do
         %div.primary-text QuickFIXn.Core
@@ -54,7 +54,7 @@ language: n
 
     %h2 Previous Versions
     %div.download-buttons
-      -['1.11.2','1.10.0','1.9.0','1.8.0','1.7.0','1.6.0'].each do |ver|
+      -['1.12.0','1.11.2','1.10.0','1.9.0','1.8.0','1.7.0','1.6.0'].each do |ver|
         =link_to("http://quickfixn.s3.amazonaws.com/quickfixn-v#{ver}.zip") do
           %div.primary-text
             = "v#{ver}"

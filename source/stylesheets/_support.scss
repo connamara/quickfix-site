@@ -1,0 +1,287 @@
+div.support-wrapper {
+    
+    p { margin-bottom: 35px; }
+
+    code {
+        font-size: 16px;
+        line-height: 1.5;
+        font-family: "Roboto Mono", monospace;
+        color: $bang-code;
+    }
+
+    h1,h2 {
+        font-size: 32px;
+        letter-spacing: 0.02em;
+    }
+
+    div.section {
+        padding-bottom: 80px;
+    }
+
+    div.section.odd {
+        background-color: $off-white-bg;
+        @media(min-width: 768px) {
+            background-color: $standard-bg-color;
+        }
+    }
+
+    div.section.even {
+        background-color: $standard-bg-color;
+        @media(min-width: 768px) {
+            background-color: $off-white-bg;
+        }
+    }
+
+    div.section.salespitch {
+        background-color: $hero-bg-color;
+        color: $hero-text-color;
+
+        padding-top: 50px;
+
+        h2 {
+            margin-top: 40px;
+        }
+    }
+
+    div.arrow-link {
+        margin-top: 44px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        .arrow-up-right { vertical-align: sub; }
+
+        @media (min-width: 768px) {
+            font-size: 24px;
+        }
+    }
+
+    a.loud-button-link {
+        display: block;
+        text-align: center;
+        border: solid 3px $loud-text;
+        background-color: $loud-text;
+        color: $hero-text-color;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        max-width: 220px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+
+        path {
+          fill: white !important;
+          stroke: white !important;
+        }
+    }
+
+    a.loud-button-link:hover {
+        border: solid 3px $hero-bg-highlight;
+        background-color: $hero-bg-highlight;
+        color: $hero-text-color;
+    }
+
+    div.hero.lang-hero {
+        padding-top: 200px;
+        padding-bottom: 174px;
+
+        h1 {
+            @media(min-width: 768px) {
+                font-size: 48px;
+            }
+        }
+
+        div.hero-buttons {
+            display: flex;
+            flex-direction: column;
+            max-width: 300px;
+            margin-top: 60px;
+    
+            @media (min-width: 768px) {
+                flex-direction: row;
+                max-width: 100%;
+            }
+    
+            a {
+                box-sizing: border-box;
+                display: block;
+                text-align: center;
+                padding-top: 5px;
+                padding-bottom: 5px;
+                font-weight: 600;
+    
+                img { margin-bottom: -3px; }
+                svg {
+                    margin-right: 5px;
+                    width: 16px;
+                    height: 17px;
+                    margin-bottom: -3px;
+                    path {
+                        fill: $hero-text-color;
+                        color: $hero-text-color;
+                        stroke: $hero-text-color;
+                    }
+                }
+            }
+            @media (max-width: 767px) {
+                a {
+                    width: 100%;
+                }
+                a+a {
+                    margin-top: 23px;
+                }
+            }
+            @media (min-width: 768px) {
+                a {
+                    max-width: 300px;
+                    padding-left: 50px;
+                    padding-right: 50px;
+                }
+                a+a {
+                    margin-left: 25px;
+                }
+            }
+    
+            a.loud {
+                border: solid 3px $loud-text;
+                background-color: $loud-text;
+                color: $hero-text-color;
+                letter-spacing: 0.02em;
+            }
+            a.loud:hover {
+                border: solid 3px $hero-bg-highlight;
+                background-color: $hero-bg-highlight;
+                color: $hero-text-color;
+            }
+    
+            a.normal {
+                img {
+                    padding-right: 5px;
+                }
+                border: solid 3px $hero-text-color;
+                color: $hero-text-color;
+            }
+            a.normal:hover {
+                color: $hero-text-color;
+                border-color: $hero-bg-highlight;
+            }
+    
+            @media (min-width: 768px) {
+                a {
+                    max-width: 360px;
+                }
+            }
+        }
+    }
+
+    div.nav-links-inner {
+        width: 100%;
+        position: absolute;
+        z-index: 1;
+    }
+
+    div.nav-links {
+        box-sizing: border-box;
+        margin-top: -50px;
+
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        padding-left: 23px;
+        padding-right: 23px;
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            max-width: 720px;
+            gap: 30px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        @media (min-width: 992px) {
+            max-width: 960px;
+        }
+
+        a {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 495px;
+            margin-left: auto;
+            margin-right: auto;
+
+            display: block;
+            box-shadow: 0px 7px 64px rgba(0, 0, 0, 0.07);
+            border-radius: 16px;
+            background-color: $standard-bg-color;
+            padding: 24px 38px 24px 34px;
+            margin-bottom: 16px;
+            text-decoration: none;;
+
+            @media (min-width: 768px) {
+                padding: 24px 16px 30px 16px;
+            }
+
+            div.link-content {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+
+                div.text {
+                    color: $hero-bg-highlight;
+                    font-weight: 600;
+                    font-size: 24px;
+                    line-height: 24px;
+                    letter-spacing: 0.02em;
+                    margin-right: 10px;
+                }
+                img {
+                    width: 14px;
+                }
+
+                @media (min-width: 768px) {
+                    flex-direction: column;
+                    text-align: center;
+                    padding-top: 20px;
+
+                    div {
+                        height: 65px;
+                    }
+                    img {
+                        margin-left: auto;
+                        margin-right: auto;
+                        padding-top: 10px;
+                    }
+                }
+            }
+        }
+    }
+
+    .first-section {
+        padding-bottom: 120px !important;
+        .section-inner {
+            padding-top: 170px;
+
+            @media (min-width: 768px) {
+                padding-top: 140px;
+            }
+        }
+    }
+
+    .second-section {
+        padding-top: 120px;
+        padding-bottom: 120px !important;
+    }
+
+    .third-section {
+        padding-top: 120px;
+        padding-bottom: 120px !important;
+    }
+
+    .salespitch {
+        @media (min-width: 768px) {
+            padding-top: 120px !important;
+            padding-bottom: 140px !important;
+        }
+    }
+}

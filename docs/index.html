@@ -60,6 +60,11 @@
 </div>
 </div>
 </header>
+<script>
+  ready(function() {
+    document.getElementById('click-to-down').addEventListener('click', function(){ smoothScrollTo('main') })
+  });
+</script>
 <div class='hero section'>
 <div class='dot-banner-mobile'>
 <img src="/quickfix-site/images/dot-banner-mobile.png" alt="" />
@@ -85,14 +90,6 @@ QuickFIX is 100% free and open
 <br>
 source with a liberal license.
 </p>
-<script>
-  function goToMain() {
-    document.getElementById('main').scrollIntoView({behavior: 'smooth'});
-  }
-  ready(function() {
-    document.getElementById('click-to-down').onclick = goToMain;
-  });
-</script>
 <a href="javascript:" id="click-to-down"><img src="/quickfix-site/images/arrow-down.svg" alt="" />
 </a></div>
 </div>

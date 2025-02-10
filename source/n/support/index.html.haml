@@ -1,0 +1,139 @@
+---
+title: .NET Downloads - QuickFIX Engine
+layout: language-page
+language: n 
+---
+
+:javascript
+  ready(function() {
+    document.getElementById('jump-to-mailing-list').addEventListener('click', function(){ smoothScrollTo('mailing-list') })
+    document.getElementById('jump-to-stackoverflow').addEventListener('click', function(){ smoothScrollTo('stackoverflow') })
+    document.getElementById('jump-to-github').addEventListener('click', function(){ smoothScrollTo('github') })
+  });
+
+%div.support-wrapper
+
+  %div.hero.lang-hero.section
+    %div.section-inner
+      %h1
+        Support for QuickFIX/n
+
+      %div.hero-buttons
+        = link_to('/get-help', class: 'loud') do
+          Commercial Help Inquiries
+
+  %div.nav-links-wrapper
+    %div.nav-links-inner
+      %div.nav-links
+        =link_to('javascript:', id: 'jump-to-mailing-list') do
+          %div.link-content
+            %div.text Mailing list
+            =image_tag('arrow-down.svg')
+        =link_to('javascript:', id: 'jump-to-stackoverflow') do
+          %div.link-content
+            %div.text StackOverflow
+            =image_tag('arrow-down.svg')
+        =link_to('javascript:', id: 'jump-to-github') do
+          %div.link-content
+            %div.text Bugs and issues on GitHub
+            =image_tag('arrow-down.svg')
+          
+
+  %div.main.section.odd.first-section#mailing-list
+    %div.section-inner
+      %h2 Mailing list
+      %p
+        Our
+        =link_to('mailing list', 'http://lists.quickfixn.com/listinfo.cgi/quickfixn-quickfixn.com')
+        is free, public, and easily searchable.
+        It’s the preferred method of user support from the QF/n team.
+
+      %p
+        Sign up there or send an email to:
+        %code quickfixn-subscribe@lists.quickfixn.com
+        to subscribe.
+
+      %div.bang-container
+        = image_tag('bang-circle.svg')
+        %div
+          %strong We advise that you do not use digest mode.
+          The list is usually low traffic,
+          so you shouldn't really need it. More importantly,
+          digest mode makes email chains hard to follow.
+
+      %div.arrow-link
+        =link_to('http://lists.quickfixn.com/listinfo.cgi/quickfixn-quickfixn.com', target: '_blank') do
+          Subscribe
+          = arrow_up_right
+
+  %div.section.even.second-section#stackoverflow
+    %div.section-inner
+      %h2 StackOverflow
+
+      %p
+        There are several developers that monitor QuickFIX/n questions on
+        #{link_to('https://stackoverflow.com', 'StackOverflow')}.
+        %br/
+        Just post your question and tag it
+        %strong &ldquo;quickfixn&rdquo;!
+
+      %div.arrow-link
+        =link_to('https://stackoverflow.com', target: '_blank') do
+          Go to StackOverflow
+          = arrow_up_right
+
+  %div.section.odd.third-section#github
+    %div.section-inner
+      %h2 GitHub: Bugs and issues
+
+      %p 
+        Bugs and issues can be submitted by anyone through our GitHub repository issues list.
+
+      %p
+        %strong
+          The GitHub issues list is for engine bugs & features, but
+          %u not for help requests.
+          All help requests will be closed without helping you and
+          you will be advised to use the options above instead.
+
+      %p
+        If you have found a potential bug or missing feature,
+        please visit
+        #{link_to('our GitHub repository issues list', 'https://github.com/connamara/quickfixn/issues', target: '_blank')}.
+
+      %p
+        In your bug report, please provide sample code, logs,
+        and a detailed description of the problem.
+
+      %p
+        We try to address new issues as quickly as possible,
+        and we invite any interested developers to try their hand at fixing
+        bugs and adding improvements by forking the repo and submitting pull requests.
+
+      %div.arrow-link
+        =link_to('https://github.com/connamara/quickfixn/issues', target: '_blank') do
+          Go to GitHub repository issues list
+          = arrow_up_right
+
+      %div.bang-container{style: 'margin-top: 20px;'}
+        = image_tag('bang-circle.svg')
+        %div{style: 'padding-top: 8px;'}
+          %strong Do not submit help requests as GitHub issues.
+      
+      
+  %div.section.salespitch
+    %div.section-inner
+      %div.connamara-logo
+        =image_tag 'connamara-logo.png'
+
+      %h2 Commercial Support
+      %p
+        Connamara offers commercial support for developers who are
+        integrating any of the QuickFIX implementations (C++, Java, .NET).
+        The support is offered in 20-hour bundles and grants developers access,
+        via telephone or email, to the team that created QuickFIX/n and are
+        maintainers of QuickFIX.
+
+      = link_to('/get-help', class: 'loud-button-link') do
+        = arrow_up_right
+        Contact Us
