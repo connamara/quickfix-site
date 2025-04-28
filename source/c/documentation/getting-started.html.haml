@@ -1,0 +1,374 @@
+---
+title: "C++ Documentation: Getting Started -  QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Getting Started
+
+    %div.subsection
+      %h3 Setting Up Your Project
+
+      %h4 Windows
+      %p
+        Open
+        %strong Project | Properties
+        in Microsoft Visual Studio.
+      %ul
+        %li
+          %strong C/C++ | Code Generation | Enable C++ Exceptions
+          &mdash; set to
+          %em Yes
+        %li
+          %strong C/C++ | Code Generation | Runtime Library
+          &mdash; set to
+          %em Multithreaded DLL
+          or
+          %em Debug Multithreaded DLL
+        %li
+          %strong C/C++ | General | Additional Include Directories
+          &mdash; add the root
+          %em quickfix
+          directory
+        %li
+          %strong Linker | Input | Additional Dependencies
+          &mdash; must contain
+          %em quickfix.lib
+          and
+          %em ws2_32.lib
+        %li
+          %strong Linker | General | Additional Library Directories
+          &mdash; add the
+          %em quickfix/lib
+          directory
+
+      %h4 Linux/Solaris
+      %ul
+        %li
+          Exceptions must be enabled with
+          %strong -fexceptions
+        %li
+          The
+          %strong -finline-functions
+          optimization is recommended.
+        %li
+          Quickfix library must be linked in with 
+          %strong -lquickfix
+        %li
+          Quickfix makes use of pthreads and libxml. These must be linked in
+          with <strong>-lpthread</strong>,
+          %strong -lxml2
+          and
+          %strong -lz
+        %li
+          On Solaris you must link with
+          %strong -lnsl
+          and
+          %strong -lsocket
+        %li
+          GNU
+          %code ld
+          is a one-pass linker. Put more generally useful libraries (e.g. libsocket) last on the command line.
+
+    %div.subsection
+      %h3 Creating Your Application 
+
+      %p
+        Creating a FIX application is as easy as implementing the QuickFIX Application interface.
+        The C++ interface is defined in the following code segment:
+
+      %h4 C++
+      %pre
+        :escaped
+          namespace FIX
+          {
+            class Application
+            {
+            public:
+              virtual ~Application() {};
+              virtual void onCreate( const SessionID& ) = 0;
+              virtual void onLogon( const SessionID& ) = 0;
+              virtual void onLogout( const SessionID& ) = 0;
+              virtual void toAdmin( Message&, const SessionID& ) = 0;
+              virtual void toApp( Message&, const SessionID& )
+                throw( DoNotSend ) = 0;
+              virtual void fromAdmin( const Message&, const SessionID& )
+                throw( FieldNotFound, IncorrectDataFormat, IncorrectTagValue, RejectLogon ) = 0;
+              virtual void fromApp( const Message&, const SessionID& )
+                throw( FieldNotFound, IncorrectDataFormat, IncorrectTagValue, UnsupportedMessageType ) = 0;
+            };
+          }
+      %h4 Python
+      %pre
+        :escaped
+          class Application(_object):
+                  def onCreate(self, sessionID): return
+                  def onLogon(self, sessionID): return
+                  def onLogout(self, sessionID): return
+                  def toAdmin(self, message, sessionID): return
+                  def toApp(self, message, sessionID): return
+                  def fromAdmin(self, message, sessionID): return
+                  def fromApp(self, message, sessionID): return
+      
+      %h4 Ruby
+      %pre
+        :escaped
+          class Application < Quickfix::Application
+
+            def onCreate(sessionID)
+            end
+
+            def onLogon(sessionID)
+            end
+
+            def onLogout(sessionID)
+            end
+
+            def toAdmin(sessionID, message)
+            end
+
+            def toApp(sessionID, message)
+            end
+
+            def fromAdmin(sessionID, message)
+            end
+
+            def fromApp(sessionID, message)
+            end
+          end
+      
+      These methods act as callbacks from your FIX sessions.
+
+      %ul.nobullets
+        %li
+          %strong
+            %code onCreate
+          is called when quickfix creates a new session.
+          A session comes into and remains in existence for the life of the application.
+          Sessions exist whether or not a counter party is connected to it.
+          As soon as a session is created, you can begin sending messages to it.
+          If no one is logged on, the messages will be sent at the time a connection
+          is established with the counterparty.
+
+        %li
+          %strong
+            %code onLogon
+          notifies you when a valid logon has been established with a counter party.
+          This is called when a connection has been established and the FIX logon process
+          has completed with both parties exchanging valid logon messages.
+
+        %li
+          %strong
+            %code onLogout
+          notifies you when an FIX session is no longer online.
+          This could happen during a normal logout exchange or because of a forced termination
+          or a loss of network connection.
+
+        %li
+          %strong
+            %code toAdmin
+          provides you with a peak at the administrative messages that are being sent
+          from your FIX engine to the counter party.
+          This is normally not useful for an application however it is provided for any
+          logging you may wish to do. Notice that the
+          %code FIX::Message
+          is not <code>const</code>.
+          This allows you to add fields to an adminstrative message before it is sent out.
+
+        %li
+          %strong
+            %code toApp
+          is a callback for application messages that you are being sent to a counterparty.
+          If you throw a
+          %code DoNotSend
+          exception in this function, the application will not send the message.
+          This is mostly useful if the application has been asked to resend a message such
+          as an order that is no longer relevant for the current market.
+          Messages that are being resent are marked with the
+          %code PossDupFlag
+          in the header set to true;
+          if a
+          %code DoNotSend
+          exception is thrown and the flag is set to true,
+          a sequence reset will be sent in place of the message.
+          If it is set to false, the message will simply not be sent.
+          Notice that the
+          %code FIX::Message
+          is not <code>const</code>.
+          This allows you to add fields to an application message before it is sent out.
+
+        %li
+          %strong
+            %code fromAdmin
+          notifies you when an administrative message is sent from a counterparty to your FIX engine.
+          This can be usefull for doing extra validation on logon messages like validating passwords.
+          Throwing a
+          %code RejectLogon
+          exception will disconnect the counterparty.
+
+        %li
+          %strong
+            %code fromApp
+          receives application level request.
+          If your application is a sell-side OMS, this is where you will get your new order requests.
+          If you were a buy side, you would get your execution reports here.
+          If a
+          %code FieldNotFound
+          exception is thrown, the counterparty will receive a reject indicating
+          a conditionally required field is missing.
+          The Message class will throw this exception when trying to retrieve a missing field,
+          so you will rarely need the throw this explicitly.
+          You can also throw an
+          %code UnsupportedMessageType
+          exception.
+          This will result in the counterparty getting a reject informing them your application
+          cannot process those types of messages.
+          An
+          %code IncorrectTagValue
+          can also be thrown if a field contains a value you do not support.
+
+    %div.subsection
+      %h3 Configuration 
+      %p
+        A quickfix acceptor or initiator can maintain multiple FIX sessions.
+        A FIX session is defined in QuickFIX as a unique combination of a
+        %strong BeginString
+        (the FIX version number), a
+        %strong SenderCompID
+        (your ID), and a
+        %strong TargetCompID
+        (the ID of your counterparty). A
+        %strong SessionQualifier
+        can also be use to disambiguate otherwise identical sessions.
+
+      %p
+        The SessionSettings class has the ability to pull settings out of any C++ stream
+        such as a file stream. You can also pass it a filename.
+        If you decide to write your own components
+        (storage for a particular database, a new kind of connector etc...),
+        you can also use this pass in settings.
+
+      %p
+        A settings file is set up with two types of headings, a
+        %strong [DEFAULT]
+        and a
+        %strong [SESSION]
+        heading.
+        %strong [SESSION]
+        tells QuickFIX that a new Session is being defined.
+        %strong [DEFAULT]
+        is a where you can define settings that all sessions use by default.
+        If you do not provide a setting that QuickFIX needs,
+        it will throw a ConfigError telling you what setting is missing or improperly formatted.
+
+      %h4 Sample Settings File
+      %pre
+        :escaped
+          # default settings for sessions
+          [DEFAULT]
+          ConnectionType=initiator
+          ReconnectInterval=60
+          SenderCompID=TW
+          
+          # session definition
+          [SESSION]
+          # inherit ConnectionType, ReconnectInterval and SenderCompID from default
+          BeginString=FIX.4.1
+          TargetCompID=ARCA
+          StartTime=12:30:00
+          EndTime=23:30:00
+          HeartBtInt=20
+          SocketConnectPort=9823
+          SocketConnectHost=123.123.123.123
+          DataDictionary=somewhere/FIX41.xml
+          
+          [SESSION]
+          BeginString=FIX.4.0
+          TargetCompID=ISLD
+          StartTime=12:00:00
+          EndTime=23:00:00
+          HeartBtInt=30
+          SocketConnectPort=8323
+          SocketConnectHost=23.23.23.23
+          DataDictionary=somewhere/FIX40.xml
+          
+          [SESSION]
+          BeginString=FIX.4.2
+          TargetCompID=INCA
+          StartTime=12:30:00
+          EndTime=21:30:00
+          # overide default setting for RecconnectInterval
+          ReconnectInterval=30
+          HeartBtInt=30
+          SocketConnectPort=6523
+          SocketConnectHost=3.3.3.3
+          # (optional) alternate connection ports and hosts to cycle through on failover
+          SocketConnectPort1=8392
+          SocketConnectHost1=8.8.8.8
+          SocketConnectPort2=2932
+          SocketConnectHost2=12.12.12.12
+          DataDictionary=somewhere/FIX42.xml
+
+      %h4 QuickFIX Settings
+      -# TODO Verify/cleanup cpp config table
+      = partial(:'partials/cpp-config-table')
+
+    %div.subsection
+      %h3 Validation
+      %p
+        QuickFIX will validate and reject any poorly formed messages before they can reach your application.
+        An XML file defines what messages, fields, and values a session supports.
+
+      %p
+        Several standard files are in included in the
+        %strong spec
+        directory.
+
+      %p The skeleton of a definition file looks like this:
+      %pre
+        :escaped
+          <fix type="FIX" major="4" minor="1">
+            <header>
+              <field name="BeginString" required="Y"/>
+              ...
+            </header>
+            <trailer>
+              <field name="CheckSum" required="Y"/>
+              ...
+            </trailer>
+            <messages>
+              <message name="Heartbeat" msgtype="0" msgcat="admin">
+                <field name="TestReqID" required="N"/>
+              </message>
+              ...
+              <message name="NewOrderSingle" msgtype="D" msgcat="app">
+                <field name="ClOrdID" required="Y"/>
+                ...
+              </message>
+              ...
+            </messages>
+            <fields>
+              <field number="1" name="Account" type="CHAR" />
+              ...
+              <field number="4" name="AdvSide" type="CHAR">
+               <value enum="B" description="BUY" />
+               <value enum="S" description="SELL" />
+               <value enum="X" description="CROSS" />
+               <value enum="T" description="TRADE" />
+             </field>
+             ...
+            </fields>
+          </fix>
+
+      %p
+        The validator will not reject conditionally required fields because the rules
+        for them are not clearly defined.
+        Using a conditionally required field that is not preset will cause a message to be rejected.

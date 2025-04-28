@@ -30,11 +30,12 @@ div.doc-main {
     font-size: 14px;
 
     div.nav {
-        width: 150px;
-        min-width: 150px;
+        box-sizing: border-box;
+        width: 180px;
         background-color: #eeeeee;
         padding-top: 10px;
         padding-left: 20px;
+        padding-right: 10px;
     }
 
     div.nav > ul > li {
@@ -54,8 +55,9 @@ div.doc-main {
     }
 
     div.content {
-        padding-left: 16px;
+        padding-left: 20px;
         padding-bottom: 60px;
+        padding-right: 20px;
 
         h2,h3,h4,h5,h6 {
             font-family: "Kanit", sans-serif;
@@ -94,6 +96,10 @@ div.doc-main {
             margin-top: 0;
         }
 
+        p {
+            margin-bottom: 20px;
+        }
+
         pre {
             font-family: "Roboto Mono", monospace, fixed;
             border: 1px solid #C4CFE5;
@@ -102,6 +108,7 @@ div.doc-main {
             margin: 12px 8px 12px 2px;
             overflow: auto;
             word-wrap: break-word;
+            width: 800px;
         }
 
         table {
