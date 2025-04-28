@@ -71,6 +71,7 @@ svg.right-arrow, svg.arrow-up-right {
 @import 'hero';
 @import 'main';
 @import 'support';
+@import 'docs';
 
 /************************************
  Header and top menu and stuff
@@ -622,24 +623,5 @@ body.language-page {
                 }
             }
         }
-
-        /*
-        nav {
-            display: inline-block;
-            position: static;
-
-            @media (min-width: 992px) {
-                div.primary-menu-container {
-                    display: inline-block;
-
-                    .menu-item { margin-right: 0; }
-                    
-                }
-            }
-        }
-
-        ul#primary-menu { background-color: $lang-menu-bg-color; }
-        */
-
     }
 }
