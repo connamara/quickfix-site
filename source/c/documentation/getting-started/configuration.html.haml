@@ -1,0 +1,102 @@
+---
+title: "C++ Documentation: Getting Started>Configuration - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Getting Started
+
+    %div.subsection
+      %h3 Configuration
+      %p
+        A quickfix acceptor or initiator can maintain multiple FIX sessions.
+        A FIX session is defined in QuickFIX as a unique combination of a
+        %strong BeginString
+        (the FIX version number), a
+        %strong SenderCompID
+        (your ID), and a
+        %strong TargetCompID
+        (the ID of your counterparty). A
+        %strong SessionQualifier
+        can also be use to disambiguate otherwise identical sessions.
+
+      %p
+        The SessionSettings class has the ability to pull settings out of any C++ stream
+        such as a file stream. You can also pass it a filename.
+        If you decide to write your own components
+        (storage for a particular database, a new kind of connector etc...),
+        you can also use this pass in settings.
+
+      %p
+        A settings file is set up with two types of headings, a
+        %strong [DEFAULT]
+        and a
+        %strong [SESSION]
+        heading.
+        %strong [SESSION]
+        tells QuickFIX that a new Session is being defined.
+        %strong [DEFAULT]
+        is a where you can define settings that all sessions use by default.
+        If you do not provide a setting that QuickFIX needs,
+        it will throw a ConfigError telling you what setting is missing or improperly formatted.
+
+      %h4 Sample Settings File
+      %pre
+        :escaped
+          # default settings for sessions
+          [DEFAULT]
+          ConnectionType=initiator
+          ReconnectInterval=60
+          SenderCompID=TW
+
+          # session definition
+          [SESSION]
+          # inherit ConnectionType, ReconnectInterval and SenderCompID from default
+          BeginString=FIX.4.1
+          TargetCompID=ARCA
+          StartTime=12:30:00
+          EndTime=23:30:00
+          HeartBtInt=20
+          SocketConnectPort=9823
+          SocketConnectHost=123.123.123.123
+          DataDictionary=somewhere/FIX41.xml
+
+          [SESSION]
+          BeginString=FIX.4.0
+          TargetCompID=ISLD
+          StartTime=12:00:00
+          EndTime=23:00:00
+          HeartBtInt=30
+          SocketConnectPort=8323
+          SocketConnectHost=23.23.23.23
+          DataDictionary=somewhere/FIX40.xml
+
+          [SESSION]
+          BeginString=FIX.4.2
+          TargetCompID=INCA
+          StartTime=12:30:00
+          EndTime=21:30:00
+          # overide default setting for RecconnectInterval
+          ReconnectInterval=30
+          HeartBtInt=30
+          SocketConnectPort=6523
+          SocketConnectHost=3.3.3.3
+          # (optional) alternate connection ports and hosts to cycle through on failover
+          SocketConnectPort1=8392
+          SocketConnectHost1=8.8.8.8
+          SocketConnectPort2=2932
+          SocketConnectHost2=12.12.12.12
+          DataDictionary=somewhere/FIX42.xml
+
+      %h4 QuickFIX Settings
+      -# TODO Verify/cleanup cpp config table
+      -# TODO Inline this partial
+      = partial(:'partials/cpp-config-table')

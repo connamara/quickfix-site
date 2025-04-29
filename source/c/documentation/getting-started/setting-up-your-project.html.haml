@@ -1,0 +1,79 @@
+---
+title: "C++ Documentation: Getting Started>Setting Up Your Project - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Getting Started
+
+    %div.subsection
+      %h3 Setting Up Your Project
+
+      %h4 Windows
+      %p
+        Open
+        %strong Project | Properties
+        in Microsoft Visual Studio.
+      %ul
+        %li
+          %strong C/C++ | Code Generation | Enable C++ Exceptions
+          &mdash; set to
+          %em Yes
+        %li
+          %strong C/C++ | Code Generation | Runtime Library
+          &mdash; set to
+          %em Multithreaded DLL
+          or
+          %em Debug Multithreaded DLL
+        %li
+          %strong C/C++ | General | Additional Include Directories
+          &mdash; add the root
+          %em quickfix
+          directory
+        %li
+          %strong Linker | Input | Additional Dependencies
+          &mdash; must contain
+          %em quickfix.lib
+          and
+          %em ws2_32.lib
+        %li
+          %strong Linker | General | Additional Library Directories
+          &mdash; add the
+          %em quickfix/lib
+          directory
+
+      %h4 Linux/Solaris
+      %ul
+        %li
+          Exceptions must be enabled with
+          %strong -fexceptions
+        %li
+          The
+          %strong -finline-functions
+          optimization is recommended.
+        %li
+          Quickfix library must be linked in with
+          %strong -lquickfix
+        %li
+          Quickfix makes use of pthreads and libxml. These must be linked in
+          with <strong>-lpthread</strong>,
+          %strong -lxml2
+          and
+          %strong -lz
+        %li
+          On Solaris you must link with
+          %strong -lnsl
+          and
+          %strong -lsocket
+        %li
+          GNU
+          %code ld
+          is a one-pass linker. Put more generally useful libraries (e.g. libsocket) last on the command line.
