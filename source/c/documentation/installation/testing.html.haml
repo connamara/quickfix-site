@@ -1,5 +1,5 @@
 ---
-title: "C++ Documentation: Installation>Testing - QuickFIX Engine"
+title: "QF/C++ Docs: Installation>Testing - QuickFIX Engine"
 layout: language-page
 language: c++
 ---
@@ -13,32 +13,29 @@ language: c++
 
   %div.content
     %h2 Installation
+    %h3 Testing
+    %h4 Unit Tests
+    %p From the <strong>test</strong> directory:
+    %pre
+      :escaped
+        # windows
+        runut release [port]
+        # unix/linux
+        runut release [port]
+    %p
+      The port is used to test socket functionality.
+      If you built QuickFIX with one of its supporting databases,
+      you will need to update cfg/ut.cfg to reflect your database settings.
 
-    %div.subsection
-      %h3 Testing
+    %h4 Acceptance Tests
+    %p From the <strong>test</strong> directory:
+    %pre
+      :escaped
+        # windows
+        runat release [port]
+        runat_threaded release [port]
+        # unix/linux
+        ./runat.sh [port]
+        ./runat_threaded.sh [port]
 
-      %h4 Unit Tests
-      %p From the <strong>test</strong> directory:
-      %pre
-        :escaped
-          # windows
-          runut release [port]
-          # unix/linux
-          runut release [port]
-      %p
-        The port is used to test socket functionality.
-        If you built QuickFIX with one of its supporting databases,
-        you will need to update cfg/ut.cfg to reflect your database settings.
-
-      %h4 Acceptance Tests
-      %p From the <strong>test</strong> directory:
-      %pre
-        :escaped
-          # windows
-          runat release [port]
-          runat_threaded release [port]
-          # unix/linux
-          ./runat.sh [port]
-          ./runat_threaded.sh [port]
-
-      %p The port is used to listen for connections on a socket server.
+    %p The port is used to listen for connections on a socket server.

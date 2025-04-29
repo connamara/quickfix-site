@@ -1,5 +1,5 @@
 ---
-title: "C++ Documentation: Installation>Building - QuickFIX Engine"
+title: "QF/C++ Docs: Installation>Building - QuickFIX Engine"
 layout: language-page
 language: c++
 ---
@@ -13,87 +13,84 @@ language: c++
 
   %div.content
     %h2 Installation
+    %h3 Building
+    %h4 Windows
+    %p
+      Open <strong>quickfix_vs10.sln</strong>, <strong>quickfix_vs11.sln</strong>,
+      or <strong>quickfix_vs12.sln</strong>.
 
-    %div.subsection
-      %h3 Building
-      %h4 Windows
+    %p
+      Batch build all projects.
+      %strong lib\quickfix.lib
+      and
+      %strong lib\debug\quickfix.lib
+      can be linked into your application.
+      Header files are copied to the include directory.
 
-      %p
-        Open <strong>quickfix_vs10.sln</strong>, <strong>quickfix_vs11.sln</strong>,
-        or <strong>quickfix_vs12.sln</strong>.
+    %p
+      Compile time options are controlled from the
+      %strong config_windows.h
+      file in the src directory. The following options are supported:
 
-      %p
-        Batch build all projects.
-        %strong lib\quickfix.lib
-        and
-        %strong lib\debug\quickfix.lib
-        can be linked into your application.
-        Header files are copied to the include directory.
+    %ul.monospace-settings
+      %li
+        %div.code #define HAVE_STLPORT 1
+        %div.desc Compile with stlport instead of standard visual c++ STL implementation.
+      %li
+        %div.code #define HAVE_ODBC 1
+        %div.desc Compiles ODBC support into QuickFIX.
+      %li
+        %div.code #define HAVE_MYSQL 1
+        %div.desc Compiles MySQL support into QuickFIX. If you enable this option, the mysql include and library directories must be in the Visual Studio search paths.
+      %li
+        %div.code #define HAVE_POSTGRESQL 1
+        %div.desc Compiles PostgreSQL support into QuickFIX. If you enable this option, the postgres include and library directories must be in the Visual Studio search paths.
+      %li
+        %div.code #define HAVE_LIBXML 1
+        %div.desc Compile and link XML parsing code against the libxml library instead of the default MSXML3.
 
-      %p
-        Compile time options are controlled from the
-        %strong config_windows.h
-        file in the src directory. The following options are supported:
+    %h4 Linux / Solaris / FreeBSD / Mac OS X
 
-      %ul.monospace-settings
-        %li
-          %div.code #define HAVE_STLPORT 1
-          %div.desc Compile with stlport instead of standard visual c++ STL implementation.
-        %li
-          %div.code #define HAVE_ODBC 1
-          %div.desc Compiles ODBC support into QuickFIX.
-        %li
-          %div.code #define HAVE_MYSQL 1
-          %div.desc Compiles MySQL support into QuickFIX. If you enable this option, the mysql include and library directories must be in the Visual Studio search paths.
-        %li
-          %div.code #define HAVE_POSTGRESQL 1
-          %div.desc Compiles PostgreSQL support into QuickFIX. If you enable this option, the postgres include and library directories must be in the Visual Studio search paths.
-        %li
-          %div.code #define HAVE_LIBXML 1
-          %div.desc Compile and link XML parsing code against the libxml library instead of the default MSXML3.
+    %pre
+      :escaped
+        ./configure && ./make
+        sudo make install
 
-      %h4 Linux / Solaris / FreeBSD / Mac OS X
+    %p
+      You can also run configure with the
+      %code --prefix=<base directory>
+      option to install to a custom location.
 
-      %pre
-        :escaped
-          ./configure && ./make
-          sudo make install
+    %p{:style => "margin-top: 8px;"}
+      %strong ./configure
+      options:
 
-      %p
-        You can also run configure with the
-        %code --prefix=<base directory>
-        option to install to a custom location.
+    %ul.nobullets
+      %li
+        %div.code --with-python
+        %div.desc Build the Python API
+      %li
+        %div.code --with-ruby
+        %div.desc Build the Ruby API
+      %li
+        %div.code --with-mysql
+        %div.desc Compile in mysql support
+      %li
+        %div.code --with-postgresql
+        %div.desc Compile in postgresql support
+      %li
+        %div.code --with-stlport=&lt;base directory&gt;
+        %div.desc Compile with stlport instead of standard gcc STL implementation
 
-      %p{:style => "margin-top: 8px;"}
-        %strong ./configure
-        options:
+    %p{:style => "margin-top: 10px;"} When using the SUNPro compiler:
 
+    %code
       %ul.nobullets
-        %li
-          %div.code --with-python
-          %div.desc Build the Python API
-        %li
-          %div.code --with-ruby
-          %div.desc Build the Ruby API
-        %li
-          %div.code --with-mysql
-          %div.desc Compile in mysql support
-        %li
-          %div.code --with-postgresql
-          %div.desc Compile in postgresql support
-        %li
-          %div.code --with-stlport=&lt;base directory&gt;
-          %div.desc Compile with stlport instead of standard gcc STL implementation
-
-      %p{:style => "margin-top: 10px;"} When using the SUNPro compiler:
-
-      %code
-        %ul.nobullets
-          %li <strong>CC</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
-          %li <strong>CFLAGS</strong>=<code>-g -xs</code>
-          %li <strong>CXX</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
-          %li <strong>CXXFLAGS</strong>=-g -xs
-          %li <strong>LD</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
-          %li <strong>LDFLAGS</strong>=-g -xs -lCstd
-          %li <strong>AR</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
-          %li <strong>AR_FLAGS</strong>=-g -xs -xar -o
+        %li <strong>CC</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
+        %li <strong>CFLAGS</strong>=<code>-g -xs</code>
+        %li <strong>CXX</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
+        %li <strong>CXXFLAGS</strong>=-g -xs
+        %li <strong>LD</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
+        %li <strong>LDFLAGS</strong>=-g -xs -lCstd
+        %li <strong>AR</strong>=<em>&lt;full path to SUNPro CC binary&gt;</em>
+        %li <strong>AR_FLAGS</strong>=-g -xs -xar -o
