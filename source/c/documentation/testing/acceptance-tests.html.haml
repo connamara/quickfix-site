@@ -1,0 +1,161 @@
+---
+title: "QF/C++ Docs: Testing>Acceptance Tests - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Testing
+    %h3 Acceptance Tests
+    %p
+      QuickFIX also has a scriptable test runner that comes with a series of
+      automated acceptance test.
+      The basic tests that come with QuickFIX are based off of the
+      -# TODO used to be http://www.fixprotocol.org/ORGANIZATIONS/928202077/FIX_TestCase_SessionLevel20010710.doc
+      -# Is this new one correct?
+      =link_to 'FIX Session-level Test Cases and Expected Behaviors', 'https://www.fixtrading.org/standards/fix-session-testcases-online/'
+      document produced by the FIX protocol organization.
+      These tests verify that QuickFIX adheres to the FIX specifications.
+      The automated nature of these tests guarantees that future releases
+      of QuickFIX will not break any current functionality.
+    %p
+      Perhaps even more importantly is how these test are used to drive the development of QuickFIX.
+      Before a line of code is written in support of a protocol feature,
+      one of these tests is written.
+      This test first approach sets up a goal for developers who will have
+      objective verification that they correctly implemented the standard.
+    %p
+      Below is an example of a test script that tests the engines behavior
+      when it receives a NewSeqNo value that is less than the expected MsgSeqNum.
+
+    %pre
+      :escaped
+        iCONNECT
+        I8=FIX.4.235=A34=149=TW52=>TIME>56=ISLD98=0108=30
+        E8=FIX.4.29=5735=A34=149=ISLD52=00000000-00:00:0056=TW98=0108=3010=0
+
+        # sequence reset without gap fill flag (default to N)
+        I8=FIX.4.235=434=049=TW52=>TIME>56=ISLD36=1
+        E8=FIX.4.29=11235=334=249=ISLD52=00000000-00:00:0056=TW45=058=Value is incorrect (out of range) for this tag372=4373=510=0
+
+        I8=FIX.4.235=134=249=TW52=>TIME>56=ISLD112=HELLO
+        E8=FIX.4.29=5535=034=349=ISLD52=00000000-00:00:0056=TW112=HELLO10=0
+
+        # sequence reset without gap fill flag (default to N)
+        I8=FIX.4.235=434=049=TW52=>TIME>56=ISLD36=1123=N
+        E8=FIX.4.29=11235=334=449=ISLD52=00000000-00:00:0056=TW45=058=Value is incorrect (out of range) for this tag372=4373=510=0
+
+        I8=FIX.4.235=134=349=TW52=>TIME>56=ISLD112=HELLO
+        E8=FIX.4.29=5535=034=549=ISLD52=00000000-00:00:0056=TW112=HELLO10=0
+        iDISCONNECT
+
+    %p
+      In these script there are two types of commands, action commands and messages commands.
+      Action commands begin with lowercase letters while message command begin with uppercase letters.
+
+    %h4 Action Commands
+
+    %ul
+      %li
+        %strong i<ACTION>
+        &mdash; initiates and action
+      %li
+        %strong e<ACTION>
+        &mdash; expect (wait for) an action
+
+    %p Supported actions are:
+
+    %ul
+      %li
+        %strong iCONNECT
+        &mdash; initiate connection to a FIX acceptor
+      %li
+        %strong eCONNECT
+        &mdash; expect a connection from a FIX initiator
+      %li
+        %strong iDISCONNECT
+        &mdash; initiate a disconnect
+      %li
+        %strong eDISCONNECT
+        &mdash; expect a disconnect
+
+    %h4 Message Commands
+
+    %ul
+      %li
+        %strong I<MESSAGE>
+        &mdash; initiate (send) a message
+      %li
+        %strong E<MESSAGE>
+        &mdash; expect (wait for) a message
+
+    %p
+      When using the
+      %strong I
+      command, you do not need to add the
+      Length(9) or the CheckSum(10)
+      fields, they will be added for you with the correct values in the appropriate locations.
+      The only time you would add these fields is if you intentionally wish to make them incorrect.
+
+    %p
+      The
+      %strong I
+      command also provides a
+      %code TIME
+      macro for fields.
+      By setting a field equal to
+      <code>&lt;TIME&gt;</code>, e.g. <code>52=&lt;TIME&gt;</code>,
+      the current system time will be placed in the field.
+      You can also use offsets such as
+      %code
+        :escaped
+          52=<TIME-120>
+      or
+      %code
+        :escaped
+          52=<TIME+15>
+      in order to set the time plus or minus some seconds from the current time.
+
+    %p
+      The
+      %strong E
+      command verifies that you have received the correct message.
+      This command will compare the values of each field to make sure they are correct.
+      Some fields cannot be verified deterministically before run-time such as
+      the SendingTime(52) and CheckSum(10) fields.
+      These fields can be added to the
+      %strong fields.fmt
+      file where a regular expression
+      can be defined to at least verify the field is in the correct format.
+    %p
+      For example:
+
+    %ul
+      %li
+        %code 10=\d{3}
+        &mdash; checksum must be exactly three digits
+      %li
+        %code 52=\d{8}-\d{2}:\d{2}:\d{2}
+        &mdash; sending time must be in the form of
+        %code DDDDDDDD-DD:DD:DD
+        where
+        %code D
+        is a digit.
+    %p
+      %strong I
+      and
+      %strong E
+      commands can contain a
+      %code FILE
+      macro which puts the contents of
+      a file into a field, e.g.
+      %code
+        :escaped
+          58=<FILE:test.txt>
