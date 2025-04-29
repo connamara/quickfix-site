@@ -1,0 +1,54 @@
+---
+title: "C++ Documentation: Installation>Generating Databases - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Installation
+
+    %div.subsection
+      %h3 Generating Databases
+
+      %h4 MySQL
+      %p You must have MySQL installed with the deamon running.
+      %p
+        Run the create script in <strong>src/sql/mysql</strong>.
+        You must pass in a mysql user with permissions authorized to create a new database.
+
+      %pre
+        :escaped
+          ./create.sh mysql
+          # or
+          create.bat mysql
+
+      %h4 MSSQL
+      %p You must have MySQL installed with the deamon running.
+
+      %p
+        Run the create script in <strong>src/sql/mssql</strong>.
+        You must pass in a mssql user with permissions authorized to create
+        a new database.
+
+      %pre
+        create.bat sa
+
+      %h4 PostgreSQL
+      %p You must have PostgreSQL installed with the deamon running.
+      %p
+        Run the create script in <strong>src/sql/postgresql</strong>.
+        You must pass in a postgresql user with permissions authorized
+        to create a new database.
+
+      %pre
+        :escaped
+          ./create.sh postgres
+          # or
+          create.bat postgres
