@@ -31,7 +31,8 @@ div.doc-main {
 
     div.nav {
         box-sizing: border-box;
-        width: 180px;
+        max-width: 180px;
+        min-width: 180px;
         background-color: #eeeeee;
         padding-top: 10px;
         padding-left: 20px;

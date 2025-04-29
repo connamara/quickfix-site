@@ -1,0 +1,175 @@
+---
+title: "C++ Documentation: Working With Messages>Receiving Messages -  QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Working With Messages
+
+    %div.subsection
+      %h3 Receiving Messages
+      %p
+        Most of the messages you will be interested in looking at will be arriving in your overloaded
+        %code fromApp
+        function of your application.
+        All messages have a header and a trailer.
+        If you want to see those fields, you must call
+        %code getHeader()
+        or
+        %code getTrailer()
+        on the message to access them.
+
+      %h4 Typesafe Messages and Fields
+      %p QuickFIX has a class for all messages defined in the standard spec.
+      %pre
+        :escaped
+          void fromApp( const FIX::Message& message, const FIX::SessionID& sessionID )
+            throw( FIX::FieldNotFound&, FIX::IncorrectDataFormat&, FIX::IncorrectTagValue&, FIX::UnsupportedMessageType& )
+          {
+            crack(message, sessionID);
+          }
+
+          void onMessage( const FIX42::NewOrderSingle& message, const FIX::SessionID& )
+          {
+            FIX::ClOrdID clOrdID;
+            message.get(clOrdID);
+
+            FIX::ClearingAccount clearingAccount;
+            message.get(clearingAccount);
+          }
+
+          void onMessage( const FIX41::NewOrderSingle& message, const FIX::SessionID& )
+          {
+            FIX::ClOrdID clOrdID;
+            message.get(clOrdID);
+
+            // compile time error!! field not defined in FIX41
+            FIX::ClearingAccount clearingAccount;
+            message.get(clearingAccount);
+          }
+
+          void onMessage( const FIX42::OrderCancelRequest& message, const FIX::SessionID& )
+          {
+            FIX::ClOrdID clOrdID;
+            message.get(clOrdID);
+
+            // compile time error!! field not defined for OrderCancelRequest
+            FIX::Price price;
+            message.get(price);
+          }
+
+      %p
+        In order to use this you must use the
+        %code MessageCracker
+        as a mixin to your application.
+        This will provide you with the
+        %code crack
+        function and allow you to overload specific message functions.
+        Any function you do not overload will by default throw an
+        %code UnsupportedMessageType
+        exception.
+
+      %p Define your application like this:
+
+      %pre
+        :escaped
+          #include "quickfix/Application.h"
+          #include "quickfix/MessageCracker.h"
+
+          class MyApplication
+          : public FIX::Application,
+            public FIX::MessageCracker
+
+      %h4 Typesafe Fields Only
+      %p
+        Use the
+        %code getField
+        method to get any field from any message.
+
+      %h5 C++
+      %pre
+        :escaped
+          void fromApp( const FIX::Message& message, const FIX::SessionID& sessionID )
+            throw( FIX::FieldNotFound&, FIX::IncorrectDataFormat&, FIX::IncorrectTagValue&, FIX::UnsupportedMessageType& )
+          {
+            // retrieve value into field class
+            FIX::Price price;
+            message.getField(price);
+
+            // another field...
+            FIX::ClOrdID clOrdID;
+            message.getField(clOrdID);
+          }
+
+      %h5 Python
+      %pre
+        :escaped
+          import quickfix
+
+          def fromApp(self, message, sessionID):
+                  price = quickfix.Price()
+                  message.getField(price)
+
+                  clOrdID = quickfix.ClOrdID()
+                  message.getField(clOrdID)
+
+      %h5 Ruby
+      %pre
+        :escaped
+          require 'quickfix_ruby'
+
+          def fromApp(message, sessionID):
+            price = Quickfix::Price.new()
+            message.getField(price)
+
+            clOrdID = Quickfix::ClOrdID.new()
+            message.getField(clOrdID)
+          end
+
+      %h4 No Type Safety
+      %p Create your own fields using tag numbers.
+
+      %h5 C++
+      %pre
+        :escaped
+          void fromApp( const FIX::Message& message, const FIX::SessionID& sessionID )
+            throw( FIX::FieldNotFound&, FIX::IncorrectDataFormat&, FIX::IncorrectTagValue&, FIX::UnsupportedMessageType& )
+          {
+            // retreive value into string with integer field ID
+            std::string value;
+            value = message.getField(44);
+
+            // retrieve value into a field base with integer field ID
+            FIX::FieldBase field(44, "");
+            message.getField(field);
+
+            // retreive value with an enumeration, a little better
+            message.getField(FIX::FIELD::Price);
+          }
+
+      %h5 Python
+      %pre
+        :escaped
+          import quickfix
+
+          def fromApp(self, message, sessionID):
+                  field = quickfix.StringField(44)
+                  message.getField(field)
+
+      %h5 Ruby
+      %pre
+        :escaped
+          require 'quickfix_ruby'
+
+          def fromApp(message, sessionID):
+            field = Quickfix::StringField.new(44)
+            message.getField(field)
+          end
