@@ -37,6 +37,10 @@ div.doc-main {
         padding-top: 10px;
         padding-left: 20px;
         padding-right: 10px;
+
+        a, a:visited {
+            color: $standard-text-color;
+        }
     }
 
     div.nav > ul > li {
@@ -140,6 +144,30 @@ div.doc-main {
             li {
                 margin-bottom: 8px;
             }
+        }
+    }
+}
+
+div.doc-main div.content.table-of-contents {
+    ul > li {
+        font-weight: bold;
+        font-size: 24px;
+        padding-top: 20px;
+        padding-bottom: 10px;
+        line-height: 1.2;
+        list-style-type: none;
+
+        a, a:visited {
+            color: blue;
+        }
+
+        // second level, if I use it
+        ul > li {
+            list-style-type: disc;
+            padding-left: 10px;
+            font-weight: normal;
+            font-size: 20px;
+            padding-top: 10px;
         }
     }
 }
