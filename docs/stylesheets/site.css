@@ -159,6 +159,8 @@ footer.site-footer {
     transition: opacity 400ms;
     z-index: 10; }
   footer.site-footer div#click-to-top.hide {
+    -webkit-transition: opacity 400ms;
+    transition: opacity 400ms;
     opacity: 0; }
 
 @media (max-width: 990px) {
@@ -937,6 +939,133 @@ div.support-wrapper .third-section {
     padding-top: 120px !important;
     padding-bottom: 140px !important; } }
 
+div.doc-hero {
+  -webkit-transition: 0.3s all;
+  transition: 0.3s all;
+  background-color: #1c2355;
+  color: white;
+  padding-top: 150px;
+  padding-bottom: 0; }
+  div.doc-hero h1 {
+    font-size: 48px; }
+  div.doc-hero div.inner {
+    padding-left: 30px;
+    padding-bottom: 30px; }
+
+div.doc-main {
+  display: flex;
+  flex-wrap: nowrap;
+  padding-top: 30px;
+  padding-left: 30px;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 14px; }
+  div.doc-main div.nav {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    max-width: 180px;
+    min-width: 180px;
+    background-color: #eeeeee;
+    padding: 10px 10px 30px 20px;
+    margin-bottom: 20px; }
+    div.doc-main div.nav a, div.doc-main div.nav a:visited {
+      color: #1c2355; }
+  div.doc-main div.nav > ul > li {
+    font-weight: bold;
+    font-size: 16px;
+    padding-top: 20px;
+    line-height: 1.2; }
+    div.doc-main div.nav > ul > li ul {
+      padding-top: 5px; }
+    div.doc-main div.nav > ul > li ul > li {
+      font-weight: normal;
+      font-size: 14px; }
+      div.doc-main div.nav > ul > li ul > li a {
+        padding: 5px 0 5px 10px;
+        display: block; }
+      div.doc-main div.nav > ul > li ul > li a.active {
+        background-color: orange; }
+  div.doc-main div.content {
+    padding-left: 20px;
+    padding-bottom: 60px;
+    padding-right: 20px; }
+    div.doc-main div.content h2, div.doc-main div.content h3, div.doc-main div.content h4, div.doc-main div.content h5, div.doc-main div.content h6 {
+      font-family: "Kanit", sans-serif; }
+    div.doc-main div.content h2 {
+      font-size: 42px;
+      margin-bottom: 20px; }
+    div.doc-main div.content h3 {
+      font-size: 30px;
+      margin-bottom: 12px;
+      padding-bottom: 1px;
+      border-bottom: 2px solid #2246b5; }
+    div.doc-main div.content h4 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      margin-top: 30px; }
+    div.doc-main div.content h3 + h4 {
+      margin-top: 0; }
+    div.doc-main div.content h5 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      margin-top: 24px;
+      font-weight: bold; }
+    div.doc-main div.content h4 + h5 {
+      margin-top: 0; }
+    div.doc-main div.content p {
+      margin-bottom: 20px; }
+    div.doc-main div.content pre {
+      font-family: "Roboto Mono", monospace, fixed;
+      border: 1px solid #C4CFE5;
+      background-color: #FBFCFD;
+      padding: 4px 6px;
+      margin: 12px 8px 12px 2px;
+      overflow: auto;
+      word-wrap: break-word;
+      width: 800px; }
+    div.doc-main div.content table {
+      border-collapse: collapse;
+      border: 1px solid black; }
+      div.doc-main div.content table th, div.doc-main div.content table td {
+        border: 1px solid silver;
+        padding: 8px;
+        vertical-align: middle; }
+      div.doc-main div.content table thead, div.doc-main div.content table th {
+        font-family: "Kanit", sans-serif; }
+      div.doc-main div.content table pre {
+        width: auto; }
+    div.doc-main div.content ul {
+      list-style-type: disc;
+      -webkit-padding-start: 40px;
+              padding-inline-start: 40px;
+      margin-bottom: 20px; }
+    div.doc-main div.content div.code, div.doc-main div.content code {
+      color: blue;
+      font-family: "Roboto Mono", monospace, fixed; }
+    div.doc-main div.content ul.nobullets {
+      -webkit-padding-start: 0;
+              padding-inline-start: 0;
+      list-style-type: none;
+      margin-top: 10px;
+      margin-left: 20px; }
+      div.doc-main div.content ul.nobullets li {
+        margin-bottom: 8px; }
+
+div.doc-main div.content.table-of-contents ul > li {
+  font-weight: bold;
+  font-size: 24px;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  line-height: 1.2;
+  list-style-type: none; }
+  div.doc-main div.content.table-of-contents ul > li a, div.doc-main div.content.table-of-contents ul > li a:visited {
+    color: blue; }
+  div.doc-main div.content.table-of-contents ul > li ul > li {
+    list-style-type: disc;
+    padding-left: 10px;
+    font-weight: normal;
+    font-size: 20px;
+    padding-top: 10px; }
+
 /************************************
  Header and top menu and stuff
 */
@@ -1276,65 +1405,49 @@ body header div.site-branding {
     nav li {
       font-size: 16px; } }
 
-body.language-page header {
-  /*
-        nav {
-            display: inline-block;
-            position: static;
+@media (min-width: 992px) {
+  body.language-page header .lang-version.mobile {
+    display: none; } }
 
-            @media (min-width: 992px) {
-                div.primary-menu-container {
-                    display: inline-block;
+@media (max-width: 991px) {
+  body.language-page header .lang-version.desktop {
+    display: none; } }
 
-                    .menu-item { margin-right: 0; }
-                    
-                }
-            }
-        }
-
-        ul#primary-menu { background-color: $lang-menu-bg-color; }
-        */ }
-  @media (min-width: 992px) {
-    body.language-page header .lang-version.mobile {
-      display: none; } }
-  @media (max-width: 991px) {
-    body.language-page header .lang-version.desktop {
-      display: none; } }
-  body.language-page header div.lang-version {
+body.language-page header div.lang-version {
+  display: inline-block;
+  color: white; }
+  body.language-page header div.lang-version a {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
     display: inline-block;
-    color: white; }
-    body.language-page header div.lang-version a {
-      -webkit-transition: 0.3s all;
-      transition: 0.3s all;
-      display: inline-block;
-      text-decoration: none; }
+    text-decoration: none; }
+  body.language-page header div.lang-version span {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    position: relative; }
+  body.language-page header div.lang-version span.slash {
+    font-family: "Lobster", cursive; }
+  body.language-page header div.lang-version span.lang {
+    -webkit-transition: 0.3s all;
+    transition: 0.3s all;
+    font-family: "Lobster Two", cursive;
+    font-style: italic; }
+  @media (max-width: 991px) {
     body.language-page header div.lang-version span {
-      -webkit-transition: 0.3s all;
-      transition: 0.3s all;
       position: relative; }
     body.language-page header div.lang-version span.slash {
-      font-family: "Lobster", cursive; }
+      font-size: 49px;
+      top: -18px; }
     body.language-page header div.lang-version span.lang {
-      -webkit-transition: 0.3s all;
-      transition: 0.3s all;
-      font-family: "Lobster Two", cursive;
-      font-style: italic; }
-    @media (max-width: 991px) {
-      body.language-page header div.lang-version span {
-        position: relative; }
-      body.language-page header div.lang-version span.slash {
-        font-size: 49px;
-        top: -18px; }
-      body.language-page header div.lang-version span.lang {
-        font-size: 46px;
-        top: -12px;
-        left: -2px;
-        font-weight: 700; } }
-    @media (max-width: 767px) {
-      body.language-page header div.lang-version span.slash {
-        font-size: 32px;
-        top: -12px; }
-      body.language-page header div.lang-version span.lang {
-        font-size: 32px;
-        top: -8px;
-        left: -8px; } }
+      font-size: 46px;
+      top: -12px;
+      left: -2px;
+      font-weight: 700; } }
+  @media (max-width: 767px) {
+    body.language-page header div.lang-version span.slash {
+      font-size: 32px;
+      top: -12px; }
+    body.language-page header div.lang-version span.lang {
+      font-size: 32px;
+      top: -8px;
+      left: -8px; } }
