@@ -1,0 +1,271 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/C++ Docs: Testing&gt;Unit Tests - QuickFIX Engine</title>
+<link href="/quickfix-site/stylesheets/reset.css" rel="stylesheet" />
+<link href="/quickfix-site/stylesheets/site.css" rel="stylesheet" />
+<script src="/quickfix-site/javascripts/main.js"></script>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/quickfix-site/" class="custom-logo-link"><img src="/quickfix-site/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>C++</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>C++</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/quickfix-site/c/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/quickfix-site/c/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/quickfix-site/c/download">Download</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/quickfix-site/c/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/quickfix-site/c/" class="active">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/C++ (with Python and Ruby)</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+Installation
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/installation/dependencies.html">Dependencies</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/building.html">Building</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/generating-databases.html">Generating Databases</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/running-tests.html">Running Tests</a>
+</li>
+</ul>
+</li>
+<li>
+Getting Started
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/setting-up-your-project.html">Setting Up Your Project</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/creating-your-application.html">Creating Your Application</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/configuration.html">Configuration</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/validation.html">Validation</a>
+</li>
+</ul>
+</li>
+<li>
+Working With Messages
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/receiving-messages.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/sending-messages.html">Sending Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/repeating-groups.html">Repeating Groups</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/user-defined-fields.html">User-Defined Fields</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/example-applications.html">Example Applications</a>
+</li>
+</ul>
+</li>
+<li>
+Testing
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/testing/unit-tests.html" class="active">Unit Tests</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/testing/acceptance-tests.html">Acceptance Tests</a>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<div class='content'>
+<h2>Testing</h2>
+<h3>Unit Tests</h3>
+<p>
+QuickFIX comes with a comprehensive suite of automated unit tests.
+These tests are run by a framework called
+<a href="http://unittest-cpp.sourceforge.net/">UnitTest++</a>.
+UnitTest++ allows developers to test C++ code by writing code that
+calls functions on objects and asserting correct behavior.
+These test verifies not only that the code works correctly,
+but also that it works the same on all platforms.
+</p>
+<p>
+This sample shows the setup and execution of the test that verifies
+the Parser object can correctly extract messages from a stream.
+</p>
+<pre>struct readFixMessageFixture
+{
+  readFixMessageFixture()
+  {
+    fixMsg1 = &quot;8=FIX.4.2\0019=12\00135=A\001108=30\00110=31\001&quot;;
+    fixMsg2 = &quot;8=FIX.4.2\0019=17\00135=4\00136=88\001123=Y\00110=34\001&quot;;
+    fixMsg3 = &quot;8=FIX.4.2\0019=19\00135=A\001108=30\0019710=8\00110=31\001&quot;;
+
+    object.addToStream( fixMsg1 + fixMsg2 + fixMsg3 );
+  }
+
+  std::string fixMsg1;
+  std::string fixMsg2;
+  std::string fixMsg3;
+  Parser object;
+};
+
+TEST_FIXTURE(readFixMessageFixture, readFixMessage)
+{
+  std::string readFixMsg1;
+  CHECK( object.readFixMessage( readFixMsg1 ) );
+  CHECK_EQUAL( fixMsg1, readFixMsg1 );
+
+  std::string readFixMsg2;
+  CHECK( object.readFixMessage( readFixMsg2 ) );
+  CHECK_EQUAL( fixMsg2, readFixMsg2 );
+
+  std::string readFixMsg3;
+  CHECK( object.readFixMessage( readFixMsg3 ) );
+  CHECK_EQUAL( fixMsg3, readFixMsg3 );
+}</pre>
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/quickfix-site/"><img src="/quickfix-site/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/quickfix-site/">Home</a>
+</li>
+<li>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/quickfix-site/c/">/C++</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/quickfix-site/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/quickfix-site/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>

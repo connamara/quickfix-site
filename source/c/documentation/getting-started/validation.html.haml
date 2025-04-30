@@ -1,0 +1,65 @@
+---
+title: "QF/C++ Docs: Getting Started>Validation - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Getting Started
+    %h3 Validation
+    %p
+      QuickFIX will validate and reject any poorly formed messages before they can reach your application.
+      An XML file defines what messages, fields, and values a session supports.
+
+    %p
+      Several standard files are in included in the
+      %strong spec
+      directory.
+
+    %p The skeleton of a definition file looks like this:
+    %pre
+      :escaped
+        <fix type="FIX" major="4" minor="1">
+          <header>
+            <field name="BeginString" required="Y"/>
+            ...
+          </header>
+          <trailer>
+            <field name="CheckSum" required="Y"/>
+            ...
+          </trailer>
+          <messages>
+            <message name="Heartbeat" msgtype="0" msgcat="admin">
+              <field name="TestReqID" required="N"/>
+            </message>
+            ...
+            <message name="NewOrderSingle" msgtype="D" msgcat="app">
+              <field name="ClOrdID" required="Y"/>
+              ...
+            </message>
+            ...
+          </messages>
+          <fields>
+            <field number="1" name="Account" type="CHAR" />
+            ...
+            <field number="4" name="AdvSide" type="CHAR">
+              <value enum="B" description="BUY" />
+              <value enum="S" description="SELL" />
+              <value enum="X" description="CROSS" />
+              <value enum="T" description="TRADE" />
+            </field>
+            ...
+          </fields>
+        </fix>
+
+    %p
+      The validator will not reject conditionally required fields because the rules
+      for them are not clearly defined.
+      Using a conditionally required field that is not preset will cause a message to be rejected.

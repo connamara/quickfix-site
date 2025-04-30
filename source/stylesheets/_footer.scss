@@ -64,6 +64,7 @@ footer.site-footer {
         z-index: 10;
     }
     div#click-to-top.hide {
+        transition: opacity 400ms;
         opacity: 0;
     }
 

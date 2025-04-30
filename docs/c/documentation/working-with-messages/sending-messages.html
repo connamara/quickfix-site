@@ -1,0 +1,436 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/C++ Docs: Working With Messages&gt;Sending Messages - QuickFIX Engine</title>
+<link href="/quickfix-site/stylesheets/reset.css" rel="stylesheet" />
+<link href="/quickfix-site/stylesheets/site.css" rel="stylesheet" />
+<script src="/quickfix-site/javascripts/main.js"></script>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/quickfix-site/" class="custom-logo-link"><img src="/quickfix-site/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>C++</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>C++</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/quickfix-site/c/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/quickfix-site/c/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/quickfix-site/c/download">Download</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/quickfix-site/c/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/quickfix-site/c/" class="active">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/C++ (with Python and Ruby)</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+Installation
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/installation/dependencies.html">Dependencies</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/building.html">Building</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/generating-databases.html">Generating Databases</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/running-tests.html">Running Tests</a>
+</li>
+</ul>
+</li>
+<li>
+Getting Started
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/setting-up-your-project.html">Setting Up Your Project</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/creating-your-application.html">Creating Your Application</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/configuration.html">Configuration</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/validation.html">Validation</a>
+</li>
+</ul>
+</li>
+<li>
+Working With Messages
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/receiving-messages.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/sending-messages.html" class="active">Sending Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/repeating-groups.html">Repeating Groups</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/user-defined-fields.html">User-Defined Fields</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/example-applications.html">Example Applications</a>
+</li>
+</ul>
+</li>
+<li>
+Testing
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/testing/unit-tests.html">Unit Tests</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/testing/acceptance-tests.html">Acceptance Tests</a>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<div class='content'>
+<h2>Working With Messages</h2>
+<h3>Sending Messages</h3>
+<p>
+Messages can be sent to a counterparty with the static
+<code>Session::sendToTarget</code>
+methods.
+</p>
+<h5>C++</h5>
+<pre>// send a message that already contains a BeginString, SenderCompID, and a TargetCompID
+static bool sendToTarget( Message&amp;, const std::string&amp; qualifier = &quot;&quot; )
+  throw(SessionNotFound&amp;);
+
+// send a message based on the sessionID, convenient for use
+// in fromApp since it provides a session ID for incoming
+// messages
+static bool sendToTarget( Message&amp;, const SessionID&amp; )
+  throw(SessionNotFound&amp;);
+
+// append a SenderCompID and TargetCompID before sending
+static bool sendToTarget( Message&amp;, const SenderCompID&amp;, const TargetCompID&amp;, const std::string&amp; qualifier = &quot;&quot; )
+  throw(SessionNotFound&amp;);
+
+// pass SenderCompID and TargetCompID in as strings
+static bool sendToTarget( Message&amp;, const std::string&amp;, const std::string&amp;, const std::string&amp; qualifier = &quot;&quot; )
+  throw(SessionNotFound&amp;);</pre>
+<h5>Python</h5>
+<pre>def sendToTarget(message):
+
+def sendToTarget(message, qualifier):
+
+def sendToTarget(message, sessionID):
+
+def sendToTarget(message, senderCompID, targetCompID):
+
+def sendToTarget(message, senderCompID, targetCompID, qualifier):</pre>
+<h5>Ruby</h5>
+<pre>def sendToTarget(message)
+
+def sendToTarget(message, qualifier)
+
+def sendToTarget(message, sessionID)
+
+def sendToTarget(message, senderCompID, targetCompID)
+
+def sendToTarget(message, senderCompID, targetCompID, qualifier)</pre>
+<h4>Typesafe Messages and Fields</h4>
+<p>
+Message constructors take in all required fields and adds the correct
+<strong>MsgType</strong>
+and
+<strong>BeginString</strong>
+for you.
+With the set method, the compiler will not let you add a field that
+is not a part of a message as defined by the spec.
+</p>
+<h5>C++</h5>
+<pre>void sendOrderCancelRequest()
+{
+  FIX41::OrderCancelRequest message(
+    FIX::OrigClOrdID(&quot;123&quot;),
+    FIX::ClOrdID(&quot;321&quot;),
+    FIX::Symbol(&quot;LNUX&quot;),
+    FIX::Side(FIX::Side_BUY));
+
+  message.set(FIX::Text(&quot;Cancel My Order!&quot;));
+
+  FIX::Session::sendToTarget(message, SenderCompID(&quot;TW&quot;), TargetCompID(&quot;TARGET&quot;));
+}</pre>
+<h4>Typesafe Field Only</h4>
+<p>
+The
+<code>setField</code>
+method allows you to add any field to any message.
+</p>
+<h5>C++</h5>
+<pre>void sendOrderCancelRequest()
+{
+  FIX::Message message;
+  FIX::Header header&amp; = message.getHeader();
+
+  header.setField(FIX::BeginString(&quot;FIX.4.2&quot;));
+  header.setField(FIX::SenderCompID(TW));
+  header.setField(FIX::TargetCompID(&quot;TARGET&quot;));
+  header.setField(FIX::MsgType(FIX::MsgType_OrderCancelRequest));
+  message.setField(FIX::OrigClOrdID(&quot;123&quot;));
+  message.setField(FIX::ClOrdID(&quot;321&quot;));
+  message.setField(FIX::Symbol(&quot;LNUX&quot;));
+  message.setField(FIX::Side(FIX::Side_BUY));
+  message.setField(FIX::Text(&quot;Cancel My Order!&quot;));
+
+  FIX::Session::sendToTarget(message);
+}</pre>
+<h5>Python</h5>
+<pre>from quickfix import *
+
+def sendOrderCancelRequest:
+        message = quickfix.Message();
+        header = message.getHeader();
+
+        header.setField(quickfix.BeginString(&quot;FIX.4.2&quot;))
+        header.setField(quickfix.SenderCompID(TW))
+        header.setField(quickfix.TargetCompID(&quot;TARGET&quot;))
+        header.setField(quickfix.MsgType(&quot;D&quot;))
+        message.setField(quickfix.OrigClOrdID(&quot;123&quot;))
+        message.setField(quickfix.ClOrdID(&quot;321&quot;))
+        message.setField(quickfix.Symbol(&quot;LNUX&quot;))
+        message.setField(quickfix.Side(Side_BUY))
+        message.setField(quickfix.Text(&quot;Cancel My Order!&quot;))
+
+        Session.sendToTarget(message)</pre>
+<h5>Ruby</h5>
+<pre>require &#39;quickfix_ruby&#39;
+
+def sendOrderCancelRequest
+  message = Quickfix::Message.new();
+  header = message.getHeader();
+
+  header.setField(Quickfix::BeginString.new(&quot;FIX.4.2&quot;))
+  header.setField(Quickfix::SenderCompID.new(TW))
+  header.setField(Quickfix::TargetCompID.new(&quot;TARGET&quot;))
+  header.setField(Quickfix::MsgType.new(&quot;D&quot;))
+  message.setField(Quickfix::OrigClOrdID.new(&quot;123&quot;))
+  message.setField(Quickfix::ClOrdID.new(&quot;321&quot;))
+  message.setField(Quickfix::Symbol.new(&quot;LNUX&quot;))
+  message.setField(Quickfix::Side.new(Side.BUY))
+  message.setField(Quickfix::Text.new(&quot;Cancel My Order!&quot;))
+
+  Quickfix::Session.sendToTarget(message)
+end</pre>
+<h4>No Type Safety</h4>
+<p>
+You can also use
+<code>setField</code>
+to pass in primitives.
+</p>
+<h5>C++</h5>
+<pre>void sendOrderCancelRequest()
+{
+  FIX::Message message;
+  // BeginString
+  message.getHeader().setField(8, &quot;FIX.4.2&quot;);
+  // SenderCompID
+  message.getHeader().setField(49, &quot;TW&quot;);
+  // TargetCompID, with enumeration
+  message.getHeader().setField(FIX::FIELD::TargetCompID, &quot;TARGET&quot;);
+  // MsgType
+  message.getHeader().setField(35, &#39;F&#39;);
+  // OrigClOrdID
+  message.setField(41, &quot;123&quot;);
+  // ClOrdID
+  message.setField(11, &quot;321&quot;);
+  // Symbol
+  message.setField(55, &quot;LNUX&quot;);
+  // Side, with value enumeration
+  message.setField(54, FIX::Side_BUY);
+  // Text
+  message.setField(58, &quot;Cancel My Order!&quot;);
+
+  FIX::Session::sendToTarget(message);
+}</pre>
+<h5>Python</h5>
+<pre>from quickfix import *
+
+def sendOrderCancelRequest:
+        message = quickfix.Message()
+        # BeginString
+        message.getHeader().setField(quickfix.StringField(8, &quot;FIX.4.2&quot;))
+        # SenderCompID
+        message.getHeader().setField(quickfix.StringField(49, &quot;TW&quot;))
+        # TargetCompID, with enumeration
+        message.getHeader().setField(quickfix.StringField(56, &quot;TARGET&quot;))
+        # MsgType
+        message.getHeader().setField(quickfix.CharField(35, &#39;F&#39;))
+        # OrigClOrdID
+        message.setField(quickfix.StringField(41, &quot;123&quot;))
+        # ClOrdID
+        message.setField(quickfix.StringField(11, &quot;321&quot;))
+        # Symbol
+        message.setField(quickfix.StringField(55, &quot;LNUX&quot;))
+        # Side, with value enumeration
+        message.setField(quickfix.CharField(54, quickfix.Side_BUY))
+        # Text
+        message.setField(quickfix.StringField(58, &quot;Cancel My Order!&quot;))
+
+        Session.sendToTarget(message);</pre>
+<h5>Ruby</h5>
+<pre>require &#39;quickfix_ruby&#39;
+
+def sendOrderCancelRequest
+  message = Quickfix::Message.new()
+  # BeginString
+  message.getHeader().setField(Quickfix::StringField.new(8, &quot;FIX.4.2&quot;))
+  # SenderCompID
+  message.getHeader().setField(Quickfix::StringField.new(49, &quot;TW&quot;))
+  # TargetCompID, with enumeration
+  message.getHeader().setField(Quickfix::StringField.new(56, &quot;TARGET&quot;))
+  # MsgType
+  message.getHeader().setField(Quickfix::CharField.new(35, &#39;F&#39;))
+  # OrigClOrdID
+  message.setField(Quickfix::StringField.new(41, &quot;123&quot;))
+  # ClOrdID
+  message.setField(Quickfix::StringField.new(11, &quot;321&quot;))
+  # Symbol
+  message.setField(Quickfix::StringField.new(55, &quot;LNUX&quot;))
+  # Side, with value enumeration
+  message.setField(Quickfix::CharField.new(54, quickfix.Side_BUY))
+  # Text
+  message.setField(Quickfix::StringField.new(58, &quot;Cancel My Order!&quot;))
+
+  Quickfix::Session.sendToTarget(message)
+end</pre>
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/quickfix-site/"><img src="/quickfix-site/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/quickfix-site/">Home</a>
+</li>
+<li>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/quickfix-site/c/">/C++</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/quickfix-site/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/quickfix-site/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>

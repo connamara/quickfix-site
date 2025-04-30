@@ -1,0 +1,380 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/C++ Docs: Getting Started&gt;Creating Your Application - QuickFIX Engine</title>
+<link href="/quickfix-site/stylesheets/reset.css" rel="stylesheet" />
+<link href="/quickfix-site/stylesheets/site.css" rel="stylesheet" />
+<script src="/quickfix-site/javascripts/main.js"></script>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/quickfix-site/" class="custom-logo-link"><img src="/quickfix-site/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>C++</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>C++</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/quickfix-site/c/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/quickfix-site/c/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/quickfix-site/c/download">Download</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/quickfix-site/c/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/quickfix-site/c/" class="active">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/C++ (with Python and Ruby)</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+Installation
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/installation/dependencies.html">Dependencies</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/building.html">Building</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/generating-databases.html">Generating Databases</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/installation/running-tests.html">Running Tests</a>
+</li>
+</ul>
+</li>
+<li>
+Getting Started
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/setting-up-your-project.html">Setting Up Your Project</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/creating-your-application.html" class="active">Creating Your Application</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/configuration.html">Configuration</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/getting-started/validation.html">Validation</a>
+</li>
+</ul>
+</li>
+<li>
+Working With Messages
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/receiving-messages.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/sending-messages.html">Sending Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/repeating-groups.html">Repeating Groups</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/user-defined-fields.html">User-Defined Fields</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/working-with-messages/example-applications.html">Example Applications</a>
+</li>
+</ul>
+</li>
+<li>
+Testing
+<ul>
+<li>
+<a href="/quickfix-site/c/documentation/testing/unit-tests.html">Unit Tests</a>
+</li>
+<li>
+<a href="/quickfix-site/c/documentation/testing/acceptance-tests.html">Acceptance Tests</a>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<div class='content'>
+<h2>Getting Started</h2>
+<h3>Creating Your Application</h3>
+<p>
+Creating a FIX application is as easy as implementing the QuickFIX Application interface.
+The C++ interface is defined in the following code segment:
+</p>
+<h4>C++</h4>
+<pre>namespace FIX
+{
+  class Application
+  {
+  public:
+    virtual ~Application() {};
+    virtual void onCreate( const SessionID&amp; ) = 0;
+    virtual void onLogon( const SessionID&amp; ) = 0;
+    virtual void onLogout( const SessionID&amp; ) = 0;
+    virtual void toAdmin( Message&amp;, const SessionID&amp; ) = 0;
+    virtual void toApp( Message&amp;, const SessionID&amp; )
+      throw( DoNotSend ) = 0;
+    virtual void fromAdmin( const Message&amp;, const SessionID&amp; )
+      throw( FieldNotFound, IncorrectDataFormat, IncorrectTagValue, RejectLogon ) = 0;
+    virtual void fromApp( const Message&amp;, const SessionID&amp; )
+      throw( FieldNotFound, IncorrectDataFormat, IncorrectTagValue, UnsupportedMessageType ) = 0;
+  };
+}</pre>
+<h4>Python</h4>
+<pre>class Application(_object):
+        def onCreate(self, sessionID): return
+        def onLogon(self, sessionID): return
+        def onLogout(self, sessionID): return
+        def toAdmin(self, message, sessionID): return
+        def toApp(self, message, sessionID): return
+        def fromAdmin(self, message, sessionID): return
+        def fromApp(self, message, sessionID): return</pre>
+<h4>Ruby</h4>
+<pre>class Application &lt; Quickfix::Application
+
+  def onCreate(sessionID)
+  end
+
+  def onLogon(sessionID)
+  end
+
+  def onLogout(sessionID)
+  end
+
+  def toAdmin(sessionID, message)
+  end
+
+  def toApp(sessionID, message)
+  end
+
+  def fromAdmin(sessionID, message)
+  end
+
+  def fromApp(sessionID, message)
+  end
+end</pre>
+These methods act as callbacks from your FIX sessions.
+<ul class='nobullets'>
+<li>
+<strong>
+<code>onCreate</code>
+</strong>
+is called when quickfix creates a new session.
+A session comes into and remains in existence for the life of the application.
+Sessions exist whether or not a counter party is connected to it.
+As soon as a session is created, you can begin sending messages to it.
+If no one is logged on, the messages will be sent at the time a connection
+is established with the counterparty.
+</li>
+<li>
+<strong>
+<code>onLogon</code>
+</strong>
+notifies you when a valid logon has been established with a counter party.
+This is called when a connection has been established and the FIX logon process
+has completed with both parties exchanging valid logon messages.
+</li>
+<li>
+<strong>
+<code>onLogout</code>
+</strong>
+notifies you when an FIX session is no longer online.
+This could happen during a normal logout exchange or because of a forced termination
+or a loss of network connection.
+</li>
+<li>
+<strong>
+<code>toAdmin</code>
+</strong>
+provides you with a peak at the administrative messages that are being sent
+from your FIX engine to the counter party.
+This is normally not useful for an application however it is provided for any
+logging you may wish to do. Notice that the
+<code>FIX::Message</code>
+is not <code>const</code>.
+This allows you to add fields to an adminstrative message before it is sent out.
+</li>
+<li>
+<strong>
+<code>toApp</code>
+</strong>
+is a callback for application messages that you are being sent to a counterparty.
+If you throw a
+<code>DoNotSend</code>
+exception in this function, the application will not send the message.
+This is mostly useful if the application has been asked to resend a message such
+as an order that is no longer relevant for the current market.
+Messages that are being resent are marked with the
+<code>PossDupFlag</code>
+in the header set to true;
+if a
+<code>DoNotSend</code>
+exception is thrown and the flag is set to true,
+a sequence reset will be sent in place of the message.
+If it is set to false, the message will simply not be sent.
+Notice that the
+<code>FIX::Message</code>
+is not <code>const</code>.
+This allows you to add fields to an application message before it is sent out.
+</li>
+<li>
+<strong>
+<code>fromAdmin</code>
+</strong>
+notifies you when an administrative message is sent from a counterparty to your FIX engine.
+This can be usefull for doing extra validation on logon messages like validating passwords.
+Throwing a
+<code>RejectLogon</code>
+exception will disconnect the counterparty.
+</li>
+<li>
+<strong>
+<code>fromApp</code>
+</strong>
+receives application level request.
+If your application is a sell-side OMS, this is where you will get your new order requests.
+If you were a buy side, you would get your execution reports here.
+If a
+<code>FieldNotFound</code>
+exception is thrown, the counterparty will receive a reject indicating
+a conditionally required field is missing.
+The Message class will throw this exception when trying to retrieve a missing field,
+so you will rarely need the throw this explicitly.
+You can also throw an
+<code>UnsupportedMessageType</code>
+exception.
+This will result in the counterparty getting a reject informing them your application
+cannot process those types of messages.
+An
+<code>IncorrectTagValue</code>
+can also be thrown if a field contains a value you do not support.
+</li>
+</ul>
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/quickfix-site/"><img src="/quickfix-site/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/quickfix-site/">Home</a>
+</li>
+<li>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/quickfix-site/c/">/C++</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/quickfix-site/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/quickfix-site/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>

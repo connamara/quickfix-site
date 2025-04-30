@@ -1,0 +1,49 @@
+---
+title: "QF/C++ Docs: Installation>Running Tests - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Installation
+    %h3 Testing
+    %p
+      This page describes how to run the tests to verify QuickFIX's functionality.
+    %p
+      For information about the implementation of these tests, see
+      =link_to 'Testing -> Unit Tests', '/c/documentation/testing/unit-tests.html'
+      and
+      #{link_to 'Testing -> Acceptance Tests', '/c/documentation/testing/unit-tests.html'}.
+
+    %h4 Unit Tests
+    %p From the <strong>test</strong> directory:
+    %pre
+      :escaped
+        # windows
+        runut release [port]
+        # unix/linux
+        ./runut.sh [port]
+    %p
+      The port is used to test socket functionality.
+      If you built QuickFIX with one of its supporting databases,
+      you will need to update cfg/ut.cfg to reflect your database settings.
+
+    %h4 Acceptance Tests
+    %p From the <strong>test</strong> directory:
+    %pre
+      :escaped
+        # windows
+        runat release [port]
+        runat_threaded release [port]
+        # unix/linux
+        ./runat.sh [port]
+        ./runat_threaded.sh [port]
+
+    %p The port is used to listen for connections on a socket server.

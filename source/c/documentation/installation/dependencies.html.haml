@@ -1,0 +1,141 @@
+---
+title: "QF/C++ Docs: Installation>Dependencies - QuickFIX Engine"
+layout: language-page
+language: c++
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/C++ (with Python and Ruby)
+
+%div.doc-main
+  = partial(:'partials/cpp-docs-nav')
+
+  %div.content
+    %h2 Installation
+    %h3 Dependencies
+    %h4 Required Dependencies
+    %table
+      %thead
+        %tr{:bgcolor => "#DDDDDD"}
+          %th{:width => '130px;'} Platform
+          %th{:width => '160px;'} Run
+          %th{:width => '200px;'} Build
+          %th{:width => '100px;'} Test
+      %tbody
+        %tr
+          %th
+            %b Windows
+          %td MSXML3 or libxml2
+          %td
+            %a{:href => "http://msdn.microsoft.com/visualc/"}
+              Microsoft
+              Visual C++
+            %br/
+            MSXML3 or libxml2
+          %td
+            %a Ruby
+            %br/
+        %tr
+          %th
+            %b Linux
+          %td
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=glibc"}
+              glibc
+            %br/
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=libxml"}
+              libxml2
+            %br/
+          %td
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=gcc"}
+              gcc
+            %br/
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=gcc-c%2B%2B"}
+              gcc-c++
+            %br/
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=glibc-devel"}
+              glibc-devel
+            %br/
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=libxml-devel"}
+              libxml2-devel
+            %br/
+            %a{:href => "ftp://ftp.gnu.org/pub/gnu/make/"}
+              gnu
+              make
+            %br/
+            %a{:href => "http://gcc.gnu.org/ml/libstdc++/2000-q2/msg00700/sstream"}
+              sstream
+            %br/
+          %td
+            %a{:href => "http://www.rpmfind.net/linux/rpm2html/search.php?query=ruby"}
+              Ruby
+            %br/
+        %tr
+          %th
+            %b Solaris
+          %td
+            %a{:href => "http://www.gnu.org/software/libc/#Availability"} glibc
+            %br/
+            %a{:href => "http://xmlsoft.org/downloads.html"} libxml2
+            %br/
+          %td
+            %a{:href => "http://www.gnu.org/software/gcc/releases.html"} gcc
+            or SunPRO
+            %br/
+            gcc-c++
+            %br/
+            glibc-devel
+            %br/
+            %a{:href => "http://xmlsoft.org/downloads.html"} libxml2-devel
+            %br/
+            %a{:href => "ftp://ftp.gnu.org/pub/gnu/make/"}
+              gnu
+              make
+            %br/
+            %a{:href => "http://gcc.gnu.org/ml/libstdc++/2000-q2/msg00700/sstream"}
+              sstream
+            %br/
+          %td
+            %a{:href => "http://www.ruby-lang.org/en/download.html"} Ruby
+            %br/
+        %tr
+          %th
+            %b FreeBSD
+          %td
+            %a{:href => "http://www.freebsd.org/ports/"} libxml2
+            %br/
+          %td
+            %a{:href => "http://www.freebsd.org/ports/"}
+              libxml2
+              %br/
+          %td
+            %a{:href => "http://www.freebsd.org/ports/"}
+              Ruby
+              %br/
+        %tr
+          %th
+            %b Mac OS X
+          %td
+            %a{:href => "http://www.macports.org/ports.php?by=library&substr=libxml2"}
+              libxml2
+            %br/
+          %td
+            %a{:href => "http://developer.apple.com/tools/download/"}
+              Xcode
+              Tools
+            %br/
+            %a{:href => "http://www.macports.org/ports.php?by=library&substr=libxml2"}
+              libxml2
+            %br/
+          %td
+
+    %h4 Optional Dependencies
+    %ul
+      %li
+        =link_to 'MySQL', 'http://www.mysql.com/downloads/'
+      %li
+        =link_to 'MSSQL', 'http://www.microsoft.com/sql/default.mspx'
+      %li
+        =link_to 'PostgreSQL', 'http://www.postgresql.org/download/'
+      %li
+        =link_to 'STLport', 'http://www.stlport.org/download.html'
