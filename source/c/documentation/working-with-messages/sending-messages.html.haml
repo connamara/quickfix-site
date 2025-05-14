@@ -66,7 +66,7 @@ language: c++
 
         def sendToTarget(message, senderCompID, targetCompID, qualifier)
 
-    %h4 Typesafe Messages and Fields
+    %h4 Type Safe Messages and Fields
     %p
       Message constructors take in all required fields and adds the correct
       %strong MsgType
@@ -92,7 +92,7 @@ language: c++
           FIX::Session::sendToTarget(message, SenderCompID("TW"), TargetCompID("TARGET"));
         }
 
-    %h4 Typesafe Field Only 
+    %h4 Type Safe Field Only
     %p
       The
       %code setField
