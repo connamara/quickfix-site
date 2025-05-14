@@ -85,6 +85,10 @@ div.doc-main {
             margin-bottom: 12px;
             padding-bottom: 1px;
             border-bottom: 2px solid $hero-bg-highlight;
+            margin-top: 40px;
+        }
+        h2 + h3 {
+            margin-top: 0;
         }
         h4 { 
             font-size: 22px;

@@ -1,0 +1,212 @@
+---
+title: "QF/n Docs: Creating An Application - QuickFIX Engine"
+layout: language-page
+language: n
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/n
+
+%div.doc-main
+  = partial(:'partials/n-docs-nav')
+
+  %div.content
+    %h2 Creating An Application
+
+    %h3 Get Your DLLs
+    %p
+      Starting with v1.9.0, your project will need at least 2 QuickFIX/n dlls:
+
+    %ul
+      %li the core: QuickFix.dll
+      %li
+        the message definitions for the FIX version(s) you're using, which will be one or more of:
+        %ul
+          %li QuickFix.FIX40.dll
+          %li QuickFix.FIX41.dll
+          %li QuickFix.FIX42.dll
+          %li QuickFix.FIX43.dll
+          %li QuickFix.FIX44.dll
+          %li QuickFix.FIX50.dll
+          %li QuickFix.FIX50SP1.dll
+          %li QuickFix.FIX50SP2.dll
+
+    %p
+      All of these are in the release zip, or available via NuGet packages.
+      See #{link_to 'Downloads', '/n/download'}.
+    %p
+      (If you built QF/n from source, then you'll find these DLLs in
+      <code>Messages\FIX<n>\bin\</code>)
+    %p Most applications only need to support one FIX version.
+      
+      
+    %h3 Creating Your Application
+      
+    %p Creating a FIX application is easy; simply implement an <code>IApplication</code>:
+      
+    %pre
+      :escaped
+        public class MyQuickFixApp : IApplication
+        {
+            public void FromApp(Message msg, SessionID sessionID) { }
+            public void OnCreate(SessionID sessionID) { }
+            public void OnLogout(SessionID sessionID) { }
+            public void OnLogon(SessionID sessionID) { }
+            public void FromAdmin(Message msg, SessionID sessionID) { }
+            public void ToAdmin(Message msg, SessionID sessionID) { }
+            public void ToApp(Message msg, SessionID sessionID) { }
+        }
+      
+    %p These methods will be called on QuickFIX/N events.  We'll explain what each callback does next.
+      
+    %h3 Application Callbacks
+      
+    %p
+      The callbacks in a QuickFIX/N application notify us of events:
+      when a counterparty logs on, when admin messages are sent, and most
+      importantly, when application messages are received.
+      
+    %ul.nobullets
+      %li
+        %strong
+          %code FromApp:
+        every inbound application level message will pass through this
+        method, such as orders, executions, security definitions, and market
+        data.  
+      
+      %li
+        %strong
+          %code FromAdmin:
+        every inbound admin level message will pass through this
+        method, such as heartbeats, logons, and logouts.
+      
+      %li
+        %strong
+          %code OnCreate:
+        this method is called whenever a new session is created.
+      
+
+      %li
+        %strong
+          %code OnLogon:
+        notifies when a successful logon has completed.
+      
+
+      %li
+        %strong
+          %code OnLogout:
+        notifies when a session is offline, either from an
+        exchange of logout messages or network connectivity loss.
+      
+
+      %li
+        %strong
+          %code ToApp:
+        all outbound application level messages pass through this callback 
+        before they are sent.  If a tag needs to be added to every outgoing message, 
+        this is a good place to do that.
+      
+      %li
+        %strong
+          %code ToAdmin:
+        all outbound admin level messages pass through this
+        callback.  
+      
+    %h3 Initiators and Acceptors
+      
+    %p QuickFIX/N implements both the initiator and acceptor pattern in FIX.
+      
+    %p
+      %strong Initiator
+      is the FIX term for client &mdash; we use an
+      %strong Initiator
+      when we are
+      connecting to another party.
+      
+    %p
+      %strong Acceptor
+      is the FIX term for server &mdash; we use an
+      %strong Acceptor
+      when other parties are connecting to us.
+      
+    %h3 Creating Our Application
+      
+    %p
+      Putting it all together, we implement the
+      %code IApplication
+      interface then
+      instantiate a <code>ThreadedSocketAcceptor</code>:
+      
+    %pre
+      :escaped
+        using QuickFix;
+        using QuickFix.Logger;
+        using QuickFix.Store;
+      
+        public class MyQuickFixApp : IApplication
+        {
+            public void FromApp(Message msg, SessionID sessionID) { }
+            public void OnCreate(SessionID sessionID) { }
+            public void OnLogout(SessionID sessionID) { }
+            public void OnLogon(SessionID sessionID) { }
+            public void FromAdmin(Message msg, SessionID sessionID) { }
+            public void ToAdmin(Message msg, SessionID sessionID) { }
+            public void ToApp(Message msg, SessionID sessionID) { }
+        }
+      
+        public class MyApp
+        {
+            static void Main(string[] args)
+            {
+                SessionSettings settings = new SessionSettings(args[0]);
+                IApplication myApp = new MyQuickFixApp();
+                IMessageStoreFactory storeFactory = new FileStoreFactory(settings);
+                ILogFactory logFactory = new FileLogFactory(settings);
+                ThreadedSocketAcceptor acceptor = new ThreadedSocketAcceptor(
+                    myApp,
+                    storeFactory,
+                    settings,
+                    logFactory);
+      
+                acceptor.Start();
+                while (true)
+                {
+                    System.Console.WriteLine("o hai");
+                    System.Threading.Thread.Sleep(1000);
+                }
+                acceptor.Stop();
+            }
+        }
+      
+    %p
+      Please view the
+      =link_to 'Receiving Messages', 'receiving-messages.html'
+      tutorial to see how to implement type safe message callbacks.
+      %strong This is highly recommended.
+      
+    %p
+      Switching this to an
+      %strong Initiator
+      is as simple as swapping out the
+      %code ThreadedSocketAcceptor
+      class for the
+      %code SocketInitiator
+      class.
+      
+    %p
+      The
+      %code IMessageStore
+      keeps a record of all outgoing messages for FIX
+      session level messaging.  We could implement our own store by
+      implementing the
+      %code IMessageStoreFactory
+      interface.
+      
+    %p
+      There are a few options for logging, with
+      %string FileLogFactory
+      probably being the
+      most useful.  We could also implement our own logger by implementing the
+      %code ILogFactory
+      interface.
