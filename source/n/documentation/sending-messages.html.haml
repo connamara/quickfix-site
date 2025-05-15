@@ -13,3 +13,162 @@ language: n
 
   %div.content
     %h2 Sending Messages
+
+    %p Sending FIX messages in QuickFIX/n is simple:
+
+    %pre
+      :escaped
+        FIX44.NewOrderSingle order = new FIX44.NewOrderSingle(
+            new ClOrdID("1234"),
+            new Symbol("AAPL"),
+            new Side(Side.BUY),
+            new TransactTime(DateTime.Now),
+            new OrdType(OrdType.MARKET));
+
+        Session.SendToTarget(order, sessionID);
+
+    %p First, we need to learn how to direct messages with Sessions.
+
+
+
+
+    %h3 QuickFIX Sessions
+
+    %p When sending a message, we must tell QuickFIX which Session to send it to.
+    %p
+      All QuickFIX Sessions are identified by fields in the header of a message,
+      usually <code>SenderCompID</code>, <code>TargetCompID</code>, and <code>BeginString</code>.
+      These are specified in the config file.
+
+    %pre
+      SenderCompID=CONNAMARA
+      TargetCompID=CBOE
+      BeginString=FIX.4.4
+
+    %p
+      There are a few patterns to gather the session.
+      We can grab the
+      %code SessionID
+      when it is created and cache it:
+
+    %pre
+      :escaped
+        private SessionID MySessionID { get; set; }
+        public void OnCreate(SessionID sessionID)
+        {
+            MySessionID = sessionID;
+        }
+
+    %p
+      We can get the
+      %code SessionID
+      when responding to an incoming message:
+
+    %pre
+      :escaped
+        public void OnMessage(FIX42.ExecutionReport execution, SessionID sessionID)
+        {
+            ProcessExecution(execution, sessionID);
+        }
+
+    %p
+      Or, we can construct a
+      %code SessionID
+      by matching the values from our config file:
+
+    %pre
+      var mySessionID = new SessionID("FIX4.4", "CONNAMARA", "CBOE");
+
+
+
+    %h3 Creating And Sending a Message
+
+    %p
+      The preferred constructor to use includes the specific FIX version and message type.
+      We also pass in the required fields:
+
+    %pre
+      :escaped
+        import QuickFix;
+        import QuickFix.Fields;
+
+        var order = new QuickFix.FIX44.NewOrderSingle(
+            new ClOrdID("1234"),
+            new Symbol("AAPL"),
+            new Side(Side.BUY),
+            new TransactTime(DateTime.Now),
+            new OrdType(OrdType.LIMIT));
+
+    %p To set fields, use the message's field properties:
+    %pre
+      :escaped
+
+        order.Price = new Price(new decimal(22.4));
+        order.Account = new Account("18861112");
+
+    %p
+      Putting it all together - creating the message, setting its required fields,
+      setting two additional fields, using
+      %code SessionID
+      from the section above,
+      we send the message on its way:
+
+    %pre
+      :escaped
+        var order = new QuickFix.FIX44.NewOrderSingle(
+            new ClOrdID("1234"),
+            new Symbol("AAPL"),
+            new Side(Side.BUY),
+            new TransactTime(DateTime.Now),
+            new OrdType(OrdType.LIMIT));
+
+        order.Price = new Price(new decimal(22.4));
+        order.Account = new Account("18861112");
+
+        Session.SendToTarget(order, sessionID);
+
+
+
+    %h3 Alternative Constructors And Field Setters
+
+    %p
+      The type safe way &mdash; the best way &mdash; was demonstrated above,
+      but there are a few other ways to create messages and set fields.
+
+    %p Each message type has a default constructor:
+
+    %pre
+      :escaped
+        var order = new QuickFix.FIX44.NewOrderSingle();
+        order.ClOrdID =  new ClOrdID("1234");
+        order.Symbol = new Symbol("AAPL");
+        order.Side = new Side(Side.BUY);
+
+    %p We have the QuickFIX C++ and QuickFIX/J style get/set methods available, which are also type safe:
+
+    %pre
+      :escaped
+        order.Set(new TransactTime(DateTime.Now));
+        order.Set(new OrdType(OrdType.LIMIT));
+
+    %p For setting a field that isn't a property of a message, use <code>setField</code>:
+
+    %pre
+      :escaped
+        order.SetField(new Account("18861112"));
+
+    %p
+      Here we create base Message class; it has no properties so
+      %code SetField
+      must be used everywhere.
+      This style is not recommended:
+
+    %pre
+      :escaped
+        var order = new QuickFix.Message();
+        order.Header.SetField(new MsgType("D"));
+        order.SetField(new ClOrdID("1234"));
+        order.SetField(new Symbol("AAPL"));
+        order.SetField(new Side(Side.BUY));
+        order.SetField(new TransactTime(DateTime.Now));
+        order.SetField(new OrdType(OrdType.LIMIT));

@@ -13,3 +13,139 @@ language: n
 
   %div.content
     %h2 Receiving Messages
+
+    %p Receiving messages in QuickFIX/n is type safe and simple:
+
+    %pre
+      :escaped
+        public void OnMessage(
+            QuickFix.FIX44.NewOrderSingle order,
+            SessionID sessionID)
+        {
+            ProcessOrder(order.Price, order.OrderQty, order.Account);
+        }
+
+
+
+    %h3 Receiving Type Safe Messages
+
+    %p
+      The best way to write an app is with the specific,
+      strongly typed
+      %code Message
+      and
+      %code Field
+      classes, which we'll mixin with <code>MessageCracker</code>.
+      We import the
+      %code MessageCracker
+      class, inherit from it, then call
+      %code Crack
+      inside <code>FromApp</code>:
+
+    %pre
+      :escaped
+        using QuickFix;
+
+        public class MyApplication : MessageCracker, IApplication
+        {
+            public void FromApp(Message msg, SessionID sessionID)
+            {
+                Crack(msg, sessionID);
+            }
+            //...
+        }
+
+    %p
+      %code Crack
+      will then call the appropriate overloaded
+      %code OnMessage
+      callback. This example receives orders and security definitions:
+
+    %pre
+      :escaped
+        public void OnMessage(
+            QuickFix.FIX44.NewOrderSingle ord,
+            SessionID sessionID)
+        {
+            ProcessOrder(ord.Price, ord.OrderQty, ord.Account);
+        }
+
+        public void OnMessage(
+            QuickFix.FIX44.SecurityDefinition secDef,
+            SessionID sessionID)
+        {
+            GotSecDef(secDef);
+        }
+
+
+
+    %h3 Example Message Cracker
+    %p Putting it all together, a full application with type safe orders looks like this:
+
+    %pre
+      :escaped
+        public class MyApplication : MessageCracker, IApplication
+        {
+            public void OnMessage(
+                QuickFix.FIX42.NewOrderSingle ord,
+                SessionID sessionID)
+            {
+                ProcessOrder(ord.Price, ord.OrderQty, ord.Account);
+            }
+
+            protected void ProcessOrder(
+                Price price,
+                OrderQty quantity,
+                Account account)
+            {
+                //...
+            }
+
+            #region Application Methods
+
+            public void FromApp(Message msg, SessionID sessionID)
+            {
+                Crack(msg, sessionID);
+            }
+            public void OnCreate(SessionID sessionID) { }
+            public void OnLogout(SessionID sessionID) { }
+            public void OnLogon(SessionID sessionID) { }
+            public void FromAdmin(Message msg, SessionID sessionID)
+            { }
+            public void ToAdmin(Message msg, SessionID sessionID)
+            { }
+            public void ToApp(Message msg, SessionID sessionID)
+            { }
+
+            #endregion
+        }
+
+
+
+
+    %h3 Less Type Safe
+    %p It is possible to receive message callbacks with only the base class <code>Message</code>.
+    %p
+      %strong This is not recommended!
+      We lose the type safe
+      %code Group
+      and
+      %code Field
+      properties and extra boilerplate logic is required:
+
+    %pre
+      :escaped
+        // NOT RECOMMENDED
+        public class MyApplication : IApplication
+        {
+            public void FromApp(Message msg, SessionID sessionID)
+            {
+                string msgType = msg.Header.GetString(Tags.MsgType);
+                if (msgType.Equals(MsgType.EXECUTION_REPORT))
+                {
+                  string account = msg.GetString(Tags.Account);
+                  decimal price = msg.GetDecimal(Tags.Price);
+                }
+            }
+            // ...same Application callbacks as above
+        }

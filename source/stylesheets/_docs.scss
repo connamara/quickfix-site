@@ -62,11 +62,21 @@ div.doc-main {
             }
 
             a.active {
-              // TODO come back and make this look nicer
               background-color: orange;
             }
         }
     }
+
+    // These two entries target the top-level links (for QF/n), not the second-level links (for QF/C++)
+    div.nav > ul > li > a { display: block; }
+    div.nav > ul > li > a.active {
+        background-color: orange;
+        margin: -10px 0 -10px -10px;
+        padding: 10px 0 10px 10px;
+    }
+
+
+
 
     div.content {
         padding-left: 20px;
