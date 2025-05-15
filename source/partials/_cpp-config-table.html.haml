@@ -1,16 +1,14 @@
-%table.doxtable{:style => 'table-layout: fixed;'}
+%table.doxtable
 
-  %tr{:align => "left", :valign => "middle"}
+  %tr
     %th ID
     %th Description
     %th Valid Values
     %th Default
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Session
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b BeginString
+  %tr.header-band
+    %th{:colspan => '4'} Session
+  %tr
+    %th BeginString
     %td Version of FIX this session should use
     %td
       FIXT.1.1
@@ -25,31 +23,27 @@
       %br/
       FIX.4.0
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SenderCompID
+  %tr
+    %th SenderCompID
     %td Your ID as associated with this FIX session
     %td case-sensitive alpha-numeric string
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b TargetCompID
+  %tr
+    %th TargetCompID
     %td
       Counter parties ID as associated with this FIX
       session
     %td case-sensitive alpha-numeric string
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SessionQualifier
+  %tr
+    %th SessionQualifier
     %td
       Additional qualifier to disambiguate otherwise
       identical sessions
     %td case-sensitive alpha-numeric string
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b DefaultApplVerID
+  %tr
+    %th DefaultApplVerID
     %td
       Required only for FIXT 1.1 (and newer). Ignored for
       earlier transport versions. Specifies the default
@@ -89,9 +83,8 @@
       %br/
       2
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ConnectionType
+  %tr
+    %th ConnectionType
     %td
       Defines if session will act as an acceptor or an
       initiator
@@ -100,9 +93,8 @@
       %br/
       acceptor
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b StartTime
+  %tr
+    %th StartTime
     %td
       Time of day that this FIX session becomes
       activated
@@ -110,9 +102,8 @@
       time in the format of HH:MM:SS, time is represented
       in UTC
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b EndTime
+  %tr
+    %th EndTime
     %td
       Time of day that this FIX session becomes
       deactivated
@@ -120,9 +111,8 @@
       time in the format of HH:MM:SS, time is represented
       in UTC
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b StartDay
+  %tr
+    %th StartDay
     %td
       For week long sessions, the starting day of week for
       the session. Use in combination with StartTime.
@@ -130,9 +120,8 @@
       Day of week in English using any abbreviation (i.e.
       mo, mon, mond, monda, monday are all valid)
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b EndDay
+  %tr
+    %th EndDay
     %td
       For week long sessions, the ending day of week for
       the session. Use in combination with EndTime.
@@ -140,9 +129,8 @@
       Day of week in English using any abbreviation (i.e.
       mo, mon, mond, monda, monday are all valid)
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b UseLocalTime
+  %tr
+    %th UseLocalTime
     %td
       Indicates StartTime and EndTime are expressed in
       localtime instead of UTC. Times in messages will still be
@@ -153,9 +141,8 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MillisecondsInTimeStamp
+  %tr
+    %th MillisecondsInTimeStamp
     %td
       Determines if milliseconds should be added to
       timestamps. Only available for FIX.4.2 and greater.
@@ -164,9 +151,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SendRedundantResendRequests
+  %tr
+    %th SendRedundantResendRequests
     %td
       If set to Y, QuickFIX will send all necessary resend
       requests, even if they appear redundant. Some systems
@@ -178,9 +164,8 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ResetOnLogon
+  %tr
+    %th ResetOnLogon
     %td
       Determines if sequence numbers should be reset when
       recieving a logon request. Acceptors only.
@@ -189,9 +174,8 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ResetOnLogout
+  %tr
+    %th ResetOnLogout
     %td
       Determines if sequence numbers should be reset to 1
       after a normal logout termination.
@@ -200,9 +184,8 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ResetOnDisconnect
+  %tr
+    %th ResetOnDisconnect
     %td
       Determines if sequence numbers should be reset to 1
       after an abnormal termination.
@@ -211,9 +194,8 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b RefreshOnLogon
+  %tr
+    %th RefreshOnLogon
     %td
       Determines if session state should be restored from
       persistence layer when logging on. Useful for creating
@@ -223,12 +205,10 @@
       %br/
       N
     %td N
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Validation
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b UseDataDictionary
+  %tr.header-band
+    %th{:colspan => "4"} Validation
+  %tr
+    %th UseDataDictionary
     %td
       Tell session whether or not to expect a data
       dictionary. You should always use a DataDictionary if you
@@ -238,9 +218,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b DataDictionary
+  %tr
+    %th DataDictionary
     %td
       XML definition file for validating incoming FIX
       messages. If no DataDictionary is supplied, only basic
@@ -265,9 +244,8 @@
       %br/
       FIX40.xml
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b TransportDataDictionary
+  %tr
+    %th TransportDataDictionary
     %td
       XML definition file for validating admin (transport)
       messages. This setting is only valid for FIXT.1.1 (or
@@ -283,9 +261,8 @@
       %br/
       FIXT1.1.xml
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b AppDataDictionary
+  %tr
+    %th AppDataDictionary
     %td
       XML definition file for validating application
       messages. This setting is only valid for FIXT.1.1 (or
@@ -331,9 +308,8 @@
       %br/
       FIX40.xml
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ValidateLengthAndChecksum
+  %tr
+    %th ValidateLengthAndChecksum
     %td
       If set to N, messages with incorrect length or
       checksum fields will not be rejected. You can also use
@@ -345,9 +321,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ValidateFieldsOutOfOrder
+  %tr
+    %th ValidateFieldsOutOfOrder
     %td
       If set to N, fields that are out of order (i.e. body
       fields in the header, or header fields in the body) will
@@ -358,9 +333,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ValidateFieldsHaveValues
+  %tr
+    %th ValidateFieldsHaveValues
     %td
       If set to N, fields without values (empty) will not
       be rejected. Useful for connecting to systems which
@@ -370,9 +344,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ValidateUserDefinedFields
+  %tr
+    %th ValidateUserDefinedFields
     %td
       If set to N, user defined fields will not be rejected
       if they are not defined in the data dictionary, or are
@@ -382,9 +355,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b CheckCompID
+  %tr
+    %th CheckCompID
     %td
       If set to Y, messages must be received from the
       counterparty with the correct SenderCompID and
@@ -395,9 +367,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b CheckLatency
+  %tr
+    %th CheckLatency
     %td
       If set to Y, messages must be received from the
       counterparty within a defined number of seconds (see
@@ -408,73 +379,63 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MaxLatency
+  %tr
+    %th MaxLatency
     %td
       If CheckLatency is set to Y, this defines the number
       of seconds latency allowed for a message to be processed.
       Default is 120.
     %td positive integer
     %td 120
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Miscellaneous
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b HttpAcceptPort
+  %tr.header-band
+    %th{:colspan => "4"} Miscellaneous
+  %tr
+    %th HttpAcceptPort
     %td
       Port to listen to HTTP requests. Pointing a browser
       to this port will bring up a control panel. Must be in
       DEFAULT section.
     %td positive integer
     %td
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Initiator
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b ReconnectInterval
+  %tr.header-band
+    %th{:colspan => "4"} Initiator
+  %tr
+    %th ReconnectInterval
     %td
       Time between reconnection attempts in seconds. Only
       used for initiators
     %td positive integer
     %td 30
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b HeartBtInt
+  %tr
+    %th HeartBtInt
     %td
       Heartbeat interval in seconds. Only used for
       initiators.
     %td positive integer
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b LogonTimeout
+  %tr
+    %th LogonTimeout
     %td
       Number of seconds to wait for a logon response before
       disconnecting.
     %td positive integer
     %td 10
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b LogoutTimeout
+  %tr
+    %th LogoutTimeout
     %td
       Number of seconds to wait for a logout response
       before disconnecting.
     %td positive integer
     %td 2
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketConnectPort
+  %tr
+    %th SocketConnectPort
     %td
       Socket port for connecting to a session. Only used
       with a SocketInitiator
     %td positive integer
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketConnectHost
+  %tr
+    %th SocketConnectHost
     %td
       Host to connect to. Only used with a
       SocketInitiator
@@ -482,9 +443,8 @@
       valid IP address in the format of x.x.x.x or a domain
       name
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketConnectPort&lt;n&gt;
+  %tr
+    %th SocketConnectPort&lt;n&gt;
     %td
       Alternate socket ports for connecting to a session
       for failover, where
@@ -494,9 +454,8 @@
       consecutive and have a matching SocketConnectHost[n]
     %td positive integer
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketConnectHost&lt;n&gt;
+  %tr
+    %th SocketConnectHost&lt;n&gt;
     %td
       Alternate socket hosts for connecting to a session
       for failover, where
@@ -508,9 +467,8 @@
       valid IP address in the format of x.x.x.x or a domain
       name
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketNodelay
+  %tr
+    %th SocketNodelay
     %td
       Indicates a socket should be created with
       TCP_NODELAY. Currently, this must be defined in the
@@ -520,12 +478,10 @@
       %br/
       N
     %td N
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Acceptor
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketAcceptPort
+  %tr.header-band
+    %th{:colspan => "4"} Acceptor
+  %tr
+    %th SocketAcceptPort
     %td
       Socket port for listening to incoming connections,
       Only used with a SocketAcceptor
@@ -533,9 +489,8 @@
       positive integer, valid open socket port. Currently,
       this must be defined in the [DEFAULT] section.
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketReuseAddress
+  %tr
+    %th SocketReuseAddress
     %td
       Indicates a socket should be created with
       SO_REUSADDR, Only used with a SocketAcceptor
@@ -544,9 +499,8 @@
       %br/
       N
     %td Y
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b SocketNodelay
+  %tr
+    %th SocketNodelay
     %td
       Indicates a socket should be created with
       TCP_NODELAY. Currently, this must be defined in the
@@ -556,12 +510,10 @@
       %br/
       N
     %td N
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Storage
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PersistMessages
+  %tr.header-band
+    %th{:colspan => "4"} Storage
+  %tr
+    %th PersistMessages
     %td
       If set to N, no messages will be persisted. This will
       force QuickFIX to always send GapFills instead of
@@ -572,11 +524,10 @@
       %br/
       Y
     %td N
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} FILE
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b FileStorePath
+  %tr
+    %th FileStorePath
     %td
       Directory to store sequence number and message
       files.
@@ -584,11 +535,10 @@
       valid directory for storing files, must have write
       access
     %td
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} MYSQL
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLStoreDatabase
+  %tr
+    %th MySQLStoreDatabase
     %td
       Name of MySQL database to access for storing messages
       and session state.
@@ -596,37 +546,32 @@
       valid database for storing files, must have write
       access and correct DB shema
     %td quickfix
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLStoreUser
+  %tr
+    %th MySQLStoreUser
     %td User name logging in to MySQL database.
     %td
       valid user with read/write access to appropriate
       tables in database
     %td root
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLStorePassword
+  %tr
+    %th MySQLStorePassword
     %td Users password.
     %td correct MySQL password for user
     %td empty password
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLStoreHost
+  %tr
+    %th MySQLStoreHost
     %td Address of MySQL database.
     %td
       valid IP address in the format of x.x.x.x or a domain
       name
     %td localhost
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLStorePort
+  %tr
+    %th MySQLStorePort
     %td Port of MySQL database.
     %td positive integer
     %td standard MySQL port
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLStoreUseConnectionPool
+  %tr
+    %th MySQLStoreUseConnectionPool
     %td
       Use database connection pools. When possible,
       sessions will share a single database connection.
@@ -636,11 +581,10 @@
       %br/
       N
     %td N
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} POSTGRESQL
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLStoreDatabase
+  %tr
+    %th PostgreSQLStoreDatabase
     %td
       Name of PostgreSQL database to access for storing
       messages and session state.
@@ -648,37 +592,32 @@
       valid database for storing files, must have write
       access and correct DB shema
     %td quickfix
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLStoreUser
+  %tr
+    %th PostgreSQLStoreUser
     %td User name logging in to PostgreSQL database.
     %td
       valid user with read/write access to appropriate
       tables in database
     %td postgres
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLStorePassword
+  %tr
+    %th PostgreSQLStorePassword
     %td Users password.
     %td correct PostgreSQL password for user
     %td empty password
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLStoreHost
+  %tr
+    %th PostgreSQLStoreHost
     %td Address of MySQL database.
     %td
       valid IP address in the format of x.x.x.x or a domain
       name
     %td localhost
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLStorePort
+  %tr
+    %th PostgreSQLStorePort
     %td Port of PostgreSQL database.
     %td positive integer
     %td standard PostgreSQL port
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLStoreUseConnectionPool
+  %tr
+    %th PostgreSQLStoreUseConnectionPool
     %td
       Use database connection pools. When possible,
       sessions will share a single database connection.
@@ -688,95 +627,83 @@
       %br/
       N
     %td N
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} ODBC
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcStoreUser
+  %tr
+    %th OdbcStoreUser
     %td User name logging in to ODBC database.
     %td
       valid user with read/write access to appropriate
       tables in database. Ignored if UID is in the
       OdbcStoreConnectionString.
     %td sa
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcStorePassword
+  %tr
+    %th OdbcStorePassword
     %td Users password.
     %td
       correct ODBC password for user. Ignored if PWD is in
       the OdbcStoreConnectionString.
     %td empty password
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcStoreConnectionString
+  %tr
+    %th OdbcStoreConnectionString
     %td ODBC connection string for database
     %td Valid ODBC connection string
     %td
       DATABASE=quickfix;DRIVER={SQL
       Server};SERVER=(local);
-  %tr{:align => "center", :valign => "middle"}
-    %td{:bgcolor => "#DDDDDD", :colspan => "4"}
-      %b Logging
-  %tr{:align => "center", :valign => "middle"}
+  %tr.header-band
+    %th{:colspan => "4"} Logging
+  %tr.sub-band
     %td{:colspan => "4"} FILE
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b FileLogPath
+  %tr
+    %th FileLogPath
     %td Directory to store logs.
     %td
       valid directory for storing files, must have write
       access
     %td
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b FileLogBackupPath
+  %tr
+    %th FileLogBackupPath
     %td Directory to store backup logs.
     %td
       valid directory for storing backup files, must have
       write access
     %td
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} MYSQL
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogDatabase
+  %tr
+    %th MySQLLogDatabase
     %td Name of MySQL database to access for logging.
     %td
       valid database for storing files, must have write
       access and correct DB shema
     %td quickfix
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogUser
+  %tr
+    %th MySQLLogUser
     %td User name logging in to MySQL database.
     %td
       valid user with read/write access to appropriate
       tables in database
     %td root
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogPassword
+  %tr
+    %th MySQLLogPassword
     %td Users password.
     %td correct MySQL password for user
     %td empty password
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogHost
+  %tr
+    %th MySQLLogHost
     %td Address of MySQL database.
     %td
       valid IP address in the format of x.x.x.x or a domain
       name
     %td localhost
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogPort
+  %tr
+    %th MySQLLogPort
     %td Port of MySQL database.
     %td positive integer
     %td standard MySQL port
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogUseConnectionPool
+  %tr
+    %th MySQLLogUseConnectionPool
     %td
       Use database connection pools. When possible,
       sessions will share a single database connection.
@@ -786,33 +713,29 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogIncomingTable
+  %tr
+    %th MySQLLogIncomingTable
     %td
       Name of table where incoming messages will be
       logged.
     %td Valid table with correct schema.
     %td messages_log
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogOutgoingTable
+  %tr
+    %th MySQLLogOutgoingTable
     %td
       Name of table where outgoing messages will be
       logged.
     %td Valid table with correct schema.
     %td messages_log
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b MySQLLogEventTable
+  %tr
+    %th MySQLLogEventTable
     %td Name of table where events will be logged.
     %td Valid table with correct schema.
     %td event_log
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} POSTGRESQL
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLLogDatabase
+  %tr
+    %th PostgreSQLLogDatabase
     %td
       Name of PostgreSQL database to access for
       logging.
@@ -820,37 +743,32 @@
       valid database for storing files, must have write
       access and correct DB shema
     %td quickfix
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLLogUser
+  %tr
+    %th PostgreSQLLogUser
     %td User name logging in to PostgreSQL database.
     %td
       valid user with read/write access to appropriate
       tables in database
     %td postgres
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLLogPassword
+  %tr
+    %th PostgreSQLLogPassword
     %td Users password.
     %td correct PostgreSQL password for user
     %td empty password
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLLogHost
+  %tr
+    %th PostgreSQLLogHost
     %td Address of PostgreSQL database.
     %td
       valid IP address in the format of x.x.x.x or a domain
       name
     %td localhost
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLLogPort
+  %tr
+    %th PostgreSQLLogPort
     %td Port of PostgreSQL database.
     %td positive integer
     %td standard PostgreSQL port
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgreSQLLogUseConnectionPool
+  %tr
+    %th PostgreSQLLogUseConnectionPool
     %td
       Use database connection pools. When possible,
       sessions will share a single database connection.
@@ -860,49 +778,43 @@
       %br/
       N
     %td N
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgresSQLLogIncomingTable
+  %tr
+    %th PostgresSQLLogIncomingTable
     %td
       Name of table where incoming messages will be
       logged.
     %td Valid table with correct schema.
     %td messages_log
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgresSQLLogOutgoingTable
+  %tr
+    %th PostgresSQLLogOutgoingTable
     %td
       Name of table where outgoing messages will be
       logged.
     %td Valid table with correct schema.
     %td messages_log
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b PostgresSQLLogEventTable
+  %tr
+    %th PostgresSQLLogEventTable
     %td Name of table where events will be logged.
     %td Valid table with correct schema.
     %td event_log
-  %tr{:align => "center", :valign => "middle"}
+  %tr.sub-band
     %td{:colspan => "4"} ODBC
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcLogUser
+  %tr
+    %th OdbcLogUser
     %td User name logging in to ODBC database.
     %td
       valid user with read/write access to appropriate
       tables in database
     %td sa
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcLogPassword
+  %tr
+    %th OdbcLogPassword
     %td Users password.
     %td
       correct ODBC password for user. Ignored if UID is in
       the OdbcLogConnectionString.
     %td empty password
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcLogConnectionString
+  %tr
+    %th OdbcLogConnectionString
     %td ODBC connection string for database
     %td
       Valid ODBC connection string. Ignored if PWD is in
@@ -910,25 +822,22 @@
     %td
       DATABASE=quickfix;DRIVER={SQL
       Server};SERVER=(local);
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcLogIncomingTable
+  %tr
+    %th OdbcLogIncomingTable
     %td
       Name of table where incoming messages will be
       logged.
     %td Valid table with correct schema.
     %td messages_log
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcLogOutgoingTable
+  %tr
+    %th OdbcLogOutgoingTable
     %td
       Name of table where outgoing messages will be
       logged.
     %td Valid table with correct schema.
     %td messages_log
-  %tr{:align => "left", :valign => "middle"}
-    %td
-      %b OdbcLogEventTable
+  %tr
+    %th OdbcLogEventTable
     %td Name of table where events will be logged.
     %td Valid table with correct schema.
     %td event_log

@@ -11,5 +11,1019 @@ language: n
 %div.doc-main
   = partial(:'partials/n-docs-nav')
 
+  :css
+    /* On this page, the regular h4 needs to stand out just a little more. */
+    h4 {
+      font-size: 28px !important;
+    }
+
   %div.content
-    %h2 Configuration
+    %h2 Configuring QuickFIX/n
+
+    %p
+      An acceptor or initiator can maintain as many FIX sessions as you would like.
+      A FIX session is defined in QuickFix/n as a unique combination of a
+      %strong BeginString
+      (the FIX version number), a
+      %strong SenderCompID
+      (your ID), and a
+      %strong TargetCompID
+      (the ID of your counterparty). A
+      %strong SessionQualifier
+      can also be used to disambiguate otherwise identical sessions.
+
+    %p
+      Each session can have several settings associated with them.
+      Some of these settings may not be known at compile time and are
+      therefore passed via a class called <code>SessionSettings</code>,
+      which behaves as a data dictionary that can be set and queried.
+
+    %p
+      The
+      %code SessionSettings
+      class has the ability to parse settings out of any <code>System.IO.TextReader</code>.
+      You can also simply pass it a filename.
+      If you decide to write your own components (e.g. storage for a particular database)
+      you may also use this to store settings.
+
+    %p
+      A settings file is set up with two types of heading: [DEFAULT] and [SESSION].
+      [SESSION] tells QuickFIX/n that a new Session is being defined.
+      [DEFAULT] is a section to define settings which will be associated with sessions
+      that don’t explicitly define them.
+      QuickFIX/n itself will not define default values for all required settings.
+      If you do not provide a setting that QuickFIX/n needs,
+      it will throw a
+      %code ConfigError
+      telling you what setting is missing or improperly formatted.
+
+    %p
+      Below are the settings that can be associated with a session based on the default
+      functionality provided with QuickFIX/n, followed by an example.
+
+
+    %h3 QuickFIX/n Settings
+
+    %strong Configuration Categories
+    %ul
+      %li
+        =link_to 'Session', '#session'
+      %li
+        =link_to 'Validation', '#validation'
+      %li
+        =link_to 'Initiator', '#initiator'
+      %li
+        =link_to 'Acceptor', '#acceptor'
+      %li
+        =link_to 'Socket Configuration', '#socket-configuration'
+      %li
+        =link_to 'Storage', '#storage'
+      %li
+        =link_to 'File Storage', '#file-storage'
+      %li
+        =link_to 'Logging', '#logging'
+      %li
+        =link_to 'SSL', '#ssl'
+
+    %strong Sample Config Files
+    %ul
+      %li
+        =link_to 'Sample Initiator Config File', '#sample-initiator-config-file'
+      %li
+        =link_to 'Sample Acceptor Config File', '#sample-acceptor-config-file'
+
+
+
+
+    %h4#session Session
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th BeginString
+        %td.description
+          Version of FIX this session uses
+        %td.valid
+          %div FIXT.1.1
+          %div FIX.4.4
+          %div FIX.4.3
+          %div FIX.4.2
+          %div FIX.4.1
+          %div FIX.4.0
+        %td.default
+      %tr
+        %th SenderCompID
+        %td.description Your ID as associated with this FIX session
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th SenderSubID
+        %td.description (Optional) Your subID as associated with this FIX session
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th SenderLocationID
+        %td.description (Optional) Your locationID as associated with this FIX session
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th TargetCompID
+        %td.description Counterparty's ID as associated with this FIX session
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th TargetSubID
+        %td.description (Optional) Counterparty's subID as associated with this FIX session
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th TargetLocationID
+        %td.description (Optional) Counterparty's locationID as associated with this FIX session
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th SessionQualifier
+        %td.description Additional qualifier to disambiguate otherwise identical sessions
+        %td.valid case-sensitive alpha-numeric string
+        %td.default
+      %tr
+        %th DefaultApplVerID
+        %td.description
+          Required only for FIXT 1.1 (and newer).
+          Ignored for earlier transport versions.
+          Specifies the default application version ID for the session.
+          This can be the ApplVerID enum (see the ApplVerID field) or the BeginString for the default version.
+        %td.valid
+          %div FIX.5.0SP2
+          %div FIX.5.0SP1
+          %div FIX.5.0
+          %div FIX.4.4
+          %div FIX.4.3
+          %div FIX.4.2
+          %div FIX.4.1
+          %div FIX.4.0
+        %td.default -
+      %tr
+        %th ConnectionType
+        %td.description Defines if session will act as an acceptor or initiator
+        %td.valid
+          %div initiator
+          %div acceptor
+        %td.default -
+      %tr
+        %th StartTime
+        %td.description Time of day that this FIX session becomes activated
+        %td.valid Time in the format of HH:MM:SS.  Uses "TimeZone" if specified, else UTC
+        %td.default -
+      %tr
+        %th EndTime
+        %td.description Time of day that this FIX session becomes deactivated
+        %td.valid Time in the format of HH:MM:SS.  Uses "TimeZone" if specified, else UTC
+        %td.default -
+      %tr
+        %th StartDay
+        %td.description For week long sessions, the starting day of week of the session.  Use in combination with StartTime.
+        %td.valid
+          Day of week in English using any abbreviation (ie mo, mon, mond, monda, monday are valid)
+        %td.default -
+      %tr
+        %th EndDay
+        %td.description For week long sessions, the ending day of week for the session.  Use in combination with EndTime.
+        %td.valid
+          Day of week in English using any abbreviation (ie mo, mon, mond, monda, monday are valid)
+        %td.default -
+      %tr
+        %th Weekdays
+        %td.description
+          %p For daily sessions that are active on specific days of the week.
+          %p Use in combination with StartTime and EndTime.
+          %p Incompatible with StartDay and EndDay.
+          %p The session starts at StartTime on each day indicated.
+        %td.valid
+          %p Comma-delimited list of days of the week (in English).
+          %p (Only the first two letters of each day are needed, e.g. "Tu,We,Th" and "Tues,Wed,Thurs" both work)
+        %td.default -
+      %tr
+        %th NonStopSession
+        %td.description
+          %p The session runs forever without interruption.
+          %p Incompatible with StartDay/EndDay and StartTime/EndTime
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th
+          MillisecondsInTimestamp
+          %p
+            %span.highlight.bold DEPRECATED
+          %p
+            %em.highlight
+              Use
+              %span.bold TimestampPrecision
+              instead
+          %p
+            %em.highlight (This will be removed in v1.15.)
+        %td.description Determines if milliseconds should be added to timestamps. Only available for FIX.4.2 and greater.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th TimestampPrecision
+        %td.description
+          %p How much precision should go into timestamps.
+          %p
+            %strong Note:
+            C# precision is limited to ticks, which are 100ns, thus nanosecond timestamps will always be rounded down
+        %td.valid
+          %div Seconds
+          %div Milliseconds
+          %div Microseconds
+          %div Nanoseconds
+        %td.default Milliseconds
+      %tr
+        %th SendRedundantResendRequests
+        %td.description
+          If set to Y, QuickFIX will send all necessary resend requests, even if they appear redundant.
+          Some systems will not certify the engine unless it does this.
+          When set to N, QuickFIX will attempt to minimize resend requests.
+          This is particularly useful on high volume systems.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th ResetOnLogon
+        %td.description Determines if sequence numbers should be reset when receiving a logon request.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th ResetOnLogout
+        %td.description Determines if sequence numbers should be reset to 1 after a normal logout termination.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th ResetOnDisconnect
+        %td.description Determines if sequence numbers should be reset to 1 after an abnormal termination
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th RefreshOnLogon
+        %td.description
+          Determines if session state should be restored from persistence layer at logon.
+          Useful for creating hot failover sessions.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th EnableLastMsgSeqNumProcessed
+        %td.description Add the last message sequence number processed in the header (optional tag 369).
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th MaxMessagesInResendRequest
+        %td.description Sets the maximum number of messages to retransmit in a single resend request.
+        %td.valid
+          Any integer greater than 0 is valid. Use 0 for infinity (default).
+        %td.default 0
+      %tr
+        %th SendLogoutBeforeDisconnectFromTimeout
+        %td.description Specifies whether a logout message should be sent before a connection is disconnected due to a timeout.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th IgnorePossDupResendRequests
+        %td.description Specifies whether to ignore a resend request when PossDupFlag (tag 43) is set to true
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th UseLocalTime
+        %td.description Specifies whether to use local machine time for session schedule (StartTime and EndTime).
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th TimeZone
+        %td.description
+          %p
+            Specifies time zone ID used for session schedule.
+            Cannot be used with UseLocalTime.
+            Supplied ID will be passed to
+            #{link_to 'TimeZoneInfo.FindSystemTimeZoneById', 'http://msdn.microsoft.com/en-us/library/system.timezoneinfo.findsystemtimezonebyid.aspx'}.
+          %p
+            (See
+            =link_to 'here', 'http://stackoverflow.com/questions/7908343/list-of-timezone-ids-for-use-with-findtimezonebyid-in-c'
+            for how to get a list of valid IDs on your system.)
+        %td.valid Any time zone ID supported on target system.
+        %td.default -
+      %tr
+        %th RequiresOrigSendingTime
+        %td.description If N, do not reject SequenceReset/PossDup messages that lack OrigSendingTime
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th Encoding
+        %td.description
+          %p
+            Specify an alternate character encoding,
+            if your counterparty is using an encoding other than the FIX-mandated iso-8859-1.
+          %p
+            %strong Note:
+            This is a global setting.  This setting will apply to ALL sessions.
+        %td.valid
+          An value that is a valid parameter to `System.Text.Encoding.GetEncoding()` on your platform.
+          For instance: iso-8859-1, windows-1251, utf-8
+        %td.default iso-8859-1
+
+
+
+
+    %h4#validation Validation
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          UseDataDictionary
+        %td.description
+          %p Tells session whether or not to expect a data dictionary.
+          %p
+            %em
+              %strong You should always use a DataDictionary if you are using repeating groups.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          DataDictionary
+        %td.description
+          %p
+            XML definition file for validating incoming FIX messages.
+            If no DataDictionary is supplied, only basic message validation will be done.
+          %p
+            This setting should only be used with FIX transport versions older than FIXT.1.1 (i.e. FIX4x).
+            See TransportDataDictionary and AppDataDictionary for FIXT.1.1 (i.e. FIX5+) settings.
+        %td.valid
+          %p Valid XML data dictionary file.  QuickFIX/N comes with the following defaults in the spec/fix directory:
+          %ul
+            %li FIX44.xml
+            %li FIX43.xml
+            %li FIX42.xml
+            %li FIX41.xml
+            %li FIX40.xml
+        %td.default -
+      %tr
+        %th
+          TransportDataDictionary
+        %td.description
+          %p
+            XML definition file for validating admin (transport) messages.
+            This setting is only valid for FIXT.1.1 (usually FIX5+) sessions.
+          %p
+            See DataDictionary for older transport versions (FIX.4.0-FIX.4.4) for additional information.
+        %td.valid
+          %p Valid XML data dictionary file. QuickFIX/N comes with the following defaults in the spec/fix directory:
+          %ul
+            %li FIXT1.1.xml
+            %li (that's the only one)
+        %td.default -
+      %tr
+        %th
+          AppDataDictionary
+        %td.description
+          %p
+            XML definition file for validating application messages.
+            This setting is only valid for FIXT.1.1 (usually FIX5+) sessions.
+          %p
+            Not used for older transport versions.
+            For FIX4x versions, see the DataDictionary setting.
+          %p
+            This setting supports the possibility of a custom application data dictionary for each session.
+            This setting can be used as a prefix to specify multiple application dictionaries for the FIXT transport.
+            For example:
+          %pre
+            :escaped
+              DefaultApplVerID=FIX.4.2
+              # For default application version ID
+              AppDataDictionary=FIX42.xml
+              # For nondefault application version ID
+              # Use BeginString suffix for app version
+              AppDataDictionary.FIX.4.4=FIX44.xml
+        %td.valid
+          %p Valid XML data dictionary file, QuickFIX/N comes with the following defaults in the spec/fix directory
+          %ul
+            %li FIX50SP2.xml
+            %li FIX50SP1.xml
+            %li FIX50.xml
+            %li FIX44.xml
+            %li FIX43.xml
+            %li FIX42.xml
+            %li FIX41.xml
+            %li FIX40.xml
+        %td.default -
+      %tr
+        %th
+          ValidateLengthAndChecksum
+        %td.description If set to N, messages with incorrect length or checksum fields will not be rejected.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          ValidateFieldsOutOfOrder
+        %td.description
+          If set to N, fields that are out of order (ie, body fields in the header,
+          or header fields in the body) will not be rejected.
+          Useful for connecting to systems which do not properly order fields.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          ValidateFieldsHaveValues
+        %td.description
+          %p
+            If set to N, fields without values (e.g. "<code>|44=|</code>", i.e. nothing after the "=")
+            will not be rejected. Useful for connecting to systems that improperly send empty tags.
+          %p
+            %strong Warning: The QF/n engine will not try to convert empty strings to non-string types.
+          %p For instance,
+            %code msg.Price.Value
+            will throw an
+            %code IncorrectDataFormat
+            exception, because the engine will not convert an empty string to float (or DateTime, or int, etc.).
+          %p
+            You can use
+            %code msg.GetString(44).Length
+            to get the field as a string and query its length.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          ValidateUserDefinedFields
+        %td.description
+          If set to N, user-defined fields will not be rejected if they are not defined in the data dictionary,
+          or are not present in messages they do not belong to.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          AllowUnknownMsgFields
+        %td.description
+          %p
+            If set to Y, non user-defined fields (field with tag &lt; 5000) will not be rejected if
+            they are not defined in the data dictionary, or are present in messages they do not belong to.
+          %p
+            (Only applies to fields outside repeating groups; fields in groups must still obey the
+            configured data dictionary or be rejected.)
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th
+          AllowUnknownEnumValues
+        %td.description
+          %p
+            If set to Y, values of enum fields will not be validated against the list of enum values.
+            Unrecognized values will be permitted and not cause a reject.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th
+          CheckLatency
+        %td.description
+          If Y, messages must be received from the counterparty within a defined number of seconds (see MaxLatency).
+          It is useful to turn this off if a system uses localtime for its timestamps instead of GMT.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          MaxLatency
+        %td.description If CheckLatency=Y, this defines the number of seconds latency allowed for a message to be processed.
+        %td.valid
+          %div positive integer
+        %td.default 120
+
+
+
+    %h4#initiator Initiator
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          ReconnectInterval
+        %td.description
+          %p Time between reconnection attempts in seconds.  Only used for initiators.
+          %p
+            %strong NOTE: must be defined in DEFAULT section
+        %td.valid Positive integer
+        %td.default 30
+      %tr
+        %th
+          HeartBtInt
+        %td.description Heartbeat interval in seconds. Only used for initiators.
+        %td.valid Positive integer
+        %td.default -
+      %tr
+        %th
+          LogonTimeout
+        %td.description Number of seconds to wait for a logon response before disconnecting.
+        %td.valid Positive integer
+        %td.default 10
+      %tr
+        %th
+          LogoutTimeout
+        %td.description Number of seconds to wait for a logout response before disconnecting.
+        %td.valid Positive integer
+        %td.default 2
+      %tr
+        %th
+          SocketConnectPort
+        %td.description Socket port for connecting to a session.  Only used for initiators.
+        %td.valid Positive integer
+        %td.default -
+      %tr
+        %th
+          SocketConnectHost
+        %td.description Host to connect to.  Only used for initiators.
+        %td.valid Valid IP address in the format of x.x.x.x or a domain name
+        %td.default -
+      %tr
+        %th
+          SocketConnectPort&lt;n&gt;
+        %td.description
+          %p
+            Alternate socket ports for connecting to a session for failover, where
+            %code n
+            is a positive integer,
+            e.g. SocketConnectPort1, SocketConnectPort2...
+          %p
+            The
+            %code n
+            values must be consecutive and 
+            must have matching
+            %strong SocketConnectHost&lt;n&gt;
+            values in the same session config.
+        %td.valid Positive integer
+        %td.default -
+      %tr
+        %th
+          SocketConnectHost&lt;n&gt;
+        %td.description
+          %p
+            Alternate socket hosts for connecting to a session for failover, where
+            %code n
+            is a positive integer,
+            e.g. SocketConnectHost1, SocketConnectHost2...
+          %p
+            The
+            %code n
+            values must be consecutive and 
+            must have matching
+            %strong SocketConnectPort&lt;n&gt;
+            values in the same session config.
+        %td.valid Valid IP address in the format of x.x.x.x or a domain name
+        %td.default -
+
+
+
+
+    %h4#acceptor Acceptor
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          SocketAcceptPort
+        %td.description Socket port for listening to incoming connections.  Only used with acceptors.
+        %td.valid Positive integer, valid open socket port
+        %td.default -
+      %tr
+        %th
+          SocketAcceptHost
+        %td.description
+          Socket host for listening to incoming connections.
+          If not provided, the acceptor will listen on all network interfaces (0.0.0.0)
+        %td.valid Valid IP address in the format of x.x.x.x
+        %td.default 0.0.0.0
+
+
+
+    %h4#socket-configuration Socket Configuration
+
+    %table.doxtable
+      %tr.header
+        %th
+          SocketNodelay
+        %td.description
+          Disable Nagle's algorithm for this connection.
+          Written data to the network is not buffered pending acknowledgement of previously written data.
+          Currently, this must be defined in the [DEFAULT] section.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          SocketSendBufferSize
+        %td.description
+          %p Set the size (in bytes) of the TCP send buffer.
+          %p
+            =link_to '(See related .NET API)', 'https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.sendbuffersize'
+        %td.valid
+          %div integer
+        %td.default 8192
+      %tr
+        %th
+          SocketReceiveBufferSize
+        %td.description
+          %p Set the size (in bytes) of the TCP receive buffer
+          %p
+            =link_to '(See related .NET API)', 'https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.receivebuffersize'
+        %td.valid
+          %div integer
+        %td.default 8192
+      %tr
+        %th
+          SocketSendTimeout
+        %td.description
+          %p Set the time that the TCP socket will wait for a send operation to complete successfully
+          %p
+            =link_to '(See related .NET API)', 'https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.sendtimeout'
+        %td.valid
+          %div integer
+        %td.default 0
+      %tr
+        %th
+          SocketReceiveTimeout
+        %td.description
+          %p Set the time that the TCP socket will wait for a receive operation to complete successfully
+          %p
+            =link_to '(See related .NET API)', 'https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.receivetimeout'
+        %td.valid
+          %div integer
+        %td.default 0
+      %tr
+        %th
+          SocketIgnoreProxy
+        %td.description (Windows-specific) If the platform has a proxy configured, the engine will ignore it.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+
+
+
+    %h4#storage Storage
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          PersistMessages
+        %td.description
+          If set to N, no messages will be persisted.
+          This will force QuickFIX to always send GapFills instead of resending messages.
+          Use this if you know you never want to resend a message.
+          Useful for market data streams.
+        %td.valid
+          %div Y
+          %div N
+        %td.default
+          Y
+
+
+
+    %h4#file-storage File Storage
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          FileStorePath
+        %td.description Directory to store sequence number and message files.
+        %td.valid Valid directory for storing files, must have write access.
+        %td.default -
+
+
+
+    %h4#logging Logging
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          FileLogPath
+        %td.description (FileLogFactory only) Directory to store logs.
+        %td.valid Valid directory for storing files, must have write access
+        %td.default -
+      %tr
+        %th
+          DebugFileLogPath
+        %td.description (Acceptors only) Directory to store ThreadedClientAcceptor thread logs.
+        %td.valid Valid directory for storing files, must have write access
+        %td.default
+          Value of
+          %tt FileLogPath
+          if present, else "log".
+      %tr
+        %th
+          ScreenLogShowIncoming
+        %td.description (ScreenLogFactory only) Whether to print incoming FIX messages to the screen
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th
+          ScreenLogShowOutgoing
+        %td.description (ScreenLogFactory only) Whether to print outgoing FIX messages to the screen
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+      %tr
+        %th
+          ScreenLogShowEvents
+        %td.description (ScreenLogFactory only) Whether to print event-log information to the screen
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
+
+
+
+    %h4#ssl SSL
+
+    %table.doxtable
+      %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
+        %th
+          SSLEnable
+        %td.description Determine if SSL should be used.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y if SSLCertificatePath is specified, otherwise N
+      %tr
+        %th
+          SSLServerName
+        %td.description
+          The expected certificate name of the server (usually same as DNS name).
+          Only used for initiators.
+        %td.valid string
+        %td.default defaults to value of SocketConnectHost
+      %tr
+        %th
+          SSLProtocols
+        %td.description
+          %p Specifies the SSLProtocol to use (according to the C# SslProtocols enum).
+          %p If .NET 4.5 is used there are more valid values.
+          %p
+            Refer to
+            =link_to 'this MSDN page', 'http://msdn.microsoft.com/en-us/library/system.security.authentication.sslprotocols.aspx'
+            for a complete list of valid values.
+        %td.valid
+          %ul
+            %li Ssl2
+            %li Ssl3
+            %li Tls
+            %li Default
+            %li Any other valid SslProtocols enum value
+        %td.default Default
+      %tr
+        %th
+          SSLValidateCertificates
+        %td.description
+          %p
+            If Y, the remote party's certificate will be verified against the certificate
+            specified by the SSLCACertificate setting (or the operating system's list of trusted CAs if that
+            setting is not specified).
+          %p
+            %strong NOTE:
+            setting the value to N is a security risk.
+          %p
+            %strong Setting the value to N will also set SSLCheckCertificateRevocation to N.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          SSLCheckCertificateRevocation
+        %td.description
+          %p
+            Determine if certificate revocation list (CRL) should be used to check
+            if SSL certificates have been revoked.
+          %p
+            Will be overridden to N if SSLValidateCertificates=N.
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          SSLCertificate
+        %td.description
+          Specifies which SSL certificate (containing a private key) to use.
+          Required for acceptor, but not for initiator unless client certificates are used.
+          The certificate can be loaded either from a pfx file or from the current user's personal certificate store.
+        %td.valid
+          %ul
+            %li Path to a .pfx-file to which read access is granted
+            %li Distinguished name (ex: CN=CertName) of a certificate in the current user's personal certificate store
+            %li Subject name (ex: CertName) of a certificate in the current user's personal certificate store
+        %td.default -
+      %tr
+        %th
+          SSLCertificatePassword
+        %td.description Password for the SSL certificate
+        %td.valid string
+        %td.default -
+      %tr
+        %th
+          SSLRequireClientCertificate
+        %td.description Determine if acceptor should require client certificates from all acceptors
+        %td.valid
+          %div Y
+          %div N
+        %td.default Y
+      %tr
+        %th
+          SSLCACertificate
+        %td.description
+          Specifies the CA certificate used by acceptor to validate client certificates.
+          If not specified, then all certificates installed on the computer's certificate store
+          (under "Trusted Root Certificates") are used.
+          The certificate can be loaded either from a file or from the current user's personal certificate store.
+        %td.valid
+          %ul
+            %li Path to a .cer- or .pfx-file to which read access is granted
+            %li Distinguished name (ex: CN=CertName) of a certificate in the current user's personal certificate store
+            %li Subject name (ex: CertName) of a certificate in the current user's personal certificate store
+        %td.default -
+
+
+
+    %h3#sample-initiator-settings-file Sample Initiator Settings File
+    %p Here is an example initiator settings file with content similar to what you might find in a firm that wants to connect to several ECNs.
+
+    %pre
+      :escaped
+        # default settings for sessions
+        [DEFAULT]
+        FileStorePath=store
+        FileLogPath=log
+        ConnectionType=initiator
+        ReconnectInterval=60
+        SenderCompID=TW
+
+        # session definition
+        [SESSION]
+        # inherit FileStorePath, FileLogPath, ConnectionType, 
+        #    ReconnectInterval and SenderCompID from default
+        BeginString=FIX.4.1
+        TargetCompID=ARCA
+        StartTime=12:30:00
+        EndTime=23:30:00
+        HeartBtInt=20
+        SocketConnectPort=9823
+        SocketConnectHost=123.123.123.123
+        DataDictionary=somewhere/FIX41.xml
+
+        [SESSION]
+        BeginString=FIX.4.0
+        TargetCompID=ISLD
+        StartTime=12:00:00
+        EndTime=23:00:00
+        HeartBtInt=30
+        SocketConnectPort=8323
+        SocketConnectHost=23.23.23.23
+        DataDictionary=somewhere/FIX40.xml
+
+        [SESSION]
+        BeginString=FIX.4.2
+        TargetCompID=INCA
+        StartTime=12:30:00
+        EndTime=21:30:00
+        # overide default setting for RecconnectInterval
+        ReconnectInterval=30
+        HeartBtInt=30
+        SocketConnectPort=6523
+        SocketConnectHost=3.3.3.3
+        # (optional) alternate connection ports 
+        #  and hosts to cycle through on failover
+        SocketConnectPort1=8392
+        SocketConnectHost1=8.8.8.8
+        SocketConnectPort2=2932
+        SocketConnectHost2=12.12.12.12
+        DataDictionary=somewhere/FIX42.xml
+
+    %h3#sample-acceptor-settings-file Sample Acceptor Settings File
+    %p Here is an example acceptor settings file that establishes connection endpoints for 2 different sessions.
+
+    %pre
+      :escaped
+        # default settings for sessions
+        [DEFAULT]
+        FileStorePath=store
+        FileLogPath=log
+        ConnectionType=acceptor
+        ReconnectInterval=60
+        SenderCompID=ARCA
+
+        # session definition
+        [SESSION]
+        # inherit FileStorePath, FileLogPath, ConnectionType, 
+        #  ReconnectInterval and SenderCompID from default
+        BeginString=FIX.4.1
+        TargetCompID=TW
+        StartTime=12:30:00
+        EndTime=23:30:00
+        HeartBtInt=20
+        SocketAcceptPort=9823
+        DataDictionary=somewhere/FIX41.xml
+
+        [SESSION]
+        BeginString=FIX.4.0
+        TargetCompID=TW
+        StartTime=12:00:00
+        EndTime=23:00:00
+        HeartBtInt=30
+        SocketAcceptPort=8323
+        DataDictionary=somewhere/FIX40.xml
+
+        [SESSION]
+        BeginString=FIX.4.2
+        TargetCompID=TW
+        StartTime=12:30:00
+        EndTime=21:30:00
+        # overide default setting for RecconnectInterval
+        ReconnectInterval=30
+        HeartBtInt=30
+        SocketAcceptPort=6523
+        # (optional) only listen for incoming connections on a specific host
+        SocketAcceptHost=127.0.0.1
+        DataDictionary=somewhere/FIX42.xml

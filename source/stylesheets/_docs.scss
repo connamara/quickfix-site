@@ -158,6 +158,11 @@ div.doc-main {
             margin-bottom: 20px;
         }
 
+        table ul {
+            margin-bottom: 0;
+            padding-inline-start: 15px;
+        }
+
         div.code, code {
             color: $doc-mono;
             font-family: "Roboto Mono", monospace, fixed;
@@ -197,4 +202,47 @@ div.doc-main div.content.table-of-contents {
             padding-top: 10px;
         }
     }
+}
+
+
+div.doc-main div.content table.doxtable {
+    table-layout: fixed;
+
+    tr.header th {
+        color: $standard-bg-color;
+        background-color: $standard-text-color;
+    }
+
+    .highlight {
+        background-color: #ffe680;
+    }
+
+    .bold {
+        letter-spacing: 0.02em;
+        font-weight: 700;
+    }
+
+    p {
+        margin-bottom: 4px;
+    }
+
+    th {
+        letter-spacing: 0.02em;
+        font-weight: 500;
+    }
+
+    tr td, tr th {
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    tr.header-band th {
+        background-color: #dddddd;
+        text-align: center;
+    }
+    tr.sub-band td {
+        background-color: #f7f7f7;
+        text-align: center;
+    }
+
 }
