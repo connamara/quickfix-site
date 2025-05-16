@@ -1,5 +1,5 @@
 ---
-title: "QF/n Docs: Exmaple Apps - QuickFIX Engine"
+title: "QF/n Docs: Example Apps - QuickFIX Engine"
 layout: language-page
 language: n
 ---
@@ -12,4 +12,32 @@ language: n
   = partial(:'partials/n-docs-nav')
 
   %div.content
-    %h2 Example Apps
+    %h2 Example Applications
+
+    %p
+      The
+      =link_to 'Examples', 'https://github.com/connamara/quickfixn/tree/master/Examples'
+      directory contains 3 important sample applications for learning
+      how to use QuickFIX/n:
+
+    %ol
+      %li
+        The
+        %strong Simple Acceptor
+        is a barebones acceptor that prints any message it receives to the console
+      %li
+        The
+        %strong Trade Client
+        is a command-line client that sends typical order messages
+        based on the user's command-line inputs.
+      %li
+        The
+        %strong Executor
+        listens for order messages and responds with mock execution responses.
+
+    %p The Trade Client and Executor can be configured to send and execute orders with each other.
+
+    %p
+      You can see
+      #{link_to 'these examples on Github', 'https://github.com/connamara/quickfixn/tree/master/Examples'},
+      and they are also included in #{link_to 'the release zips', '/n/download'}.
