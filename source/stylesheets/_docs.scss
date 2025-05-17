@@ -236,9 +236,12 @@ div.doc-main div.content table.doxtable {
         font-weight: 700;
     }
 
+    p+p {
+        margin-top: 12px;
+    }
     p {
-        margin-bottom: 12px;
         line-height: 16px;
+        margin-bottom: 0;
     }
 
     th {

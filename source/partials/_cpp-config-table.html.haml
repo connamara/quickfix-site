@@ -11,17 +11,12 @@
     %th BeginString
     %td Version of FIX this session should use
     %td
-      FIXT.1.1
-      %br/
-      FIX.4.4
-      %br/
-      FIX.4.3
-      %br/
-      FIX.4.2
-      %br/
-      FIX.4.1
-      %br/
-      FIX.4.0
+      %div FIXT.1.1
+      %div FIX.4.4
+      %div FIX.4.3
+      %div FIX.4.2
+      %div FIX.4.1
+      %div FIX.4.0
     %td
   %tr
     %th SenderCompID
@@ -30,115 +25,77 @@
     %td
   %tr
     %th TargetCompID
-    %td
-      Counter parties ID as associated with this FIX
-      session
+    %td Counter parties ID as associated with this FIX session
     %td case-sensitive alpha-numeric string
     %td
   %tr
     %th SessionQualifier
-    %td
-      Additional qualifier to disambiguate otherwise
-      identical sessions
+    %td Additional qualifier to disambiguate otherwise identical sessions
     %td case-sensitive alpha-numeric string
     %td
   %tr
     %th DefaultApplVerID
     %td
-      Required only for FIXT 1.1 (and newer). Ignored for
-      earlier transport versions. Specifies the default
-      application version ID for the session. This can either
-      be the ApplVerID enum (see the ApplVerID field) or the
-      BeginString for the default version.
+      %p
+        Required only for FIXT 1.1 (and newer). Ignored for
+        earlier transport versions. Specifies the default
+        application version ID for the session. This can either
+        be the ApplVerID enum (see the ApplVerID field) or the
+        BeginString for the default version.
     %td
-      FIX.5.0SP2
-      %br/
-      FIX.5.0SP1
-      %br/
-      FIX.5.0
-      %br/
-      FIX.4.4
-      %br/
-      FIX.4.3
-      %br/
-      FIX.4.2
-      %br/
-      FIX.4.1
-      %br/
-      FIX.4.0
-      %br/
-      9
-      %br/
-      8
-      %br/
-      7
-      %br/
-      6
-      %br/
-      5
-      %br/
-      4
-      %br/
-      3
-      %br/
-      2
+      %div FIX.5.0SP2
+      %div FIX.5.0SP1
+      %div FIX.5.0
+      %div FIX.4.4
+      %div FIX.4.3
+      %div FIX.4.2
+      %div FIX.4.1
+      %div FIX.4.0
+      %div 9
+      %div 8
+      %div 7
+      %div 6
+      %div 5
+      %div 4
+      %div 3
+      %div 2
     %td
   %tr
     %th ConnectionType
+    %td Defines if session will act as an acceptor or an initiator
     %td
-      Defines if session will act as an acceptor or an
-      initiator
-    %td
-      initiator
-      %br/
-      acceptor
+      %div initiator
+      %div acceptor
     %td
   %tr
     %th StartTime
-    %td
-      Time of day that this FIX session becomes
-      activated
-    %td
-      time in the format of HH:MM:SS, time is represented
-      in UTC
+    %td Time of day that this FIX session becomes activated
+    %td Time in the format of HH:MM:SS, represented in UTC
     %td
   %tr
     %th EndTime
-    %td
-      Time of day that this FIX session becomes
-      deactivated
-    %td
-      time in the format of HH:MM:SS, time is represented
-      in UTC
+    %td Time of day that this FIX session becomes deactivated
+    %td Time in the format of HH:MM:SS, represented in UTC
     %td
   %tr
     %th StartDay
-    %td
-      For week long sessions, the starting day of week for
-      the session. Use in combination with StartTime.
-    %td
-      Day of week in English using any abbreviation (i.e.
-      mo, mon, mond, monda, monday are all valid)
+    %td For week long sessions, the starting day of week for the session. Use in combination with StartTime.
+    %td Day of week in English using any abbreviation (i.e.  mo, mon, mond, monda, monday are all valid)
     %td
   %tr
     %th EndDay
+    %td For week long sessions, the ending day of week for the session. Use in combination with EndTime.
+    %td Day of week in English using any abbreviation (i.e.  mo, mon, mond, monda, monday are all valid)
     %td
-      For week long sessions, the ending day of week for
-      the session. Use in combination with EndTime.
-    %td
-      Day of week in English using any abbreviation (i.e.
-      mo, mon, mond, monda, monday are all valid)
-    %td
-
   %tr
     %th LogonTime
     %td Time of day that this session logs on
-    %td time in the format of HH:MM:SS, time is represented in UTC
+    %td Time in the format of HH:MM:SS, represented in UTC
     %td SessionTime value
   %tr
     %th LogoutTime
     %td Time of day that this session logs out
-    %td time in the format of HH:MM:SS, time is represented in UTC
+    %td Time in the format of HH:MM:SS, represented in UTC
     %td EndTime value
   %tr
     %th LogonDay
@@ -150,28 +107,22 @@
     %td For week long sessions, the day of week the session logs out. Use in combination with LogoutTime.
     %td Day of week in English using any abbreviation (i.e. mo, mon, mond, monda, monday are all valid)
     %td EndDay value
-
   %tr
     %th UseLocalTime
     %td
-      Indicates StartTime and EndTime are expressed in
-      localtime instead of UTC. Times in messages will still be
-      set to UTC as this is required by the FIX
-      specifications.
+      %p 
+        Indicates StartTime and EndTime are expressed in localtime instead of UTC.
+        Times in messages will still be set to UTC as this is required by the FIX specifications.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th MillisecondsInTimeStamp
+    %td Determines if milliseconds should be added to timestamps. Only available for FIX.4.2 and greater.
     %td
-      Determines if milliseconds should be added to
-      timestamps. Only available for FIX.4.2 and greater.
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
 
   %tr
@@ -183,133 +134,107 @@
   %tr
     %th SendRedundantResendRequests
     %td
-      If set to Y, QuickFIX will send all necessary resend
-      requests, even if they appear redundant. Some systems
-      will not certify the engine unless it does this. When set
-      to N, QuickFIX will attempt to minimize resend requests.
-      This is particularly useful on high volume systems.
+      %p
+        If set to Y, QuickFIX will send all necessary resend requests, even if they appear redundant.
+        Some systems will not certify the engine unless it does this.
+      %p
+        When set to N, QuickFIX will attempt to minimize resend requests.
+        This is particularly useful on high volume systems.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th ResetOnLogon
+    %td Determines if sequence numbers should be reset when recieving a logon request. Acceptors only.
     %td
-      Determines if sequence numbers should be reset when
-      recieving a logon request. Acceptors only.
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th ResetOnLogout
+    %td Determines if sequence numbers should be reset to 1 after a normal logout termination.
     %td
-      Determines if sequence numbers should be reset to 1
-      after a normal logout termination.
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th ResetOnDisconnect
+    %td Determines if sequence numbers should be reset to 1 after an abnormal termination.
     %td
-      Determines if sequence numbers should be reset to 1
-      after an abnormal termination.
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th RefreshOnLogon
     %td
-      Determines if session state should be restored from
-      persistence layer when logging on. Useful for creating
-      hot failover sessions.
+      %p
+        Determines if session state should be restored from persistence layer when logging on.
+        Useful for creating hot failover sessions.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr.header-band
     %th{:colspan => "4"} Validation
   %tr
     %th UseDataDictionary
     %td
-      Tell session whether or not to expect a data
-      dictionary.
-      %strong You should always use a DataDictionary if you are using repeating groups.
+      %p Tell session whether or not to expect a data dictionary.
+      %p
+        %strong You should always use a DataDictionary if you are using repeating groups.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th DataDictionary
     %td
-      XML definition file for validating incoming FIX
-      messages. If no DataDictionary is supplied, only basic
-      message validation will be done
-      %br/
-      %br/
-      This setting should only be used with FIX transport
-      versions older than FIXT.1.1. See TransportDataDictionary
-      and AppDataDictionary for FIXT.1.1 settings.
+      %p
+        XML definition file for validating incoming FIX messages.
+        If no DataDictionary is supplied, only basic message validation will be done.
+      %p
+        This setting should only be used with FIX transport versions older than FIXT.1.1.
+        See TransportDataDictionary and AppDataDictionary for FIXT.1.1 settings.
     %td
-      valid XML data dictionary file, QuickFIX comes with
-      the following defaults in the spec directory
-      %br/
-      %br/
-      FIX44.xml
-      %br/
-      FIX43.xml
-      %br/
-      FIX42.xml
-      %br/
-      FIX41.xml
-      %br/
-      FIX40.xml
+      %p Path of a valid XML data dictionary file.
+      %p QuickFIX comes with the following defaults in the spec directory:
+      %ul
+        %li FIX44.xml
+        %li FIX43.xml
+        %li FIX42.xml
+        %li FIX41.xml
+        %li FIX40.xml
     %td
   %tr
     %th TransportDataDictionary
     %td
-      XML definition file for validating admin (transport)
-      messages. This setting is only valid for FIXT.1.1 (or
-      newer) sessions.
-      %br/
-      %br/
-      See DataDictionary for older transport versions (FIX.4.0
-      \- FIX.4.4) for additional information.
+      %p 
+        XML definition file for validating admin (transport) messages.
+        This setting is only valid for FIXT.1.1 (or newer) sessions.
+      %p
+        For older transport versions (FIX.4.0 - FIX.4.4), see DataDictionary.
     %td
-      valid XML data dictionary file, QuickFIX comes with
-      the following defaults in the spec directory
-      %br/
-      %br/
-      FIXT1.1.xml
+      %p Path of a valid XML data dictionary file.
+      %p QuickFIX comes with the following defaults in the spec directory:
+      %ul
+        %li FIXT1.1.xml
+        %li (that's the only one)
     %td
   %tr
     %th AppDataDictionary
     %td
-      XML definition file for validating application
-      messages. This setting is only valid for FIXT.1.1 (or
-      newer) sessions.
-      %br/
-      %br/
-      See DataDictionary for older transport versions
-      (FIX.4.0 - FIX.4.4) for additional information.
-      %br/
-      %br/
-      This setting supports the possibility of a custom
-      application data dictionary for each session. This
-      setting would only be used with FIXT 1.1 and new
-      transport protocols. This setting can be used as a
-      prefix to specify multiple application dictionaries for
-      the FIXT transport. For example:
-      %pre.fragment
-        :preserve
+      %p
+        XML definition file for validating application messages.
+        This setting is only valid for FIXT.1.1 (or newer) sessions.
+      %p
+        For older transport versions (FIX.4.0 - FIX.4.4), see DataDictionary.
+      %p
+        This setting can be used as a prefix to specify multiple application dictionaries for
+        the FIXT transport. For example:
+
+      %pre
+        :escaped
           DefaultApplVerID=FIX.4.2
           # For default application version ID
           AppDataDictionary=FIX42.xml
@@ -317,202 +242,163 @@
           # Use BeginString suffix for app version
           AppDataDictionary.FIX.4.4=FIX44.xml
     %td
-      valid XML data dictionary file, QuickFIX comes with
-      the following defaults in the spec directory
-      %br/
-      %br/
-      FIX50SP2.xml
-      %br/
-      FIX50SP1.xml
-      %br/
-      FIX50.xml
-      %br/
-      FIX44.xml
-      %br/
-      FIX43.xml
-      %br/
-      FIX42.xml
-      %br/
-      FIX41.xml
-      %br/
-      FIX40.xml
+      %p Path of a valid XML data dictionary file.
+      %p QuickFIX comes with the following defaults in the spec directory:
+      %ul
+        %li FIX50SP2.xml
+        %li FIX50SP1.xml
+        %li FIX50.xml
+        %li FIX44.xml
+        %li FIX43.xml
+        %li FIX42.xml
+        %li FIX41.xml
+        %li FIX40.xml
     %td
   %tr
     %th ValidateLengthAndChecksum
     %td
-      If set to N, messages with incorrect length or
-      checksum fields will not be rejected. You can also use
-      this to force acceptance of repeating groups without a
-      data dictionary. In this scenario you will not be able to
-      access all repeating groups.
+      %p If set to N, messages with incorrect length or checksum fields will not be rejected.
+      %p
+        You can also use this to force acceptance of repeating groups without a data dictionary.
+        In this scenario you will not be able to access all repeating groups.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th ValidateFieldsOutOfOrder
     %td
-      If set to N, fields that are out of order (i.e. body
-      fields in the header, or header fields in the body) will
-      not be rejected. Useful for connecting to systems which
-      do not properly order fields.
+      %p
+        If set to N, fields that are out of order
+        (i.e. body fields in the header, or header fields in the body)
+        will not be rejected.
+      %p Useful for connecting to systems which do not properly order fields.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th ValidateFieldsHaveValues
     %td
-      If set to N, fields without values (empty) will not
-      be rejected. Useful for connecting to systems which
-      improperly send empty tags.
+      %p If set to N, fields without values (empty) will not be rejected.
+      %p Useful for connecting to systems which improperly send empty tags.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th ValidateUserDefinedFields
     %td
-      If set to N, user defined fields will not be rejected
-      if they are not defined in the data dictionary, or are
-      present in messages they do not belong to.
+      %p
+        If set to N, user defined fields will not be rejected if they are not defined in the data dictionary,
+        or are present in messages they do not belong to.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th PreserveMessageFieldsOrder
     %td
       %p Should the order of fields in the main outgoing message body be preserved or not (as defined in the configuration file).
       %p If "N", then order is preserved only within groups (per mandated FIX behavior).
-    %td Y<br/>N
+    %td
+      %div Y
+      %div N
     %td N
   %tr
     %th CheckCompID
     %td
-      If set to Y, messages must be received from the
-      counterparty with the correct SenderCompID and
-      TargetCompID. Some systems will send you different
-      CompIDs by design, so you must set this to N.
+      %p If set to Y, messages must be received from the counterparty with the correct SenderCompID and TargetCompID.
+      %p Some systems will send you different CompIDs by design, so you must set this to N.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th CheckLatency
     %td
-      If set to Y, messages must be received from the
-      counterparty within a defined number of seconds (see
-      MaxLatency). It is useful to turn this off if a system
-      uses localtime for its timestamps instead of GMT.
+      %p If set to Y, messages must be received from the counterparty within a defined number of seconds (see MaxLatency).
+      %p It is useful to turn this off if a system uses localtime for its timestamps instead of GMT.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th MaxLatency
     %td
-      If CheckLatency is set to Y, this defines the number
-      of seconds latency allowed for a message to be processed.
-      Default is 120.
+      %p If CheckLatency is set to Y, this defines the number of seconds latency allowed for a message to be processed.
     %td positive integer
     %td 120
+
   %tr.header-band
     %th{:colspan => "4"} Miscellaneous
   %tr
     %th HttpAcceptPort
     %td
-      Port to listen to HTTP requests. Pointing a browser
-      to this port will bring up a control panel. Must be in
-      DEFAULT section.
+      %p
+        Port to listen to HTTP requests.
+        Pointing a browser to this port will bring up a control panel.
+        Must be in DEFAULT section.
     %td positive integer
     %td
   %tr.header-band
     %th{:colspan => "4"} Initiator
   %tr
     %th ReconnectInterval
-    %td
-      Time between reconnection attempts in seconds. Only
-      used for initiators
+    %td Time between reconnection attempts in seconds. Only used for initiators
     %td positive integer
     %td 30
   %tr
     %th HeartBtInt
-    %td
-      Heartbeat interval in seconds. Only used for
-      initiators.
+    %td Heartbeat interval in seconds. Only used for initiators.
     %td positive integer
     %td
   %tr
     %th LogonTimeout
-    %td
-      Number of seconds to wait for a logon response before
-      disconnecting.
+    %td Number of seconds to wait for a logon response before disconnecting.
     %td positive integer
     %td 10
   %tr
     %th LogoutTimeout
-    %td
-      Number of seconds to wait for a logout response
-      before disconnecting.
+    %td Number of seconds to wait for a logout response before disconnecting.
     %td positive integer
     %td 2
   %tr
     %th SocketConnectPort
-    %td
-      Socket port for connecting to a session. Only used
-      with a SocketInitiator
+    %td Socket port for connecting to a session. Only used with a SocketInitiator
     %td positive integer
     %td
   %tr
     %th SocketConnectHost
-    %td
-      Host to connect to. Only used with a
-      SocketInitiator
-    %td
-      valid IP address in the format of x.x.x.x or a domain
-      name
+    %td Host to connect to. Only used with a SocketInitiator
+    %td valid IP address in the format of x.x.x.x or a domain name
     %td
   %tr
     %th SocketConnectPort&lt;n&gt;
     %td
-      Alternate socket ports for connecting to a session
-      for failover, where
-      %b n
-      is a positive integer.
-      (i.e.) SocketConnectPort1, SocketConnectPort2... must be
-      consecutive and have a matching SocketConnectHost[n]
+      %p
+        Alternate socket ports for connecting to a session for failover, where
+        %strong n
+        is a positive integer.
+      %p e.g. SocketConnectPort1, SocketConnectPort2... must be consecutive and have a matching SocketConnectHost[n]
     %td positive integer
     %td
   %tr
     %th SocketConnectHost&lt;n&gt;
     %td
-      Alternate socket hosts for connecting to a session
-      for failover, where
-      %b n
-      is a positive integer.
-      (i.e.) SocketConnectHost1, SocketConnectHost2... must be
-      consecutive and have a matching SocketConnectPort[n]
-    %td
-      valid IP address in the format of x.x.x.x or a domain
-      name
+      %p
+        Alternate socket hosts for connecting to a session for failover, where
+        %strong n
+        is a positive integer.
+      %p (i.e.) SocketConnectHost1, SocketConnectHost2... must be consecutive and have a matching SocketConnectPort[n]
+    %td valid IP address in the format of x.x.x.x or a domain name
     %td
   %tr
     %th SocketNodelay
+    %td Indicates a socket should be created with TCP_NODELAY. Currently, this must be defined in the [DEFAULT] section.
     %td
-      Indicates a socket should be created with
-      TCP_NODELAY. Currently, this must be defined in the
-      [DEFAULT] section.
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
 
   %tr
@@ -531,47 +417,36 @@
     %th{:colspan => "4"} Acceptor
   %tr
     %th SocketAcceptPort
-    %td
-      Socket port for listening to incoming connections,
-      Only used with a SocketAcceptor
-    %td
-      positive integer, valid open socket port. Currently,
-      this must be defined in the [DEFAULT] section.
+    %td Socket port for listening to incoming connections.  Only used with a SocketAcceptor.
+    %td positive integer, valid open socket port. Currently, this must be defined in the [DEFAULT] section.
     %td
   %tr
     %th SocketReuseAddress
+    %td Indicates a socket should be created with SO_REUSADDR.  Only used with a SocketAcceptor.
     %td
-      Indicates a socket should be created with
-      SO_REUSADDR, Only used with a SocketAcceptor
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td Y
   %tr
     %th SocketNodelay
+    %td Indicates a socket should be created with TCP_NODELAY. Currently, this must be defined in the [DEFAULT] section.
     %td
-      Indicates a socket should be created with
-      TCP_NODELAY. Currently, this must be defined in the
-      [DEFAULT] section.
-    %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr.header-band
     %th{:colspan => "4"} Storage
   %tr
     %th PersistMessages
     %td
-      If set to N, no messages will be persisted. This will
-      force QuickFIX to always send GapFills instead of
-      resending messages. Use this if you know you never want
-      to resend a message. Useful for market data streams.
+      %p
+        If set to N, no messages will be persisted.
+        This will force QuickFIX to always send GapFills instead of resending messages.
+        Use this if you know you never want to resend a message.
+        Useful for market data streams.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr.sub-band
     %td{:colspan => "4"} FILE
@@ -615,9 +490,8 @@
         When possible, sessions will share a single database connection.
         Otherwise each session gets its own connection.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr.sub-band
     %td{:colspan => "4"} POSTGRESQL
@@ -654,9 +528,8 @@
         sessions will share a single database connection.
         Otherwise each session gets its own connection.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr.sub-band
     %td{:colspan => "4"} ODBC
@@ -665,7 +538,7 @@
     %td User name logging in to ODBC database.
     %td
       %p
-        valid user with read/write access to appropriate tables in database.
+        Valid user with read/write access to appropriate tables in database.
         Ignored if UID is in the OdbcStoreConnectionString.
     %td sa
   %tr
@@ -968,15 +841,14 @@
   %tr
     %th CertificationAuthoritiesFile
     %td
-      Sets the all-in-one file where you can assemble
-      the Certificates of Certification Authorities (CA) whose clients you deal with.
+      %p Sets the all-in-one file where you can assemble the Certificates of Certification Authorities (CA) whose clients you deal with.
     %td
     %td
   %tr
     %th CertificationAuthoritiesDirectory
     %td
-      Sets the directory where you keep the Certificates of Certification Authorities (CAs)
-      whose clients you deal with.
+      %p
+        Sets the directory where you keep the Certificates of Certification Authorities (CAs) whose clients you deal with.
     %td
     %td
 
@@ -985,31 +857,47 @@
 
   %tr
     %th ServerCertificateFile
-    %td This directive points to the PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).
+    %td
+      %p This directive points to the PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).
     %td
     %td
 
   %tr
     %th ServerCertificateKeyFile
-    %td This directive points to the PEM-encoded Private Key file. If the Private Key is not combined with the Certificate in the server certificate file, use this additional directive to point to the file with the stand-alone Private Key.
+    %td
+      %p
+        The PEM-encoded Private Key file.
+      %p
+        If the Private Key is not combined with the Certificate in the server certificate file,
+        use this additional directive to point to the file with the stand-alone Private Key.
     %td
     %td
 
   %tr
     %th CertificateVerifyLevel
-    %td This directive sets the Certificate verification level. It applies to the authentication process used in the standard SSL handshake when a connection is established. 0 implies do not verify. 1 implies verify.
     %td
+      %p The Certificate verification level.
+      %p It applies to the authentication process used in the standard SSL handshake when a connection is established.
+    %td
+      %div
+        0
+        %em (do not verify)
+      %div
+        1
+        %em (verify)
     %td
 
   %tr
     %th CertificateRevocationListFile
-    %td This directive sets the all-in-one file where you can assemble the Certificate Revocation Lists (CRL) of Certification Authorities (CA) whose clients you deal with.
+    %td
+      %p The all-in-one file where you can assemble the Certificate Revocation Lists (CRL) of Certification Authorities (CA) whose clients you deal with.
     %td
     %td
 
   %tr
     %th CertificateRevocationListDirectory
-    %td This directive sets the directory where you keep the Certificate Revocation Lists (CRL) of Certification Authorities (CAs) whose clients you deal with.
+    %td
+      %p The directory where you keep the Certificate Revocation Lists (CRL) of Certification Authorities (CAs) whose clients you deal with.
     %td
     %td
 
@@ -1017,13 +905,19 @@
     %td{:colspan => "4"} Initiator
 
   %tr
-    %td ClientCertificateFile
-    %td This directive points to the PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).
+    %th ClientCertificateFile
+    %td
+      %p The PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).
     %td
     %td
 
   %tr
     %th ClientCertificateKeyFile
-    %td This directive points to the PEM-encoded Private Key file. If the Private Key is not combined with the Certificate in the server certificate file, use this additional directive to point to the file with the stand-alone Private Key.
+    %td
+      %p The PEM-encoded Private Key file.
+      %p
+        If the Private Key is not combined with the Certificate in the server certificate file,
+        use this additional directive to point to the file with the stand-alone Private Key.
     %td
     %td
+%div 
