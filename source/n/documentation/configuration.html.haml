@@ -50,7 +50,7 @@ language: n
       A settings file is set up with two types of heading: [DEFAULT] and [SESSION].
       [SESSION] tells QuickFIX/n that a new Session is being defined.
       [DEFAULT] is a section to define settings which will be associated with sessions
-      that don’t explicitly define them.
+      that don't explicitly define them.
       QuickFIX/n itself will not define default values for all required settings.
       If you do not provide a setting that QuickFIX/n needs,
       it will throw a
@@ -659,6 +659,11 @@ language: n
 
     %table.doxtable
       %tr.header
+        %th Setting
+        %th Description
+        %th Valid Values
+        %th Default
+      %tr
         %th
           SocketNodelay
         %td.description
