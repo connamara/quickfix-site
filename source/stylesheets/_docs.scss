@@ -62,11 +62,21 @@ div.doc-main {
             }
 
             a.active {
-              // TODO come back and make this look nicer
               background-color: orange;
             }
         }
     }
+
+    // These two entries target the top-level links (for QF/n), not the second-level links (for QF/C++)
+    div.nav > ul > li > a { display: block; }
+    div.nav > ul > li > a.active {
+        background-color: orange;
+        margin: -10px 0 -10px -10px;
+        padding: 10px 0 10px 10px;
+    }
+
+
+
 
     div.content {
         padding-left: 20px;
@@ -85,6 +95,10 @@ div.doc-main {
             margin-bottom: 12px;
             padding-bottom: 1px;
             border-bottom: 2px solid $hero-bg-highlight;
+            margin-top: 40px;
+        }
+        h2 + h3 {
+            margin-top: 0;
         }
         h4 { 
             font-size: 22px;
@@ -95,17 +109,21 @@ div.doc-main {
             margin-top: 0;
         }
         h5 {
-            font-size: 14px;
+            font-size: 18px;
             margin-bottom: 12px;
             margin-top: 24px;
-            font-weight: bold;
         }
         h4 + h5 {
             margin-top: 0;
         }
 
+        p, li {
+            max-width: 800px;
+        }
+
         p {
             margin-bottom: 20px;
+            max-width: 800px;
         }
 
         pre {
@@ -138,15 +156,20 @@ div.doc-main {
             }
         }
 
+        ol, ul {
+            padding-inline-start: 40px;
+            margin-bottom: 20px;
+        }
+
         ul {
             list-style-type: disc;
             padding-inline-start: 40px;
             margin-bottom: 20px;
         }
 
-        div.code, code {
-            color: $doc-mono;
-            font-family: "Roboto Mono", monospace, fixed;
+        table ul {
+            margin-bottom: 0;
+            padding-inline-start: 15px;
         }
 
         ul.nobullets {
@@ -158,6 +181,16 @@ div.doc-main {
                 margin-bottom: 8px;
             }
         }
+
+        ol {
+            list-style-type: decimal;
+        }
+
+        div.code, code {
+            color: $doc-mono;
+            font-family: "Roboto Mono", monospace, fixed;
+        }
+
     }
 }
 
@@ -182,5 +215,52 @@ div.doc-main div.content.table-of-contents {
             font-size: 20px;
             padding-top: 10px;
         }
+    }
+}
+
+
+div.doc-main div.content table.doxtable {
+    table-layout: fixed;
+
+    tr.header th {
+        color: $standard-bg-color;
+        background-color: $standard-text-color;
+    }
+
+    .highlight {
+        background-color: #ffe680;
+    }
+
+    .bold {
+        letter-spacing: 0.02em;
+        font-weight: 700;
+    }
+
+    p+p {
+        margin-top: 12px;
+    }
+    p {
+        line-height: 16px;
+        margin-bottom: 0;
+    }
+
+    th {
+        letter-spacing: 0.02em;
+        font-weight: 500;
+    }
+
+    tr td, tr th {
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    tr.header-band th {
+        background-color: #dddddd;
+        text-align: center;
+    }
+
+    tr.sub-band td {
+        background-color: #f7f7f7;
+        text-align: center;
     }
 }
