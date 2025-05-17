@@ -237,7 +237,8 @@ div.doc-main div.content table.doxtable {
     }
 
     p {
-        margin-bottom: 4px;
+        margin-bottom: 12px;
+        line-height: 16px;
     }
 
     th {
@@ -254,9 +255,9 @@ div.doc-main div.content table.doxtable {
         background-color: #dddddd;
         text-align: center;
     }
+
     tr.sub-band td {
         background-color: #f7f7f7;
         text-align: center;
     }
-
 }

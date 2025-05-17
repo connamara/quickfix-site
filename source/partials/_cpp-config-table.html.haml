@@ -129,6 +129,28 @@
       Day of week in English using any abbreviation (i.e.
       mo, mon, mond, monda, monday are all valid)
     %td
+
+  %tr
+    %th LogonTime
+    %td Time of day that this session logs on
+    %td time in the format of HH:MM:SS, time is represented in UTC
+    %td SessionTime value
+  %tr
+    %th LogoutTime
+    %td Time of day that this session logs out
+    %td time in the format of HH:MM:SS, time is represented in UTC
+    %td EndTime value
+  %tr
+    %th LogonDay
+    %td For week long sessions, the day of week the session logs on. Use in combination with LogonTime.
+    %td Day of week in English using any abbreviation (i.e. mo, mon, mond, monda, monday are all valid)
+    %td StartDay value
+  %tr
+    %th LogoutDay
+    %td For week long sessions, the day of week the session logs out. Use in combination with LogoutTime.
+    %td Day of week in English using any abbreviation (i.e. mo, mon, mond, monda, monday are all valid)
+    %td EndDay value
+
   %tr
     %th UseLocalTime
     %td
@@ -151,6 +173,13 @@
       %br/
       N
     %td Y
+
+  %tr
+    %th TimestampPrecision
+    %td Used to set the fractional part of timestamp. Allowable values are 0 to 9. If set, overrrides MillisecondsInTimeStamp.
+    %td 0-9
+    %td
+
   %tr
     %th SendRedundantResendRequests
     %td
@@ -211,8 +240,8 @@
     %th UseDataDictionary
     %td
       Tell session whether or not to expect a data
-      dictionary. You should always use a DataDictionary if you
-      are using repeating groups.
+      dictionary.
+      %strong You should always use a DataDictionary if you are using repeating groups.
     %td
       Y
       %br/
@@ -356,6 +385,13 @@
       N
     %td Y
   %tr
+    %th PreserveMessageFieldsOrder
+    %td
+      %p Should the order of fields in the main outgoing message body be preserved or not (as defined in the configuration file).
+      %p If "N", then order is preserved only within groups (per mandated FIX behavior).
+    %td Y<br/>N
+    %td N
+  %tr
     %th CheckCompID
     %td
       If set to Y, messages must be received from the
@@ -373,7 +409,7 @@
       If set to Y, messages must be received from the
       counterparty within a defined number of seconds (see
       MaxLatency). It is useful to turn this off if a system
-      uses localtime for it's timestamps instead of GMT.
+      uses localtime for its timestamps instead of GMT.
     %td
       Y
       %br/
@@ -478,6 +514,19 @@
       %br/
       N
     %td N
+
+  %tr
+    %th SocketSendBufferSize
+    %td Indicates the size of SO_SNDBUF. Currently, this must be defined in the [DEFAULT] section.
+    %td positive integer
+    %td 0
+
+  %tr
+    %th SocketReceiveBufferSize
+    %td Indicates the size of SO_RCVBUF. Currently, this must be defined in the [DEFAULT] section.
+    %td positive integer
+    %td 0
+
   %tr.header-band
     %th{:colspan => "4"} Acceptor
   %tr
@@ -522,36 +571,26 @@
     %td
       Y
       %br/
-      Y
+      N
     %td N
   %tr.sub-band
     %td{:colspan => "4"} FILE
   %tr
     %th FileStorePath
-    %td
-      Directory to store sequence number and message
-      files.
-    %td
-      valid directory for storing files, must have write
-      access
+    %td Directory to store sequence number and message files.
+    %td valid directory for storing files, must have write access
     %td
   %tr.sub-band
     %td{:colspan => "4"} MYSQL
   %tr
     %th MySQLStoreDatabase
-    %td
-      Name of MySQL database to access for storing messages
-      and session state.
-    %td
-      valid database for storing files, must have write
-      access and correct DB shema
+    %td Name of MySQL database to access for storing messages and session state.
+    %td valid database for storing files, must have write access and correct DB shema
     %td quickfix
   %tr
     %th MySQLStoreUser
     %td User name logging in to MySQL database.
-    %td
-      valid user with read/write access to appropriate
-      tables in database
+    %td valid user with read/write access to appropriate tables in database
     %td root
   %tr
     %th MySQLStorePassword
@@ -561,9 +600,7 @@
   %tr
     %th MySQLStoreHost
     %td Address of MySQL database.
-    %td
-      valid IP address in the format of x.x.x.x or a domain
-      name
+    %td valid IP address in the format of x.x.x.x or a domain name
     %td localhost
   %tr
     %th MySQLStorePort
@@ -573,9 +610,10 @@
   %tr
     %th MySQLStoreUseConnectionPool
     %td
-      Use database connection pools. When possible,
-      sessions will share a single database connection.
-      Otherwise each session gets its own connection.
+      %p
+        Use database connection pools.
+        When possible, sessions will share a single database connection.
+        Otherwise each session gets its own connection.
     %td
       Y
       %br/
@@ -585,19 +623,13 @@
     %td{:colspan => "4"} POSTGRESQL
   %tr
     %th PostgreSQLStoreDatabase
-    %td
-      Name of PostgreSQL database to access for storing
-      messages and session state.
-    %td
-      valid database for storing files, must have write
-      access and correct DB shema
+    %td Name of PostgreSQL database to access for storing messages and session state.
+    %td valid database for storing files, must have write access and correct DB shema
     %td quickfix
   %tr
     %th PostgreSQLStoreUser
     %td User name logging in to PostgreSQL database.
-    %td
-      valid user with read/write access to appropriate
-      tables in database
+    %td valid user with read/write access to appropriate tables in database
     %td postgres
   %tr
     %th PostgreSQLStorePassword
@@ -607,9 +639,7 @@
   %tr
     %th PostgreSQLStoreHost
     %td Address of MySQL database.
-    %td
-      valid IP address in the format of x.x.x.x or a domain
-      name
+    %td valid IP address in the format of x.x.x.x or a domain name
     %td localhost
   %tr
     %th PostgreSQLStorePort
@@ -619,9 +649,10 @@
   %tr
     %th PostgreSQLStoreUseConnectionPool
     %td
-      Use database connection pools. When possible,
-      sessions will share a single database connection.
-      Otherwise each session gets its own connection.
+      %p
+        Use database connection pools. When possible,
+        sessions will share a single database connection.
+        Otherwise each session gets its own connection.
     %td
       Y
       %br/
@@ -633,24 +664,21 @@
     %th OdbcStoreUser
     %td User name logging in to ODBC database.
     %td
-      valid user with read/write access to appropriate
-      tables in database. Ignored if UID is in the
-      OdbcStoreConnectionString.
+      %p
+        valid user with read/write access to appropriate tables in database.
+        Ignored if UID is in the OdbcStoreConnectionString.
     %td sa
   %tr
     %th OdbcStorePassword
     %td Users password.
-    %td
-      correct ODBC password for user. Ignored if PWD is in
-      the OdbcStoreConnectionString.
+    %td correct ODBC password for user. Ignored if PWD is in the OdbcStoreConnectionString.
     %td empty password
   %tr
     %th OdbcStoreConnectionString
     %td ODBC connection string for database
     %td Valid ODBC connection string
     %td
-      DATABASE=quickfix;DRIVER={SQL
-      Server};SERVER=(local);
+      DATABASE=quickfix;DRIVER={SQL Server};SERVER=(local);
   %tr.header-band
     %th{:colspan => "4"} Logging
   %tr.sub-band
@@ -658,44 +686,58 @@
   %tr
     %th FileLogPath
     %td Directory to store logs.
-    %td
-      valid directory for storing files, must have write
-      access
+    %td valid directory for storing files, must have write access
     %td
   %tr
     %th FileLogBackupPath
     %td Directory to store backup logs.
+    %td valid directory for storing backup files, must have write access
     %td
-      valid directory for storing backup files, must have
-      write access
+  %tr.sub-band
+    %td{:colspan => "4"} SCREEN
+  %tr
+    %th ScreenLogShowIncoming
+    %td Print incoming messages to standard out.
     %td
+      %div Y
+      %div N
+    %td Y
+  %tr
+    %th ScreenLogShowOutgoing
+    %td Print outgoing messages to standard out.
+    %td
+      %div Y
+      %div N
+    %td Y
+  %tr
+    %th ScreenLogShowEvents
+    %td Print events to standard out.
+    %td
+      %div Y
+      %div N
+    %td Y
+
   %tr.sub-band
     %td{:colspan => "4"} MYSQL
   %tr
     %th MySQLLogDatabase
     %td Name of MySQL database to access for logging.
-    %td
-      valid database for storing files, must have write
-      access and correct DB shema
+    %td valid database for storing files, must have write access and correct DB shema
     %td quickfix
   %tr
     %th MySQLLogUser
     %td User name logging in to MySQL database.
-    %td
-      valid user with read/write access to appropriate
-      tables in database
+    %td valid user with read/write access to appropriate tables in database
     %td root
   %tr
     %th MySQLLogPassword
-    %td Users password.
+    %td User's password.
     %td correct MySQL password for user
     %td empty password
   %tr
     %th MySQLLogHost
     %td Address of MySQL database.
-    %td
-      valid IP address in the format of x.x.x.x or a domain
-      name
+    %td valid IP address in the format of x.x.x.x or a domain name
     %td localhost
   %tr
     %th MySQLLogPort
@@ -705,26 +747,22 @@
   %tr
     %th MySQLLogUseConnectionPool
     %td
-      Use database connection pools. When possible,
-      sessions will share a single database connection.
-      Otherwise each session gets its own connection.
+      %p
+        Use database connection pools. When possible,
+        sessions will share a single database connection.
+        Otherwise each session gets its own connection.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th MySQLLogIncomingTable
-    %td
-      Name of table where incoming messages will be
-      logged.
+    %td Name of table where incoming messages will be logged.
     %td Valid table with correct schema.
     %td messages_log
   %tr
     %th MySQLLogOutgoingTable
-    %td
-      Name of table where outgoing messages will be
-      logged.
+    %td Name of table where outgoing messages will be logged.
     %td Valid table with correct schema.
     %td messages_log
   %tr
@@ -732,23 +770,18 @@
     %td Name of table where events will be logged.
     %td Valid table with correct schema.
     %td event_log
+
   %tr.sub-band
     %td{:colspan => "4"} POSTGRESQL
   %tr
     %th PostgreSQLLogDatabase
-    %td
-      Name of PostgreSQL database to access for
-      logging.
-    %td
-      valid database for storing files, must have write
-      access and correct DB shema
+    %td Name of PostgreSQL database to access for logging.
+    %td valid database for storing files, must have write access and correct DB shema
     %td quickfix
   %tr
     %th PostgreSQLLogUser
     %td User name logging in to PostgreSQL database.
-    %td
-      valid user with read/write access to appropriate
-      tables in database
+    %td valid user with read/write access to appropriate tables in database
     %td postgres
   %tr
     %th PostgreSQLLogPassword
@@ -758,9 +791,7 @@
   %tr
     %th PostgreSQLLogHost
     %td Address of PostgreSQL database.
-    %td
-      valid IP address in the format of x.x.x.x or a domain
-      name
+    %td valid IP address in the format of x.x.x.x or a domain name
     %td localhost
   %tr
     %th PostgreSQLLogPort
@@ -770,26 +801,22 @@
   %tr
     %th PostgreSQLLogUseConnectionPool
     %td
-      Use database connection pools. When possible,
-      sessions will share a single database connection.
-      Otherwise each session gets its own connection.
+      %p
+        Use database connection pools. When possible,
+        sessions will share a single database connection.
+        Otherwise each session gets its own connection.
     %td
-      Y
-      %br/
-      N
+      %div Y
+      %div N
     %td N
   %tr
     %th PostgresSQLLogIncomingTable
-    %td
-      Name of table where incoming messages will be
-      logged.
+    %td Name of table where incoming messages will be logged.
     %td Valid table with correct schema.
     %td messages_log
   %tr
     %th PostgresSQLLogOutgoingTable
-    %td
-      Name of table where outgoing messages will be
-      logged.
+    %td Name of table where outgoing messages will be logged.
     %td Valid table with correct schema.
     %td messages_log
   %tr
@@ -797,43 +824,32 @@
     %td Name of table where events will be logged.
     %td Valid table with correct schema.
     %td event_log
+
   %tr.sub-band
     %td{:colspan => "4"} ODBC
   %tr
     %th OdbcLogUser
     %td User name logging in to ODBC database.
-    %td
-      valid user with read/write access to appropriate
-      tables in database
+    %td valid user with read/write access to appropriate tables in database
     %td sa
   %tr
     %th OdbcLogPassword
     %td Users password.
-    %td
-      correct ODBC password for user. Ignored if UID is in
-      the OdbcLogConnectionString.
+    %td correct ODBC password for user. Ignored if UID is in the OdbcLogConnectionString.
     %td empty password
   %tr
     %th OdbcLogConnectionString
     %td ODBC connection string for database
-    %td
-      Valid ODBC connection string. Ignored if PWD is in
-      the OdbcStoreConnectionString.
-    %td
-      DATABASE=quickfix;DRIVER={SQL
-      Server};SERVER=(local);
+    %td Valid ODBC connection string. Ignored if PWD is in the OdbcStoreConnectionString.
+    %td DATABASE=quickfix;DRIVER={SQL Server};SERVER=(local);
   %tr
     %th OdbcLogIncomingTable
-    %td
-      Name of table where incoming messages will be
-      logged.
+    %td Name of table where incoming messages will be logged.
     %td Valid table with correct schema.
     %td messages_log
   %tr
     %th OdbcLogOutgoingTable
-    %td
-      Name of table where outgoing messages will be
-      logged.
+    %td Name of table where outgoing messages will be logged.
     %td Valid table with correct schema.
     %td messages_log
   %tr
@@ -841,3 +857,173 @@
     %td Name of table where events will be logged.
     %td Valid table with correct schema.
     %td event_log
+
+  %tr.header-band
+    %th{:colspan => "4"} SSL
+  %tr.sub-band
+    %td{:colspan => "4"}
+      %div{:style=>"margin: 10px 0;"} SSL settings must be defined in the DEFAULT section.
+
+  %tr
+    %th SSLProtocol
+    %td
+      %p
+        This directive can be used to control the SSL protocol flavors the application
+        should use when establishing its environment.
+    %td
+      %p
+        %strong (values are case-insensitive)
+      
+      %p
+        %div.bold
+          %code SSLv2
+        %div
+          Secure Sockets Layer (SSL) protocol, version 2.0.
+          It is the original SSL protocol as designed by Netscape Corporation.
+
+      %p
+        %div.bold
+          %code SSLv3
+        %div
+          Secure Sockets Layer (SSL) protocol, version 3.0.
+          It is the successor to SSLv2 and the currently (as of February 1999)
+          de-facto standardized SSL protocol from Netscape Corporation.
+          It's supported by almost all popular browsers.
+
+      %p
+        %div.bold
+          %code TLSv1
+        %div Transport Layer Security (TLS) protocol, version 1.0.
+
+      %p
+        %div.bold
+          %code TLSv1_1
+        %div Transport Layer Security (TLS) protocol, version 1.1.
+
+      %p
+        %div.bold
+          %code TLSv1_2
+        %div Transport Layer Security (TLS) protocol, version 1.2.
+
+      %p
+        %div.bold
+          %code all
+        %div
+          This is a shortcut for
+          %br/
+          %code +SSLv2 +SSLv3 +TLSv1 +TLSv1_1 +TLSv1_2
+          and a convenient way for enabling all protocols
+          except one when used in combination with the minus
+          sign on a protocol, e.g. 
+          %br/
+          %code all -SSLv2
+
+    %td
+      %code all -SSLv2
+
+
+  %tr
+    %th SSLCipherSuite
+    %td
+      %p
+        This complex directive uses a colon-separated cipher-spec string consisting
+        of OpenSSL cipher specifications to configure the Cipher Suite the client
+        is permitted to negotiate in the SSL handshake phase.
+
+      %p Notice that this directive can be used both in per-server and per-directory context.
+        
+      %p In per-server context it applies to the standard SSL handshake when a connection is established.
+
+      %p
+        In per-directory context it forces a SSL renegotation with the reconfigured Cipher Suite
+        after the HTTP request was read but before the HTTP response is sent.
+
+    %td
+      %p An SSL cipher specification in cipher-spec is composed of 4 major attributes plus a few extra minor ones.
+
+      %p
+        %div.bold Key Exchange Algorithm:
+        RSA or Diffie-Hellman variants.
+
+      %p
+        %div.bold Authentication Algorithm:
+        RSA, Diffie-Hellman, DSS or none.
+
+      %p
+        %div.bold Cipher/Encryption Algorithm:
+        DES, Triple-DES, RC4, RC2, IDEA or none.
+
+      %p
+        %div.bold MAC Digest Algorithm:
+        MD5, SHA or SHA1.
+
+      %p For more details refer to mod_ssl documentation.
+
+      %p
+        %div.bold Example:
+        %code RC4+RSA:+HIGH:
+    %td
+      %code HIGH:!RC4
+
+  %tr
+    %th CertificationAuthoritiesFile
+    %td
+      Sets the all-in-one file where you can assemble
+      the Certificates of Certification Authorities (CA) whose clients you deal with.
+    %td
+    %td
+  %tr
+    %th CertificationAuthoritiesDirectory
+    %td
+      Sets the directory where you keep the Certificates of Certification Authorities (CAs)
+      whose clients you deal with.
+    %td
+    %td
+
+  %tr.sub-band
+    %td{:colspan => "4"} Acceptor
+
+  %tr
+    %th ServerCertificateFile
+    %td This directive points to the PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).
+    %td
+    %td
+
+  %tr
+    %th ServerCertificateKeyFile
+    %td This directive points to the PEM-encoded Private Key file. If the Private Key is not combined with the Certificate in the server certificate file, use this additional directive to point to the file with the stand-alone Private Key.
+    %td
+    %td
+
+  %tr
+    %th CertificateVerifyLevel
+    %td This directive sets the Certificate verification level. It applies to the authentication process used in the standard SSL handshake when a connection is established. 0 implies do not verify. 1 implies verify.
+    %td
+    %td
+
+  %tr
+    %th CertificateRevocationListFile
+    %td This directive sets the all-in-one file where you can assemble the Certificate Revocation Lists (CRL) of Certification Authorities (CA) whose clients you deal with.
+    %td
+    %td
+
+  %tr
+    %th CertificateRevocationListDirectory
+    %td This directive sets the directory where you keep the Certificate Revocation Lists (CRL) of Certification Authorities (CAs) whose clients you deal with.
+    %td
+    %td
+
+  %tr.sub-band
+    %td{:colspan => "4"} Initiator
+
+  %tr
+    %td ClientCertificateFile
+    %td This directive points to the PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).
+    %td
+    %td
+
+  %tr
+    %th ClientCertificateKeyFile
+    %td This directive points to the PEM-encoded Private Key file. If the Private Key is not combined with the Certificate in the server certificate file, use this additional directive to point to the file with the stand-alone Private Key.
+    %td
+    %td
