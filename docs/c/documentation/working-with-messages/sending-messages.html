@@ -199,7 +199,7 @@ def sendToTarget(message, sessionID)
 def sendToTarget(message, senderCompID, targetCompID)
 
 def sendToTarget(message, senderCompID, targetCompID, qualifier)</pre>
-<h4>Typesafe Messages and Fields</h4>
+<h4>Type Safe Messages and Fields</h4>
 <p>
 Message constructors take in all required fields and adds the correct
 <strong>MsgType</strong>
@@ -222,7 +222,7 @@ is not a part of a message as defined by the spec.
 
   FIX::Session::sendToTarget(message, SenderCompID(&quot;TW&quot;), TargetCompID(&quot;TARGET&quot;));
 }</pre>
-<h4>Typesafe Field Only</h4>
+<h4>Type Safe Field Only</h4>
 <p>
 The
 <code>setField</code>

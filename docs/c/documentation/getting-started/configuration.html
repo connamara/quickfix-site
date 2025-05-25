@@ -234,1235 +234,1146 @@ SocketConnectPort2=2932
 SocketConnectHost2=12.12.12.12
 DataDictionary=somewhere/FIX42.xml</pre>
 <h4>QuickFIX Settings</h4>
-<table class='doxtable' style='table-layout: fixed;'>
-<tr align='left' valign='middle'>
+<table class='doxtable'>
+<tr>
 <th>ID</th>
 <th>Description</th>
 <th>Valid Values</th>
 <th>Default</th>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Session</b>
-</td>
+<tr class='header-band'>
+<th colspan='4'>Session</th>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>BeginString</b>
-</td>
+<tr>
+<th>BeginString</th>
 <td>Version of FIX this session should use</td>
 <td>
-FIXT.1.1
-<br>
-FIX.4.4
-<br>
-FIX.4.3
-<br>
-FIX.4.2
-<br>
-FIX.4.1
-<br>
-FIX.4.0
+<div>FIXT.1.1</div>
+<div>FIX.4.4</div>
+<div>FIX.4.3</div>
+<div>FIX.4.2</div>
+<div>FIX.4.1</div>
+<div>FIX.4.0</div>
 </td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>SenderCompID</b>
-</td>
+<tr>
+<th>SenderCompID</th>
 <td>Your ID as associated with this FIX session</td>
 <td>case-sensitive alpha-numeric string</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>TargetCompID</b>
-</td>
-<td>
-Counter parties ID as associated with this FIX
-session
-</td>
+<tr>
+<th>TargetCompID</th>
+<td>Counter parties ID as associated with this FIX session</td>
 <td>case-sensitive alpha-numeric string</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>SessionQualifier</b>
-</td>
-<td>
-Additional qualifier to disambiguate otherwise
-identical sessions
-</td>
+<tr>
+<th>SessionQualifier</th>
+<td>Additional qualifier to disambiguate otherwise identical sessions</td>
 <td>case-sensitive alpha-numeric string</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>DefaultApplVerID</th>
 <td>
-<b>DefaultApplVerID</b>
-</td>
-<td>
+<p>
 Required only for FIXT 1.1 (and newer). Ignored for
 earlier transport versions. Specifies the default
 application version ID for the session. This can either
 be the ApplVerID enum (see the ApplVerID field) or the
 BeginString for the default version.
+</p>
 </td>
 <td>
-FIX.5.0SP2
-<br>
-FIX.5.0SP1
-<br>
-FIX.5.0
-<br>
-FIX.4.4
-<br>
-FIX.4.3
-<br>
-FIX.4.2
-<br>
-FIX.4.1
-<br>
-FIX.4.0
-<br>
-9
-<br>
-8
-<br>
-7
-<br>
-6
-<br>
-5
-<br>
-4
-<br>
-3
-<br>
-2
+<div>FIX.5.0SP2</div>
+<div>FIX.5.0SP1</div>
+<div>FIX.5.0</div>
+<div>FIX.4.4</div>
+<div>FIX.4.3</div>
+<div>FIX.4.2</div>
+<div>FIX.4.1</div>
+<div>FIX.4.0</div>
+<div>9</div>
+<div>8</div>
+<div>7</div>
+<div>6</div>
+<div>5</div>
+<div>4</div>
+<div>3</div>
+<div>2</div>
 </td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ConnectionType</th>
+<td>Defines if session will act as an acceptor or an initiator</td>
 <td>
-<b>ConnectionType</b>
-</td>
-<td>
-Defines if session will act as an acceptor or an
-initiator
-</td>
-<td>
-initiator
-<br>
-acceptor
+<div>initiator</div>
+<div>acceptor</div>
 </td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>StartTime</b>
-</td>
-<td>
-Time of day that this FIX session becomes
-activated
-</td>
-<td>
-time in the format of HH:MM:SS, time is represented
-in UTC
-</td>
+<tr>
+<th>StartTime</th>
+<td>Time of day that this FIX session becomes activated</td>
+<td>Time in the format of HH:MM:SS, represented in UTC</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>EndTime</b>
-</td>
-<td>
-Time of day that this FIX session becomes
-deactivated
-</td>
-<td>
-time in the format of HH:MM:SS, time is represented
-in UTC
-</td>
+<tr>
+<th>EndTime</th>
+<td>Time of day that this FIX session becomes deactivated</td>
+<td>Time in the format of HH:MM:SS, represented in UTC</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>StartDay</b>
-</td>
-<td>
-For week long sessions, the starting day of week for
-the session. Use in combination with StartTime.
-</td>
-<td>
-Day of week in English using any abbreviation (i.e.
-mo, mon, mond, monda, monday are all valid)
-</td>
+<tr>
+<th>StartDay</th>
+<td>For week long sessions, the starting day of week for the session. Use in combination with StartTime.</td>
+<td>Day of week in English using any abbreviation (i.e.  mo, mon, mond, monda, monday are all valid)</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>EndDay</b>
-</td>
-<td>
-For week long sessions, the ending day of week for
-the session. Use in combination with EndTime.
-</td>
-<td>
-Day of week in English using any abbreviation (i.e.
-mo, mon, mond, monda, monday are all valid)
-</td>
+<tr>
+<th>EndDay</th>
+<td>For week long sessions, the ending day of week for the session. Use in combination with EndTime.</td>
+<td>Day of week in English using any abbreviation (i.e.  mo, mon, mond, monda, monday are all valid)</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>LogonTime</th>
+<td>Time of day that this session logs on</td>
+<td>Time in the format of HH:MM:SS, represented in UTC</td>
+<td>SessionTime value</td>
+</tr>
+<tr>
+<th>LogoutTime</th>
+<td>Time of day that this session logs out</td>
+<td>Time in the format of HH:MM:SS, represented in UTC</td>
+<td>EndTime value</td>
+</tr>
+<tr>
+<th>LogonDay</th>
+<td>For week long sessions, the day of week the session logs on. Use in combination with LogonTime.</td>
+<td>Day of week in English using any abbreviation (i.e. mo, mon, mond, monda, monday are all valid)</td>
+<td>StartDay value</td>
+</tr>
+<tr>
+<th>LogoutDay</th>
+<td>For week long sessions, the day of week the session logs out. Use in combination with LogoutTime.</td>
+<td>Day of week in English using any abbreviation (i.e. mo, mon, mond, monda, monday are all valid)</td>
+<td>EndDay value</td>
+</tr>
+<tr>
+<th>UseLocalTime</th>
 <td>
-<b>UseLocalTime</b>
+<p>
+Indicates StartTime and EndTime are expressed in localtime instead of UTC.
+Times in messages will still be set to UTC as this is required by the FIX specifications.
+</p>
 </td>
 <td>
-Indicates StartTime and EndTime are expressed in
-localtime instead of UTC. Times in messages will still be
-set to UTC as this is required by the FIX
-specifications.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>MillisecondsInTimeStamp</th>
+<td>Determines if milliseconds should be added to timestamps. Only available for FIX.4.2 and greater.</td>
 <td>
-<b>MillisecondsInTimeStamp</b>
-</td>
-<td>
-Determines if milliseconds should be added to
-timestamps. Only available for FIX.4.2 and greater.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>TimestampPrecision</th>
+<td>Used to set the fractional part of timestamp. Allowable values are 0 to 9. If set, overrrides MillisecondsInTimeStamp.</td>
+<td>0-9</td>
+<td></td>
+</tr>
+<tr>
+<th>SendRedundantResendRequests</th>
 <td>
-<b>SendRedundantResendRequests</b>
-</td>
-<td>
-If set to Y, QuickFIX will send all necessary resend
-requests, even if they appear redundant. Some systems
-will not certify the engine unless it does this. When set
-to N, QuickFIX will attempt to minimize resend requests.
+<p>
+If set to Y, QuickFIX will send all necessary resend requests, even if they appear redundant.
+Some systems will not certify the engine unless it does this.
+</p>
+<p>
+When set to N, QuickFIX will attempt to minimize resend requests.
 This is particularly useful on high volume systems.
+</p>
 </td>
 <td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ResetOnLogon</th>
+<td>Determines if sequence numbers should be reset when recieving a logon request. Acceptors only.</td>
 <td>
-<b>ResetOnLogon</b>
-</td>
-<td>
-Determines if sequence numbers should be reset when
-recieving a logon request. Acceptors only.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ResetOnLogout</th>
+<td>Determines if sequence numbers should be reset to 1 after a normal logout termination.</td>
 <td>
-<b>ResetOnLogout</b>
-</td>
-<td>
-Determines if sequence numbers should be reset to 1
-after a normal logout termination.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ResetOnDisconnect</th>
+<td>Determines if sequence numbers should be reset to 1 after an abnormal termination.</td>
 <td>
-<b>ResetOnDisconnect</b>
-</td>
-<td>
-Determines if sequence numbers should be reset to 1
-after an abnormal termination.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>RefreshOnLogon</th>
 <td>
-<b>RefreshOnLogon</b>
+<p>
+Determines if session state should be restored from persistence layer when logging on.
+Useful for creating hot failover sessions.
+</p>
 </td>
 <td>
-Determines if session state should be restored from
-persistence layer when logging on. Useful for creating
-hot failover sessions.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Validation</b>
-</td>
+<tr class='header-band'>
+<th colspan='4'>Validation</th>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>UseDataDictionary</th>
 <td>
-<b>UseDataDictionary</b>
+<p>Tell session whether or not to expect a data dictionary.</p>
+<p>
+<strong>You should always use a DataDictionary if you are using repeating groups.</strong>
+</p>
 </td>
 <td>
-Tell session whether or not to expect a data
-dictionary. You should always use a DataDictionary if you
-are using repeating groups.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>DataDictionary</th>
 <td>
-<b>DataDictionary</b>
+<p>
+XML definition file for validating incoming FIX messages.
+If no DataDictionary is supplied, only basic message validation will be done.
+</p>
+<p>
+This setting should only be used with FIX transport versions older than FIXT.1.1.
+See TransportDataDictionary and AppDataDictionary for FIXT.1.1 settings.
+</p>
 </td>
 <td>
-XML definition file for validating incoming FIX
-messages. If no DataDictionary is supplied, only basic
-message validation will be done
-<br>
-<br>
-This setting should only be used with FIX transport
-versions older than FIXT.1.1. See TransportDataDictionary
-and AppDataDictionary for FIXT.1.1 settings.
-</td>
-<td>
-valid XML data dictionary file, QuickFIX comes with
-the following defaults in the spec directory
-<br>
-<br>
-FIX44.xml
-<br>
-FIX43.xml
-<br>
-FIX42.xml
-<br>
-FIX41.xml
-<br>
-FIX40.xml
+<p>Path of a valid XML data dictionary file.</p>
+<p>QuickFIX comes with the following defaults in the spec directory:</p>
+<ul>
+<li>FIX44.xml</li>
+<li>FIX43.xml</li>
+<li>FIX42.xml</li>
+<li>FIX41.xml</li>
+<li>FIX40.xml</li>
+</ul>
 </td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>TransportDataDictionary</th>
 <td>
-<b>TransportDataDictionary</b>
+<p>
+XML definition file for validating admin (transport) messages.
+This setting is only valid for FIXT.1.1 (or newer) sessions.
+</p>
+<p>
+For older transport versions (FIX.4.0 - FIX.4.4), see DataDictionary.
+</p>
 </td>
 <td>
-XML definition file for validating admin (transport)
-messages. This setting is only valid for FIXT.1.1 (or
-newer) sessions.
-<br>
-<br>
-See DataDictionary for older transport versions (FIX.4.0
-- FIX.4.4) for additional information.
-</td>
-<td>
-valid XML data dictionary file, QuickFIX comes with
-the following defaults in the spec directory
-<br>
-<br>
-FIXT1.1.xml
+<p>Path of a valid XML data dictionary file.</p>
+<p>QuickFIX comes with the following defaults in the spec directory:</p>
+<ul>
+<li>FIXT1.1.xml</li>
+<li>(that's the only one)</li>
+</ul>
 </td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>AppDataDictionary</th>
 <td>
-<b>AppDataDictionary</b>
-</td>
-<td>
-XML definition file for validating application
-messages. This setting is only valid for FIXT.1.1 (or
-newer) sessions.
-<br>
-<br>
-See DataDictionary for older transport versions
-(FIX.4.0 - FIX.4.4) for additional information.
-<br>
-<br>
-This setting supports the possibility of a custom
-application data dictionary for each session. This
-setting would only be used with FIXT 1.1 and new
-transport protocols. This setting can be used as a
-prefix to specify multiple application dictionaries for
+<p>
+XML definition file for validating application messages.
+This setting is only valid for FIXT.1.1 (or newer) sessions.
+</p>
+<p>
+For older transport versions (FIX.4.0 - FIX.4.4), see DataDictionary.
+</p>
+<p>
+This setting can be used as a prefix to specify multiple application dictionaries for
 the FIXT transport. For example:
-<pre class='fragment'>DefaultApplVerID=FIX.4.2&#x000A;# For default application version ID&#x000A;AppDataDictionary=FIX42.xml&#x000A;# For nondefault application version ID&#x000A;# Use BeginString suffix for app version&#x000A;AppDataDictionary.FIX.4.4=FIX44.xml&#x000A;</pre>
+</p>
+<pre>DefaultApplVerID=FIX.4.2
+# For default application version ID
+AppDataDictionary=FIX42.xml
+# For nondefault application version ID
+# Use BeginString suffix for app version
+AppDataDictionary.FIX.4.4=FIX44.xml</pre>
 </td>
 <td>
-valid XML data dictionary file, QuickFIX comes with
-the following defaults in the spec directory
-<br>
-<br>
-FIX50SP2.xml
-<br>
-FIX50SP1.xml
-<br>
-FIX50.xml
-<br>
-FIX44.xml
-<br>
-FIX43.xml
-<br>
-FIX42.xml
-<br>
-FIX41.xml
-<br>
-FIX40.xml
+<p>Path of a valid XML data dictionary file.</p>
+<p>QuickFIX comes with the following defaults in the spec directory:</p>
+<ul>
+<li>FIX50SP2.xml</li>
+<li>FIX50SP1.xml</li>
+<li>FIX50.xml</li>
+<li>FIX44.xml</li>
+<li>FIX43.xml</li>
+<li>FIX42.xml</li>
+<li>FIX41.xml</li>
+<li>FIX40.xml</li>
+</ul>
 </td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ValidateLengthAndChecksum</th>
 <td>
-<b>ValidateLengthAndChecksum</b>
+<p>If set to N, messages with incorrect length or checksum fields will not be rejected.</p>
+<p>
+You can also use this to force acceptance of repeating groups without a data dictionary.
+In this scenario you will not be able to access all repeating groups.
+</p>
 </td>
 <td>
-If set to N, messages with incorrect length or
-checksum fields will not be rejected. You can also use
-this to force acceptance of repeating groups without a
-data dictionary. In this scenario you will not be able to
-access all repeating groups.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ValidateFieldsOutOfOrder</th>
 <td>
-<b>ValidateFieldsOutOfOrder</b>
+<p>
+If set to N, fields that are out of order
+(i.e. body fields in the header, or header fields in the body)
+will not be rejected.
+</p>
+<p>Useful for connecting to systems which do not properly order fields.</p>
 </td>
 <td>
-If set to N, fields that are out of order (i.e. body
-fields in the header, or header fields in the body) will
-not be rejected. Useful for connecting to systems which
-do not properly order fields.
-</td>
-<td>
-Y
-<br>
-N
-</td>
-<td>Y</td>
-</tr>
-<tr align='left' valign='middle'>
-<td>
-<b>ValidateFieldsHaveValues</b>
-</td>
-<td>
-If set to N, fields without values (empty) will not
-be rejected. Useful for connecting to systems which
-improperly send empty tags.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ValidateFieldsHaveValues</th>
 <td>
-<b>ValidateUserDefinedFields</b>
+<p>If set to N, fields without values (empty) will not be rejected.</p>
+<p>Useful for connecting to systems which improperly send empty tags.</p>
 </td>
 <td>
-If set to N, user defined fields will not be rejected
-if they are not defined in the data dictionary, or are
-present in messages they do not belong to.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>ValidateUserDefinedFields</th>
 <td>
-<b>CheckCompID</b>
+<p>
+If set to N, user defined fields will not be rejected if they are not defined in the data dictionary,
+or are present in messages they do not belong to.
+</p>
 </td>
 <td>
-If set to Y, messages must be received from the
-counterparty with the correct SenderCompID and
-TargetCompID. Some systems will send you different
-CompIDs by design, so you must set this to N.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>PreserveMessageFieldsOrder</th>
 <td>
-<b>CheckLatency</b>
+<p>Should the order of fields in the main outgoing message body be preserved or not (as defined in the configuration file).</p>
+<p>If "N", then order is preserved only within groups (per mandated FIX behavior).</p>
 </td>
 <td>
-If set to Y, messages must be received from the
-counterparty within a defined number of seconds (see
-MaxLatency). It is useful to turn this off if a system
-uses localtime for it's timestamps instead of GMT.
+<div>Y</div>
+<div>N</div>
+</td>
+<td>N</td>
+</tr>
+<tr>
+<th>CheckCompID</th>
+<td>
+<p>If set to Y, messages must be received from the counterparty with the correct SenderCompID and TargetCompID.</p>
+<p>Some systems will send you different CompIDs by design, so you must set this to N.</p>
 </td>
 <td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>CheckLatency</th>
 <td>
-<b>MaxLatency</b>
+<p>If set to Y, messages must be received from the counterparty within a defined number of seconds (see MaxLatency).</p>
+<p>It is useful to turn this off if a system uses localtime for its timestamps instead of GMT.</p>
 </td>
 <td>
-If CheckLatency is set to Y, this defines the number
-of seconds latency allowed for a message to be processed.
-Default is 120.
+<div>Y</div>
+<div>N</div>
+</td>
+<td>Y</td>
+</tr>
+<tr>
+<th>MaxLatency</th>
+<td>
+<p>If CheckLatency is set to Y, this defines the number of seconds latency allowed for a message to be processed.</p>
 </td>
 <td>positive integer</td>
 <td>120</td>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Miscellaneous</b>
-</td>
+<tr class='header-band'>
+<th colspan='4'>Miscellaneous</th>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>HttpAcceptPort</th>
 <td>
-<b>HttpAcceptPort</b>
-</td>
-<td>
-Port to listen to HTTP requests. Pointing a browser
-to this port will bring up a control panel. Must be in
-DEFAULT section.
+<p>
+Port to listen to HTTP requests.
+Pointing a browser to this port will bring up a control panel.
+Must be in DEFAULT section.
+</p>
 </td>
 <td>positive integer</td>
 <td></td>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Initiator</b>
-</td>
+<tr class='header-band'>
+<th colspan='4'>Initiator</th>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>ReconnectInterval</b>
-</td>
-<td>
-Time between reconnection attempts in seconds. Only
-used for initiators
-</td>
+<tr>
+<th>ReconnectInterval</th>
+<td>Time between reconnection attempts in seconds. Only used for initiators</td>
 <td>positive integer</td>
 <td>30</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>HeartBtInt</b>
-</td>
-<td>
-Heartbeat interval in seconds. Only used for
-initiators.
-</td>
+<tr>
+<th>HeartBtInt</th>
+<td>Heartbeat interval in seconds. Only used for initiators.</td>
 <td>positive integer</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>LogonTimeout</b>
-</td>
-<td>
-Number of seconds to wait for a logon response before
-disconnecting.
-</td>
+<tr>
+<th>LogonTimeout</th>
+<td>Number of seconds to wait for a logon response before disconnecting.</td>
 <td>positive integer</td>
 <td>10</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>LogoutTimeout</b>
-</td>
-<td>
-Number of seconds to wait for a logout response
-before disconnecting.
-</td>
+<tr>
+<th>LogoutTimeout</th>
+<td>Number of seconds to wait for a logout response before disconnecting.</td>
 <td>positive integer</td>
 <td>2</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>SocketConnectPort</th>
+<td>Socket port for connecting to a session. Only used with a SocketInitiator</td>
+<td>positive integer</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketConnectHost</th>
+<td>Host to connect to. Only used with a SocketInitiator</td>
+<td>valid IP address in the format of x.x.x.x or a domain name</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketConnectPort&lt;n&gt;</th>
 <td>
-<b>SocketConnectPort</b>
-</td>
-<td>
-Socket port for connecting to a session. Only used
-with a SocketInitiator
+<p>
+Alternate socket ports for connecting to a session for failover, where
+<strong>n</strong>
+is a positive integer.
+</p>
+<p>e.g. SocketConnectPort1, SocketConnectPort2... must be consecutive and have a matching SocketConnectHost[n]</p>
 </td>
 <td>positive integer</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>SocketConnectHost&lt;n&gt;</th>
 <td>
-<b>SocketConnectHost</b>
-</td>
-<td>
-Host to connect to. Only used with a
-SocketInitiator
-</td>
-<td>
-valid IP address in the format of x.x.x.x or a domain
-name
-</td>
-<td></td>
-</tr>
-<tr align='left' valign='middle'>
-<td>
-<b>SocketConnectPort&lt;n&gt;</b>
-</td>
-<td>
-Alternate socket ports for connecting to a session
-for failover, where
-<b>n</b>
+<p>
+Alternate socket hosts for connecting to a session for failover, where
+<strong>n</strong>
 is a positive integer.
-(i.e.) SocketConnectPort1, SocketConnectPort2... must be
-consecutive and have a matching SocketConnectHost[n]
+</p>
+<p>(i.e.) SocketConnectHost1, SocketConnectHost2... must be consecutive and have a matching SocketConnectPort[n]</p>
 </td>
-<td>positive integer</td>
+<td>valid IP address in the format of x.x.x.x or a domain name</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>SocketNodelay</th>
+<td>Indicates a socket should be created with TCP_NODELAY. Currently, this must be defined in the [DEFAULT] section.</td>
 <td>
-<b>SocketConnectHost&lt;n&gt;</b>
-</td>
-<td>
-Alternate socket hosts for connecting to a session
-for failover, where
-<b>n</b>
-is a positive integer.
-(i.e.) SocketConnectHost1, SocketConnectHost2... must be
-consecutive and have a matching SocketConnectPort[n]
-</td>
-<td>
-valid IP address in the format of x.x.x.x or a domain
-name
-</td>
-<td></td>
-</tr>
-<tr align='left' valign='middle'>
-<td>
-<b>SocketNodelay</b>
-</td>
-<td>
-Indicates a socket should be created with
-TCP_NODELAY. Currently, this must be defined in the
-[DEFAULT] section.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Acceptor</b>
-</td>
+<tr>
+<th>SocketSendBufferSize</th>
+<td>Indicates the size of SO_SNDBUF. Currently, this must be defined in the [DEFAULT] section.</td>
+<td>positive integer</td>
+<td>0</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>SocketAcceptPort</b>
-</td>
-<td>
-Socket port for listening to incoming connections,
-Only used with a SocketAcceptor
-</td>
-<td>
-positive integer, valid open socket port. Currently,
-this must be defined in the [DEFAULT] section.
-</td>
+<tr>
+<th>SocketReceiveBufferSize</th>
+<td>Indicates the size of SO_RCVBUF. Currently, this must be defined in the [DEFAULT] section.</td>
+<td>positive integer</td>
+<td>0</td>
+</tr>
+<tr class='header-band'>
+<th colspan='4'>Acceptor</th>
+</tr>
+<tr>
+<th>SocketAcceptPort</th>
+<td>Socket port for listening to incoming connections.  Only used with a SocketAcceptor.</td>
+<td>positive integer, valid open socket port. Currently, this must be defined in the [DEFAULT] section.</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>SocketReuseAddress</th>
+<td>Indicates a socket should be created with SO_REUSADDR.  Only used with a SocketAcceptor.</td>
 <td>
-<b>SocketReuseAddress</b>
-</td>
-<td>
-Indicates a socket should be created with
-SO_REUSADDR, Only used with a SocketAcceptor
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>Y</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>SocketNodelay</th>
+<td>Indicates a socket should be created with TCP_NODELAY. Currently, this must be defined in the [DEFAULT] section.</td>
 <td>
-<b>SocketNodelay</b>
-</td>
-<td>
-Indicates a socket should be created with
-TCP_NODELAY. Currently, this must be defined in the
-[DEFAULT] section.
-</td>
-<td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Storage</b>
-</td>
+<tr class='header-band'>
+<th colspan='4'>Storage</th>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>PersistMessages</th>
 <td>
-<b>PersistMessages</b>
+<p>
+If set to N, no messages will be persisted.
+This will force QuickFIX to always send GapFills instead of resending messages.
+Use this if you know you never want to resend a message.
+Useful for market data streams.
+</p>
 </td>
 <td>
-If set to N, no messages will be persisted. This will
-force QuickFIX to always send GapFills instead of
-resending messages. Use this if you know you never want
-to resend a message. Useful for market data streams.
-</td>
-<td>
-Y
-<br>
-Y
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>FILE</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>FileStorePath</b>
-</td>
-<td>
-Directory to store sequence number and message
-files.
-</td>
-<td>
-valid directory for storing files, must have write
-access
-</td>
+<tr>
+<th>FileStorePath</th>
+<td>Directory to store sequence number and message files.</td>
+<td>valid directory for storing files, must have write access</td>
 <td></td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>MYSQL</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLStoreDatabase</b>
-</td>
-<td>
-Name of MySQL database to access for storing messages
-and session state.
-</td>
-<td>
-valid database for storing files, must have write
-access and correct DB shema
-</td>
+<tr>
+<th>MySQLStoreDatabase</th>
+<td>Name of MySQL database to access for storing messages and session state.</td>
+<td>valid database for storing files, must have write access and correct DB shema</td>
 <td>quickfix</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLStoreUser</b>
-</td>
+<tr>
+<th>MySQLStoreUser</th>
 <td>User name logging in to MySQL database.</td>
-<td>
-valid user with read/write access to appropriate
-tables in database
-</td>
+<td>valid user with read/write access to appropriate tables in database</td>
 <td>root</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLStorePassword</b>
-</td>
+<tr>
+<th>MySQLStorePassword</th>
 <td>Users password.</td>
 <td>correct MySQL password for user</td>
 <td>empty password</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLStoreHost</b>
-</td>
+<tr>
+<th>MySQLStoreHost</th>
 <td>Address of MySQL database.</td>
-<td>
-valid IP address in the format of x.x.x.x or a domain
-name
-</td>
+<td>valid IP address in the format of x.x.x.x or a domain name</td>
 <td>localhost</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLStorePort</b>
-</td>
+<tr>
+<th>MySQLStorePort</th>
 <td>Port of MySQL database.</td>
 <td>positive integer</td>
 <td>standard MySQL port</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>MySQLStoreUseConnectionPool</th>
 <td>
-<b>MySQLStoreUseConnectionPool</b>
-</td>
-<td>
-Use database connection pools. When possible,
-sessions will share a single database connection.
+<p>
+Use database connection pools.
+When possible, sessions will share a single database connection.
 Otherwise each session gets its own connection.
+</p>
 </td>
 <td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>POSTGRESQL</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLStoreDatabase</b>
-</td>
-<td>
-Name of PostgreSQL database to access for storing
-messages and session state.
-</td>
-<td>
-valid database for storing files, must have write
-access and correct DB shema
-</td>
+<tr>
+<th>PostgreSQLStoreDatabase</th>
+<td>Name of PostgreSQL database to access for storing messages and session state.</td>
+<td>valid database for storing files, must have write access and correct DB shema</td>
 <td>quickfix</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLStoreUser</b>
-</td>
+<tr>
+<th>PostgreSQLStoreUser</th>
 <td>User name logging in to PostgreSQL database.</td>
-<td>
-valid user with read/write access to appropriate
-tables in database
-</td>
+<td>valid user with read/write access to appropriate tables in database</td>
 <td>postgres</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLStorePassword</b>
-</td>
+<tr>
+<th>PostgreSQLStorePassword</th>
 <td>Users password.</td>
 <td>correct PostgreSQL password for user</td>
 <td>empty password</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLStoreHost</b>
-</td>
+<tr>
+<th>PostgreSQLStoreHost</th>
 <td>Address of MySQL database.</td>
-<td>
-valid IP address in the format of x.x.x.x or a domain
-name
-</td>
+<td>valid IP address in the format of x.x.x.x or a domain name</td>
 <td>localhost</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLStorePort</b>
-</td>
+<tr>
+<th>PostgreSQLStorePort</th>
 <td>Port of PostgreSQL database.</td>
 <td>positive integer</td>
 <td>standard PostgreSQL port</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>PostgreSQLStoreUseConnectionPool</th>
 <td>
-<b>PostgreSQLStoreUseConnectionPool</b>
-</td>
-<td>
+<p>
 Use database connection pools. When possible,
 sessions will share a single database connection.
 Otherwise each session gets its own connection.
+</p>
 </td>
 <td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>ODBC</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcStoreUser</b>
-</td>
+<tr>
+<th>OdbcStoreUser</th>
 <td>User name logging in to ODBC database.</td>
 <td>
-valid user with read/write access to appropriate
-tables in database. Ignored if UID is in the
-OdbcStoreConnectionString.
+<p>
+Valid user with read/write access to appropriate tables in database.
+Ignored if UID is in the OdbcStoreConnectionString.
+</p>
 </td>
 <td>sa</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcStorePassword</b>
-</td>
+<tr>
+<th>OdbcStorePassword</th>
 <td>Users password.</td>
-<td>
-correct ODBC password for user. Ignored if PWD is in
-the OdbcStoreConnectionString.
-</td>
+<td>correct ODBC password for user. Ignored if PWD is in the OdbcStoreConnectionString.</td>
 <td>empty password</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcStoreConnectionString</b>
-</td>
+<tr>
+<th>OdbcStoreConnectionString</th>
 <td>ODBC connection string for database</td>
 <td>Valid ODBC connection string</td>
 <td>
-DATABASE=quickfix;DRIVER={SQL
-Server};SERVER=(local);
+DATABASE=quickfix;DRIVER={SQL Server};SERVER=(local);
 </td>
 </tr>
-<tr align='center' valign='middle'>
-<td bgcolor='#DDDDDD' colspan='4'>
-<b>Logging</b>
-</td>
+<tr class='header-band'>
+<th colspan='4'>Logging</th>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>FILE</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>FileLogPath</b>
-</td>
+<tr>
+<th>FileLogPath</th>
 <td>Directory to store logs.</td>
-<td>
-valid directory for storing files, must have write
-access
-</td>
+<td>valid directory for storing files, must have write access</td>
 <td></td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>FileLogBackupPath</b>
-</td>
+<tr>
+<th>FileLogBackupPath</th>
 <td>Directory to store backup logs.</td>
-<td>
-valid directory for storing backup files, must have
-write access
-</td>
+<td>valid directory for storing backup files, must have write access</td>
 <td></td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
+<td colspan='4'>SCREEN</td>
+</tr>
+<tr>
+<th>ScreenLogShowIncoming</th>
+<td>Print incoming messages to standard out.</td>
+<td>
+<div>Y</div>
+<div>N</div>
+</td>
+<td>Y</td>
+</tr>
+<tr>
+<th>ScreenLogShowOutgoing</th>
+<td>Print outgoing messages to standard out.</td>
+<td>
+<div>Y</div>
+<div>N</div>
+</td>
+<td>Y</td>
+</tr>
+<tr>
+<th>ScreenLogShowEvents</th>
+<td>Print events to standard out.</td>
+<td>
+<div>Y</div>
+<div>N</div>
+</td>
+<td>Y</td>
+</tr>
+<tr class='sub-band'>
 <td colspan='4'>MYSQL</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogDatabase</b>
-</td>
+<tr>
+<th>MySQLLogDatabase</th>
 <td>Name of MySQL database to access for logging.</td>
-<td>
-valid database for storing files, must have write
-access and correct DB shema
-</td>
+<td>valid database for storing files, must have write access and correct DB shema</td>
 <td>quickfix</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogUser</b>
-</td>
+<tr>
+<th>MySQLLogUser</th>
 <td>User name logging in to MySQL database.</td>
-<td>
-valid user with read/write access to appropriate
-tables in database
-</td>
+<td>valid user with read/write access to appropriate tables in database</td>
 <td>root</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogPassword</b>
-</td>
-<td>Users password.</td>
+<tr>
+<th>MySQLLogPassword</th>
+<td>User's password.</td>
 <td>correct MySQL password for user</td>
 <td>empty password</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogHost</b>
-</td>
+<tr>
+<th>MySQLLogHost</th>
 <td>Address of MySQL database.</td>
-<td>
-valid IP address in the format of x.x.x.x or a domain
-name
-</td>
+<td>valid IP address in the format of x.x.x.x or a domain name</td>
 <td>localhost</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogPort</b>
-</td>
+<tr>
+<th>MySQLLogPort</th>
 <td>Port of MySQL database.</td>
 <td>positive integer</td>
 <td>standard MySQL port</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>MySQLLogUseConnectionPool</th>
 <td>
-<b>MySQLLogUseConnectionPool</b>
-</td>
-<td>
+<p>
 Use database connection pools. When possible,
 sessions will share a single database connection.
 Otherwise each session gets its own connection.
+</p>
 </td>
 <td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogIncomingTable</b>
-</td>
-<td>
-Name of table where incoming messages will be
-logged.
-</td>
+<tr>
+<th>MySQLLogIncomingTable</th>
+<td>Name of table where incoming messages will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>messages_log</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogOutgoingTable</b>
-</td>
-<td>
-Name of table where outgoing messages will be
-logged.
-</td>
+<tr>
+<th>MySQLLogOutgoingTable</th>
+<td>Name of table where outgoing messages will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>messages_log</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>MySQLLogEventTable</b>
-</td>
+<tr>
+<th>MySQLLogEventTable</th>
 <td>Name of table where events will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>event_log</td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>POSTGRESQL</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLLogDatabase</b>
-</td>
-<td>
-Name of PostgreSQL database to access for
-logging.
-</td>
-<td>
-valid database for storing files, must have write
-access and correct DB shema
-</td>
+<tr>
+<th>PostgreSQLLogDatabase</th>
+<td>Name of PostgreSQL database to access for logging.</td>
+<td>valid database for storing files, must have write access and correct DB shema</td>
 <td>quickfix</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLLogUser</b>
-</td>
+<tr>
+<th>PostgreSQLLogUser</th>
 <td>User name logging in to PostgreSQL database.</td>
-<td>
-valid user with read/write access to appropriate
-tables in database
-</td>
+<td>valid user with read/write access to appropriate tables in database</td>
 <td>postgres</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLLogPassword</b>
-</td>
+<tr>
+<th>PostgreSQLLogPassword</th>
 <td>Users password.</td>
 <td>correct PostgreSQL password for user</td>
 <td>empty password</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLLogHost</b>
-</td>
+<tr>
+<th>PostgreSQLLogHost</th>
 <td>Address of PostgreSQL database.</td>
-<td>
-valid IP address in the format of x.x.x.x or a domain
-name
-</td>
+<td>valid IP address in the format of x.x.x.x or a domain name</td>
 <td>localhost</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgreSQLLogPort</b>
-</td>
+<tr>
+<th>PostgreSQLLogPort</th>
 <td>Port of PostgreSQL database.</td>
 <td>positive integer</td>
 <td>standard PostgreSQL port</td>
 </tr>
-<tr align='left' valign='middle'>
+<tr>
+<th>PostgreSQLLogUseConnectionPool</th>
 <td>
-<b>PostgreSQLLogUseConnectionPool</b>
-</td>
-<td>
+<p>
 Use database connection pools. When possible,
 sessions will share a single database connection.
 Otherwise each session gets its own connection.
+</p>
 </td>
 <td>
-Y
-<br>
-N
+<div>Y</div>
+<div>N</div>
 </td>
 <td>N</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgresSQLLogIncomingTable</b>
-</td>
-<td>
-Name of table where incoming messages will be
-logged.
-</td>
+<tr>
+<th>PostgresSQLLogIncomingTable</th>
+<td>Name of table where incoming messages will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>messages_log</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgresSQLLogOutgoingTable</b>
-</td>
-<td>
-Name of table where outgoing messages will be
-logged.
-</td>
+<tr>
+<th>PostgresSQLLogOutgoingTable</th>
+<td>Name of table where outgoing messages will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>messages_log</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>PostgresSQLLogEventTable</b>
-</td>
+<tr>
+<th>PostgresSQLLogEventTable</th>
 <td>Name of table where events will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>event_log</td>
 </tr>
-<tr align='center' valign='middle'>
+<tr class='sub-band'>
 <td colspan='4'>ODBC</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcLogUser</b>
-</td>
+<tr>
+<th>OdbcLogUser</th>
 <td>User name logging in to ODBC database.</td>
-<td>
-valid user with read/write access to appropriate
-tables in database
-</td>
+<td>valid user with read/write access to appropriate tables in database</td>
 <td>sa</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcLogPassword</b>
-</td>
+<tr>
+<th>OdbcLogPassword</th>
 <td>Users password.</td>
-<td>
-correct ODBC password for user. Ignored if UID is in
-the OdbcLogConnectionString.
-</td>
+<td>correct ODBC password for user. Ignored if UID is in the OdbcLogConnectionString.</td>
 <td>empty password</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcLogConnectionString</b>
-</td>
+<tr>
+<th>OdbcLogConnectionString</th>
 <td>ODBC connection string for database</td>
-<td>
-Valid ODBC connection string. Ignored if PWD is in
-the OdbcStoreConnectionString.
-</td>
-<td>
-DATABASE=quickfix;DRIVER={SQL
-Server};SERVER=(local);
-</td>
+<td>Valid ODBC connection string. Ignored if PWD is in the OdbcStoreConnectionString.</td>
+<td>DATABASE=quickfix;DRIVER={SQL Server};SERVER=(local);</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcLogIncomingTable</b>
-</td>
-<td>
-Name of table where incoming messages will be
-logged.
-</td>
+<tr>
+<th>OdbcLogIncomingTable</th>
+<td>Name of table where incoming messages will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>messages_log</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcLogOutgoingTable</b>
-</td>
-<td>
-Name of table where outgoing messages will be
-logged.
-</td>
+<tr>
+<th>OdbcLogOutgoingTable</th>
+<td>Name of table where outgoing messages will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>messages_log</td>
 </tr>
-<tr align='left' valign='middle'>
-<td>
-<b>OdbcLogEventTable</b>
-</td>
+<tr>
+<th>OdbcLogEventTable</th>
 <td>Name of table where events will be logged.</td>
 <td>Valid table with correct schema.</td>
 <td>event_log</td>
 </tr>
+<tr class='header-band'>
+<th colspan='4'>SSL</th>
+</tr>
+<tr class='sub-band'>
+<td colspan='4'>
+<div style='margin: 10px 0;'>SSL settings must be defined in the DEFAULT section.</div>
+</td>
+</tr>
+<tr>
+<th>SSLProtocol</th>
+<td>
+<p>
+This directive can be used to control the SSL protocol flavors the application
+should use when establishing its environment.
+</p>
+</td>
+<td>
+<p>
+<strong>(values are case-insensitive)</strong>
+</p>
+<p>
+<div class='bold'>
+<code>SSLv2</code>
+</div>
+<div>
+Secure Sockets Layer (SSL) protocol, version 2.0.
+It is the original SSL protocol as designed by Netscape Corporation.
+</div>
+</p>
+<p>
+<div class='bold'>
+<code>SSLv3</code>
+</div>
+<div>
+Secure Sockets Layer (SSL) protocol, version 3.0.
+It is the successor to SSLv2 and the currently (as of February 1999)
+de-facto standardized SSL protocol from Netscape Corporation.
+It's supported by almost all popular browsers.
+</div>
+</p>
+<p>
+<div class='bold'>
+<code>TLSv1</code>
+</div>
+<div>Transport Layer Security (TLS) protocol, version 1.0.</div>
+</p>
+<p>
+<div class='bold'>
+<code>TLSv1_1</code>
+</div>
+<div>Transport Layer Security (TLS) protocol, version 1.1.</div>
+</p>
+<p>
+<div class='bold'>
+<code>TLSv1_2</code>
+</div>
+<div>Transport Layer Security (TLS) protocol, version 1.2.</div>
+</p>
+<p>
+<div class='bold'>
+<code>all</code>
+</div>
+<div>
+This is a shortcut for
+<br>
+<code>+SSLv2 +SSLv3 +TLSv1 +TLSv1_1 +TLSv1_2</code>
+and a convenient way for enabling all protocols
+except one when used in combination with the minus
+sign on a protocol, e.g.
+<br>
+<code>all -SSLv2</code>
+</div>
+</p>
+</td>
+<td>
+<code>all -SSLv2</code>
+</td>
+</tr>
+<tr>
+<th>SSLCipherSuite</th>
+<td>
+<p>
+This complex directive uses a colon-separated cipher-spec string consisting
+of OpenSSL cipher specifications to configure the Cipher Suite the client
+is permitted to negotiate in the SSL handshake phase.
+</p>
+<p>Notice that this directive can be used both in per-server and per-directory context.</p>
+<p>In per-server context it applies to the standard SSL handshake when a connection is established.</p>
+<p>
+In per-directory context it forces a SSL renegotation with the reconfigured Cipher Suite
+after the HTTP request was read but before the HTTP response is sent.
+</p>
+</td>
+<td>
+<p>An SSL cipher specification in cipher-spec is composed of 4 major attributes plus a few extra minor ones.</p>
+<p>
+<div class='bold'>Key Exchange Algorithm:</div>
+RSA or Diffie-Hellman variants.
+</p>
+<p>
+<div class='bold'>Authentication Algorithm:</div>
+RSA, Diffie-Hellman, DSS or none.
+</p>
+<p>
+<div class='bold'>Cipher/Encryption Algorithm:</div>
+DES, Triple-DES, RC4, RC2, IDEA or none.
+</p>
+<p>
+<div class='bold'>MAC Digest Algorithm:</div>
+MD5, SHA or SHA1.
+</p>
+<p>For more details refer to mod_ssl documentation.</p>
+<p>
+<div class='bold'>Example:</div>
+<code>RC4+RSA:+HIGH:</code>
+</p>
+</td>
+<td>
+<code>HIGH:!RC4</code>
+</td>
+</tr>
+<tr>
+<th>CertificationAuthoritiesFile</th>
+<td>
+<p>Sets the all-in-one file where you can assemble the Certificates of Certification Authorities (CA) whose clients you deal with.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>CertificationAuthoritiesDirectory</th>
+<td>
+<p>
+Sets the directory where you keep the Certificates of Certification Authorities (CAs) whose clients you deal with.
+</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class='sub-band'>
+<td colspan='4'>Acceptor</td>
+</tr>
+<tr>
+<th>ServerCertificateFile</th>
+<td>
+<p>This directive points to the PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>ServerCertificateKeyFile</th>
+<td>
+<p>
+The PEM-encoded Private Key file.
+</p>
+<p>
+If the Private Key is not combined with the Certificate in the server certificate file,
+use this additional directive to point to the file with the stand-alone Private Key.
+</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>CertificateVerifyLevel</th>
+<td>
+<p>The Certificate verification level.</p>
+<p>It applies to the authentication process used in the standard SSL handshake when a connection is established.</p>
+</td>
+<td>
+<div>
+0
+<em>(do not verify)</em>
+</div>
+<div>
+1
+<em>(verify)</em>
+</div>
+</td>
+<td></td>
+</tr>
+<tr>
+<th>CertificateRevocationListFile</th>
+<td>
+<p>The all-in-one file where you can assemble the Certificate Revocation Lists (CRL) of Certification Authorities (CA) whose clients you deal with.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>CertificateRevocationListDirectory</th>
+<td>
+<p>The directory where you keep the Certificate Revocation Lists (CRL) of Certification Authorities (CAs) whose clients you deal with.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class='sub-band'>
+<td colspan='4'>Initiator</td>
+</tr>
+<tr>
+<th>ClientCertificateFile</th>
+<td>
+<p>The PEM-encoded Certificate file and optionally also to the corresponding RSA or DSA Private Key file for it (contained in the same file).</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>ClientCertificateKeyFile</th>
+<td>
+<p>The PEM-encoded Private Key file.</p>
+<p>
+If the Private Key is not combined with the Certificate in the server certificate file,
+use this additional directive to point to the file with the stand-alone Private Key.
+</p>
+</td>
+<td></td>
+<td></td>
+</tr>
 </table>
+<div></div>
 
 </div>
 </div>

@@ -1,0 +1,1433 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/n Docs: Configuration - QuickFIX Engine</title>
+<link href="/quickfix-site/stylesheets/reset.css" rel="stylesheet" />
+<link href="/quickfix-site/stylesheets/site.css" rel="stylesheet" />
+<script src="/quickfix-site/javascripts/main.js"></script>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/quickfix-site/" class="custom-logo-link"><img src="/quickfix-site/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>n</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>n</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/quickfix-site/n/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/quickfix-site/n/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/quickfix-site/n/download">Download</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/quickfix-site/n/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/quickfix-site/c/">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/n/" class="active">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/n</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+<a href="/quickfix-site/n/documentation/creating-an-application.html">Creating An Application</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/sending-messages.html">Sending Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/receiving-messages.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/repeating-groups.html">Repeating Groups</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/configuration.html" class="active">Configuration</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/example-apps.html">Example Apps</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/custom-fields-groups-messages.html">Custom Fields, Groups, and Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/httpserver-tool.html">HttpServer Tool</a>
+</li>
+</ul>
+
+</div>
+
+<style>
+  /* On this page, the regular h4 needs to stand out just a little more. */
+  h4 {
+    font-size: 28px !important;
+  }
+</style>
+<div class='content'>
+<h2>Configuring QuickFIX/n</h2>
+<p>
+An acceptor or initiator can maintain as many FIX sessions as you would like.
+A FIX session is defined in QuickFix/n as a unique combination of a
+<strong>BeginString</strong>
+(the FIX version number), a
+<strong>SenderCompID</strong>
+(your ID), and a
+<strong>TargetCompID</strong>
+(the ID of your counterparty). A
+<strong>SessionQualifier</strong>
+can also be used to disambiguate otherwise identical sessions.
+</p>
+<p>
+Each session can have several settings associated with them.
+Some of these settings may not be known at compile time and are
+therefore passed via a class called <code>SessionSettings</code>,
+which behaves as a data dictionary that can be set and queried.
+</p>
+<p>
+The
+<code>SessionSettings</code>
+class has the ability to parse settings out of any <code>System.IO.TextReader</code>.
+You can also simply pass it a filename.
+If you decide to write your own components (e.g. storage for a particular database)
+you may also use this to store settings.
+</p>
+<p>
+A settings file is set up with two types of heading: [DEFAULT] and [SESSION].
+[SESSION] tells QuickFIX/n that a new Session is being defined.
+[DEFAULT] is a section to define settings which will be associated with sessions
+that don't explicitly define them.
+QuickFIX/n itself will not define default values for all required settings.
+If you do not provide a setting that QuickFIX/n needs,
+it will throw a
+<code>ConfigError</code>
+telling you what setting is missing or improperly formatted.
+</p>
+<p>
+Below are the settings that can be associated with a session based on the default
+functionality provided with QuickFIX/n, followed by an example.
+</p>
+<h3>QuickFIX/n Settings</h3>
+<strong>Configuration Categories</strong>
+<ul>
+<li>
+<a href="#session">Session</a>
+</li>
+<li>
+<a href="#validation">Validation</a>
+</li>
+<li>
+<a href="#initiator">Initiator</a>
+</li>
+<li>
+<a href="#acceptor">Acceptor</a>
+</li>
+<li>
+<a href="#socket-configuration">Socket Configuration</a>
+</li>
+<li>
+<a href="#storage">Storage</a>
+</li>
+<li>
+<a href="#file-storage">File Storage</a>
+</li>
+<li>
+<a href="#logging">Logging</a>
+</li>
+<li>
+<a href="#ssl">SSL</a>
+</li>
+</ul>
+<strong>Sample Config Files</strong>
+<ul>
+<li>
+<a href="#sample-initiator-config-file">Sample Initiator Config File</a>
+</li>
+<li>
+<a href="#sample-acceptor-config-file">Sample Acceptor Config File</a>
+</li>
+</ul>
+<h4 id='session'>Session</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>BeginString</th>
+<td class='description'>
+Version of FIX this session uses
+</td>
+<td class='valid'>
+<div>FIXT.1.1</div>
+<div>FIX.4.4</div>
+<div>FIX.4.3</div>
+<div>FIX.4.2</div>
+<div>FIX.4.1</div>
+<div>FIX.4.0</div>
+</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>SenderCompID</th>
+<td class='description'>Your ID as associated with this FIX session</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>SenderSubID</th>
+<td class='description'>(Optional) Your subID as associated with this FIX session</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>SenderLocationID</th>
+<td class='description'>(Optional) Your locationID as associated with this FIX session</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>TargetCompID</th>
+<td class='description'>Counterparty's ID as associated with this FIX session</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>TargetSubID</th>
+<td class='description'>(Optional) Counterparty's subID as associated with this FIX session</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>TargetLocationID</th>
+<td class='description'>(Optional) Counterparty's locationID as associated with this FIX session</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>SessionQualifier</th>
+<td class='description'>Additional qualifier to disambiguate otherwise identical sessions</td>
+<td class='valid'>case-sensitive alpha-numeric string</td>
+<td class='default'></td>
+</tr>
+<tr>
+<th>DefaultApplVerID</th>
+<td class='description'>
+Required only for FIXT 1.1 (and newer).
+Ignored for earlier transport versions.
+Specifies the default application version ID for the session.
+This can be the ApplVerID enum (see the ApplVerID field) or the BeginString for the default version.
+</td>
+<td class='valid'>
+<div>FIX.5.0SP2</div>
+<div>FIX.5.0SP1</div>
+<div>FIX.5.0</div>
+<div>FIX.4.4</div>
+<div>FIX.4.3</div>
+<div>FIX.4.2</div>
+<div>FIX.4.1</div>
+<div>FIX.4.0</div>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>ConnectionType</th>
+<td class='description'>Defines if session will act as an acceptor or initiator</td>
+<td class='valid'>
+<div>initiator</div>
+<div>acceptor</div>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>StartTime</th>
+<td class='description'>Time of day that this FIX session becomes activated</td>
+<td class='valid'>Time in the format of HH:MM:SS.  Uses "TimeZone" if specified, else UTC</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>EndTime</th>
+<td class='description'>Time of day that this FIX session becomes deactivated</td>
+<td class='valid'>Time in the format of HH:MM:SS.  Uses "TimeZone" if specified, else UTC</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>StartDay</th>
+<td class='description'>For week long sessions, the starting day of week of the session.  Use in combination with StartTime.</td>
+<td class='valid'>
+Day of week in English using any abbreviation (ie mo, mon, mond, monda, monday are valid)
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>EndDay</th>
+<td class='description'>For week long sessions, the ending day of week for the session.  Use in combination with EndTime.</td>
+<td class='valid'>
+Day of week in English using any abbreviation (ie mo, mon, mond, monda, monday are valid)
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>Weekdays</th>
+<td class='description'>
+<p>For daily sessions that are active on specific days of the week.</p>
+<p>Use in combination with StartTime and EndTime.</p>
+<p>Incompatible with StartDay and EndDay.</p>
+<p>The session starts at StartTime on each day indicated.</p>
+</td>
+<td class='valid'>
+<p>Comma-delimited list of days of the week (in English).</p>
+<p>(Only the first two letters of each day are needed, e.g. "Tu,We,Th" and "Tues,Wed,Thurs" both work)</p>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>NonStopSession</th>
+<td class='description'>
+<p>The session runs forever without interruption.</p>
+<p>Incompatible with StartDay/EndDay and StartTime/EndTime</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>
+MillisecondsInTimestamp
+<p>
+<span class='highlight bold'>DEPRECATED</span>
+</p>
+<p>
+<em class='highlight'>
+Use
+<span class='bold'>TimestampPrecision</span>
+instead
+</em>
+</p>
+<p>
+<em class='highlight'>(This will be removed in v1.15.)</em>
+</p>
+</th>
+<td class='description'>Determines if milliseconds should be added to timestamps. Only available for FIX.4.2 and greater.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>TimestampPrecision</th>
+<td class='description'>
+<p>How much precision should go into timestamps.</p>
+<p>
+<strong>Note:</strong>
+C# precision is limited to ticks, which are 100ns, thus nanosecond timestamps will always be rounded down
+</p>
+</td>
+<td class='valid'>
+<div>Seconds</div>
+<div>Milliseconds</div>
+<div>Microseconds</div>
+<div>Nanoseconds</div>
+</td>
+<td class='default'>Milliseconds</td>
+</tr>
+<tr>
+<th>SendRedundantResendRequests</th>
+<td class='description'>
+If set to Y, QuickFIX will send all necessary resend requests, even if they appear redundant.
+Some systems will not certify the engine unless it does this.
+When set to N, QuickFIX will attempt to minimize resend requests.
+This is particularly useful on high volume systems.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>ResetOnLogon</th>
+<td class='description'>Determines if sequence numbers should be reset when receiving a logon request.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>ResetOnLogout</th>
+<td class='description'>Determines if sequence numbers should be reset to 1 after a normal logout termination.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>ResetOnDisconnect</th>
+<td class='description'>Determines if sequence numbers should be reset to 1 after an abnormal termination</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>RefreshOnLogon</th>
+<td class='description'>
+Determines if session state should be restored from persistence layer at logon.
+Useful for creating hot failover sessions.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>EnableLastMsgSeqNumProcessed</th>
+<td class='description'>Add the last message sequence number processed in the header (optional tag 369).</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>MaxMessagesInResendRequest</th>
+<td class='description'>Sets the maximum number of messages to retransmit in a single resend request.</td>
+<td class='valid'>
+Any integer greater than 0 is valid. Use 0 for infinity (default).
+</td>
+<td class='default'>0</td>
+</tr>
+<tr>
+<th>SendLogoutBeforeDisconnectFromTimeout</th>
+<td class='description'>Specifies whether a logout message should be sent before a connection is disconnected due to a timeout.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>IgnorePossDupResendRequests</th>
+<td class='description'>Specifies whether to ignore a resend request when PossDupFlag (tag 43) is set to true</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>UseLocalTime</th>
+<td class='description'>Specifies whether to use local machine time for session schedule (StartTime and EndTime).</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>TimeZone</th>
+<td class='description'>
+<p>
+Specifies time zone ID used for session schedule.
+Cannot be used with UseLocalTime.
+Supplied ID will be passed to
+<a href="http://msdn.microsoft.com/en-us/library/system.timezoneinfo.findsystemtimezonebyid.aspx">TimeZoneInfo.FindSystemTimeZoneById</a>.
+</p>
+<p>
+(See
+<a href="http://stackoverflow.com/questions/7908343/list-of-timezone-ids-for-use-with-findtimezonebyid-in-c">here</a>
+for how to get a list of valid IDs on your system.)
+</p>
+</td>
+<td class='valid'>Any time zone ID supported on target system.</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>RequiresOrigSendingTime</th>
+<td class='description'>If N, do not reject SequenceReset/PossDup messages that lack OrigSendingTime</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>Encoding</th>
+<td class='description'>
+<p>
+Specify an alternate character encoding,
+if your counterparty is using an encoding other than the FIX-mandated iso-8859-1.
+</p>
+<p>
+<strong>Note:</strong>
+This is a global setting.  This setting will apply to ALL sessions.
+</p>
+</td>
+<td class='valid'>
+An value that is a valid parameter to `System.Text.Encoding.GetEncoding()` on your platform.
+For instance: iso-8859-1, windows-1251, utf-8
+</td>
+<td class='default'>iso-8859-1</td>
+</tr>
+</table>
+<h4 id='validation'>Validation</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+UseDataDictionary
+</th>
+<td class='description'>
+<p>Tells session whether or not to expect a data dictionary.</p>
+<p>
+<em>
+<strong>You should always use a DataDictionary if you are using repeating groups.</strong>
+</em>
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+DataDictionary
+</th>
+<td class='description'>
+<p>
+XML definition file for validating incoming FIX messages.
+If no DataDictionary is supplied, only basic message validation will be done.
+</p>
+<p>
+This setting should only be used with FIX transport versions older than FIXT.1.1 (i.e. FIX4x).
+See TransportDataDictionary and AppDataDictionary for FIXT.1.1 (i.e. FIX5+) settings.
+</p>
+</td>
+<td class='valid'>
+<p>Valid XML data dictionary file.  QuickFIX/N comes with the following defaults in the spec/fix directory:</p>
+<ul>
+<li>FIX44.xml</li>
+<li>FIX43.xml</li>
+<li>FIX42.xml</li>
+<li>FIX41.xml</li>
+<li>FIX40.xml</li>
+</ul>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+TransportDataDictionary
+</th>
+<td class='description'>
+<p>
+XML definition file for validating admin (transport) messages.
+This setting is only valid for FIXT.1.1 (usually FIX5+) sessions.
+</p>
+<p>
+See DataDictionary for older transport versions (FIX.4.0-FIX.4.4) for additional information.
+</p>
+</td>
+<td class='valid'>
+<p>Valid XML data dictionary file. QuickFIX/N comes with the following defaults in the spec/fix directory:</p>
+<ul>
+<li>FIXT1.1.xml</li>
+<li>(that's the only one)</li>
+</ul>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+AppDataDictionary
+</th>
+<td class='description'>
+<p>
+XML definition file for validating application messages.
+This setting is only valid for FIXT.1.1 (usually FIX5+) sessions.
+</p>
+<p>
+Not used for older transport versions.
+For FIX4x versions, see the DataDictionary setting.
+</p>
+<p>
+This setting supports the possibility of a custom application data dictionary for each session.
+This setting can be used as a prefix to specify multiple application dictionaries for the FIXT transport.
+For example:
+</p>
+<pre>DefaultApplVerID=FIX.4.2
+# For default application version ID
+AppDataDictionary=FIX42.xml
+# For nondefault application version ID
+# Use BeginString suffix for app version
+AppDataDictionary.FIX.4.4=FIX44.xml</pre>
+</td>
+<td class='valid'>
+<p>Valid XML data dictionary file, QuickFIX/N comes with the following defaults in the spec/fix directory</p>
+<ul>
+<li>FIX50SP2.xml</li>
+<li>FIX50SP1.xml</li>
+<li>FIX50.xml</li>
+<li>FIX44.xml</li>
+<li>FIX43.xml</li>
+<li>FIX42.xml</li>
+<li>FIX41.xml</li>
+<li>FIX40.xml</li>
+</ul>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+ValidateLengthAndChecksum
+</th>
+<td class='description'>If set to N, messages with incorrect length or checksum fields will not be rejected.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+ValidateFieldsOutOfOrder
+</th>
+<td class='description'>
+If set to N, fields that are out of order (ie, body fields in the header,
+or header fields in the body) will not be rejected.
+Useful for connecting to systems which do not properly order fields.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+ValidateFieldsHaveValues
+</th>
+<td class='description'>
+<p>
+If set to N, fields without values (e.g. "<code>|44=|</code>", i.e. nothing after the "=")
+will not be rejected. Useful for connecting to systems that improperly send empty tags.
+</p>
+<p>
+<strong>Warning: The QF/n engine will not try to convert empty strings to non-string types.</strong>
+</p>
+<p>
+<code>msg.Price.Value</code>
+will throw an
+<code>IncorrectDataFormat</code>
+exception, because the engine will not convert an empty string to float (or DateTime, or int, etc.).
+</p>
+<p>
+You can use
+<code>msg.GetString(44).Length</code>
+to get the field as a string and query its length.
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+ValidateUserDefinedFields
+</th>
+<td class='description'>
+If set to N, user-defined fields will not be rejected if they are not defined in the data dictionary,
+or are not present in messages they do not belong to.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+AllowUnknownMsgFields
+</th>
+<td class='description'>
+<p>
+If set to Y, non user-defined fields (field with tag &lt; 5000) will not be rejected if
+they are not defined in the data dictionary, or are present in messages they do not belong to.
+</p>
+<p>
+(Only applies to fields outside repeating groups; fields in groups must still obey the
+configured data dictionary or be rejected.)
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>
+AllowUnknownEnumValues
+</th>
+<td class='description'>
+<p>
+If set to Y, values of enum fields will not be validated against the list of enum values.
+Unrecognized values will be permitted and not cause a reject.
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>
+CheckLatency
+</th>
+<td class='description'>
+If Y, messages must be received from the counterparty within a defined number of seconds (see MaxLatency).
+It is useful to turn this off if a system uses localtime for its timestamps instead of GMT.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+MaxLatency
+</th>
+<td class='description'>If CheckLatency=Y, this defines the number of seconds latency allowed for a message to be processed.</td>
+<td class='valid'>
+<div>positive integer</div>
+</td>
+<td class='default'>120</td>
+</tr>
+</table>
+<h4 id='initiator'>Initiator</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+ReconnectInterval
+</th>
+<td class='description'>
+<p>Time between reconnection attempts in seconds.  Only used for initiators.</p>
+<p>
+<strong>NOTE: must be defined in DEFAULT section</strong>
+</p>
+</td>
+<td class='valid'>Positive integer</td>
+<td class='default'>30</td>
+</tr>
+<tr>
+<th>
+HeartBtInt
+</th>
+<td class='description'>Heartbeat interval in seconds. Only used for initiators.</td>
+<td class='valid'>Positive integer</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+LogonTimeout
+</th>
+<td class='description'>Number of seconds to wait for a logon response before disconnecting.</td>
+<td class='valid'>Positive integer</td>
+<td class='default'>10</td>
+</tr>
+<tr>
+<th>
+LogoutTimeout
+</th>
+<td class='description'>Number of seconds to wait for a logout response before disconnecting.</td>
+<td class='valid'>Positive integer</td>
+<td class='default'>2</td>
+</tr>
+<tr>
+<th>
+SocketConnectPort
+</th>
+<td class='description'>Socket port for connecting to a session.  Only used for initiators.</td>
+<td class='valid'>Positive integer</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+SocketConnectHost
+</th>
+<td class='description'>Host to connect to.  Only used for initiators.</td>
+<td class='valid'>Valid IP address in the format of x.x.x.x or a domain name</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+SocketConnectPort&lt;n&gt;
+</th>
+<td class='description'>
+<p>
+Alternate socket ports for connecting to a session for failover, where
+<code>n</code>
+is a positive integer,
+e.g. SocketConnectPort1, SocketConnectPort2...
+</p>
+<p>
+The
+<code>n</code>
+values must be consecutive and
+must have matching
+<strong>SocketConnectHost&lt;n&gt;</strong>
+values in the same session config.
+</p>
+</td>
+<td class='valid'>Positive integer</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+SocketConnectHost&lt;n&gt;
+</th>
+<td class='description'>
+<p>
+Alternate socket hosts for connecting to a session for failover, where
+<code>n</code>
+is a positive integer,
+e.g. SocketConnectHost1, SocketConnectHost2...
+</p>
+<p>
+The
+<code>n</code>
+values must be consecutive and
+must have matching
+<strong>SocketConnectPort&lt;n&gt;</strong>
+values in the same session config.
+</p>
+</td>
+<td class='valid'>Valid IP address in the format of x.x.x.x or a domain name</td>
+<td class='default'>-</td>
+</tr>
+</table>
+<h4 id='acceptor'>Acceptor</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+SocketAcceptPort
+</th>
+<td class='description'>Socket port for listening to incoming connections.  Only used with acceptors.</td>
+<td class='valid'>Positive integer, valid open socket port</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+SocketAcceptHost
+</th>
+<td class='description'>
+Socket host for listening to incoming connections.
+If not provided, the acceptor will listen on all network interfaces (0.0.0.0)
+</td>
+<td class='valid'>Valid IP address in the format of x.x.x.x</td>
+<td class='default'>0.0.0.0</td>
+</tr>
+</table>
+<h4 id='socket-configuration'>Socket Configuration</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+SocketNodelay
+</th>
+<td class='description'>
+Disable Nagle's algorithm for this connection.
+Written data to the network is not buffered pending acknowledgement of previously written data.
+Currently, this must be defined in the [DEFAULT] section.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+SocketSendBufferSize
+</th>
+<td class='description'>
+<p>Set the size (in bytes) of the TCP send buffer.</p>
+<p>
+<a href="https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.sendbuffersize">(See related .NET API)</a>
+</p>
+</td>
+<td class='valid'>
+<div>integer</div>
+</td>
+<td class='default'>8192</td>
+</tr>
+<tr>
+<th>
+SocketReceiveBufferSize
+</th>
+<td class='description'>
+<p>Set the size (in bytes) of the TCP receive buffer</p>
+<p>
+<a href="https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.receivebuffersize">(See related .NET API)</a>
+</p>
+</td>
+<td class='valid'>
+<div>integer</div>
+</td>
+<td class='default'>8192</td>
+</tr>
+<tr>
+<th>
+SocketSendTimeout
+</th>
+<td class='description'>
+<p>Set the time that the TCP socket will wait for a send operation to complete successfully</p>
+<p>
+<a href="https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.sendtimeout">(See related .NET API)</a>
+</p>
+</td>
+<td class='valid'>
+<div>integer</div>
+</td>
+<td class='default'>0</td>
+</tr>
+<tr>
+<th>
+SocketReceiveTimeout
+</th>
+<td class='description'>
+<p>Set the time that the TCP socket will wait for a receive operation to complete successfully</p>
+<p>
+<a href="https://docs.microsoft.com/en-us/dotnet/api/system.net.sockets.tcpclient.receivetimeout">(See related .NET API)</a>
+</p>
+</td>
+<td class='valid'>
+<div>integer</div>
+</td>
+<td class='default'>0</td>
+</tr>
+<tr>
+<th>
+SocketIgnoreProxy
+</th>
+<td class='description'>(Windows-specific) If the platform has a proxy configured, the engine will ignore it.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+</table>
+<h4 id='storage'>Storage</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+PersistMessages
+</th>
+<td class='description'>
+If set to N, no messages will be persisted.
+This will force QuickFIX to always send GapFills instead of resending messages.
+Use this if you know you never want to resend a message.
+Useful for market data streams.
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>
+Y
+</td>
+</tr>
+</table>
+<h4 id='file-storage'>File Storage</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+FileStorePath
+</th>
+<td class='description'>Directory to store sequence number and message files.</td>
+<td class='valid'>Valid directory for storing files, must have write access.</td>
+<td class='default'>-</td>
+</tr>
+</table>
+<h4 id='logging'>Logging</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+FileLogPath
+</th>
+<td class='description'>(FileLogFactory only) Directory to store logs.</td>
+<td class='valid'>Valid directory for storing files, must have write access</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+DebugFileLogPath
+</th>
+<td class='description'>(Acceptors only) Directory to store ThreadedClientAcceptor thread logs.</td>
+<td class='valid'>Valid directory for storing files, must have write access</td>
+<td class='default'>
+Value of
+<tt>FileLogPath</tt>
+if present, else "log".
+</td>
+</tr>
+<tr>
+<th>
+ScreenLogShowIncoming
+</th>
+<td class='description'>(ScreenLogFactory only) Whether to print incoming FIX messages to the screen</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>
+ScreenLogShowOutgoing
+</th>
+<td class='description'>(ScreenLogFactory only) Whether to print outgoing FIX messages to the screen</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+<tr>
+<th>
+ScreenLogShowEvents
+</th>
+<td class='description'>(ScreenLogFactory only) Whether to print event-log information to the screen</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
+</tr>
+</table>
+<h4 id='ssl'>SSL</h4>
+<table class='doxtable'>
+<tr class='header'>
+<th>Setting</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr>
+<th>
+SSLEnable
+</th>
+<td class='description'>Determine if SSL should be used.</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y if SSLCertificatePath is specified, otherwise N</td>
+</tr>
+<tr>
+<th>
+SSLServerName
+</th>
+<td class='description'>
+The expected certificate name of the server (usually same as DNS name).
+Only used for initiators.
+</td>
+<td class='valid'>string</td>
+<td class='default'>defaults to value of SocketConnectHost</td>
+</tr>
+<tr>
+<th>
+SSLProtocols
+</th>
+<td class='description'>
+<p>Specifies the SSLProtocol to use (according to the C# SslProtocols enum).</p>
+<p>If .NET 4.5 is used there are more valid values.</p>
+<p>
+Refer to
+<a href="http://msdn.microsoft.com/en-us/library/system.security.authentication.sslprotocols.aspx">this MSDN page</a>
+for a complete list of valid values.
+</p>
+</td>
+<td class='valid'>
+<ul>
+<li>Ssl2</li>
+<li>Ssl3</li>
+<li>Tls</li>
+<li>Default</li>
+<li>Any other valid SslProtocols enum value</li>
+</ul>
+</td>
+<td class='default'>Default</td>
+</tr>
+<tr>
+<th>
+SSLValidateCertificates
+</th>
+<td class='description'>
+<p>
+If Y, the remote party's certificate will be verified against the certificate
+specified by the SSLCACertificate setting (or the operating system's list of trusted CAs if that
+setting is not specified).
+</p>
+<p>
+<strong>NOTE:</strong>
+setting the value to N is a security risk.
+</p>
+<p>
+<strong>Setting the value to N will also set SSLCheckCertificateRevocation to N.</strong>
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+SSLCheckCertificateRevocation
+</th>
+<td class='description'>
+<p>
+Determine if certificate revocation list (CRL) should be used to check
+if SSL certificates have been revoked.
+</p>
+<p>
+Will be overridden to N if SSLValidateCertificates=N.
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+SSLCertificate
+</th>
+<td class='description'>
+Specifies which SSL certificate (containing a private key) to use.
+Required for acceptor, but not for initiator unless client certificates are used.
+The certificate can be loaded either from a pfx file or from the current user's personal certificate store.
+</td>
+<td class='valid'>
+<ul>
+<li>Path to a .pfx-file to which read access is granted</li>
+<li>Distinguished name (ex: CN=CertName) of a certificate in the current user's personal certificate store</li>
+<li>Subject name (ex: CertName) of a certificate in the current user's personal certificate store</li>
+</ul>
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+SSLCertificatePassword
+</th>
+<td class='description'>Password for the SSL certificate</td>
+<td class='valid'>string</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+SSLRequireClientCertificate
+</th>
+<td class='description'>Determine if acceptor should require client certificates from all acceptors</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>Y</td>
+</tr>
+<tr>
+<th>
+SSLCACertificate
+</th>
+<td class='description'>
+Specifies the CA certificate used by acceptor to validate client certificates.
+If not specified, then all certificates installed on the computer's certificate store
+(under "Trusted Root Certificates") are used.
+The certificate can be loaded either from a file or from the current user's personal certificate store.
+</td>
+<td class='valid'>
+<ul>
+<li>Path to a .cer- or .pfx-file to which read access is granted</li>
+<li>Distinguished name (ex: CN=CertName) of a certificate in the current user's personal certificate store</li>
+<li>Subject name (ex: CertName) of a certificate in the current user's personal certificate store</li>
+</ul>
+</td>
+<td class='default'>-</td>
+</tr>
+</table>
+<h3 id='sample-initiator-settings-file'>Sample Initiator Settings File</h3>
+<p>Here is an example initiator settings file with content similar to what you might find in a firm that wants to connect to several ECNs.</p>
+<pre># default settings for sessions
+[DEFAULT]
+FileStorePath=store
+FileLogPath=log
+ConnectionType=initiator
+ReconnectInterval=60
+SenderCompID=TW
+
+# session definition
+[SESSION]
+# inherit FileStorePath, FileLogPath, ConnectionType, 
+#    ReconnectInterval and SenderCompID from default
+BeginString=FIX.4.1
+TargetCompID=ARCA
+StartTime=12:30:00
+EndTime=23:30:00
+HeartBtInt=20
+SocketConnectPort=9823
+SocketConnectHost=123.123.123.123
+DataDictionary=somewhere/FIX41.xml
+
+[SESSION]
+BeginString=FIX.4.0
+TargetCompID=ISLD
+StartTime=12:00:00
+EndTime=23:00:00
+HeartBtInt=30
+SocketConnectPort=8323
+SocketConnectHost=23.23.23.23
+DataDictionary=somewhere/FIX40.xml
+
+[SESSION]
+BeginString=FIX.4.2
+TargetCompID=INCA
+StartTime=12:30:00
+EndTime=21:30:00
+# overide default setting for RecconnectInterval
+ReconnectInterval=30
+HeartBtInt=30
+SocketConnectPort=6523
+SocketConnectHost=3.3.3.3
+# (optional) alternate connection ports 
+#  and hosts to cycle through on failover
+SocketConnectPort1=8392
+SocketConnectHost1=8.8.8.8
+SocketConnectPort2=2932
+SocketConnectHost2=12.12.12.12
+DataDictionary=somewhere/FIX42.xml</pre>
+<h3 id='sample-acceptor-settings-file'>Sample Acceptor Settings File</h3>
+<p>Here is an example acceptor settings file that establishes connection endpoints for 2 different sessions.</p>
+<pre># default settings for sessions
+[DEFAULT]
+FileStorePath=store
+FileLogPath=log
+ConnectionType=acceptor
+ReconnectInterval=60
+SenderCompID=ARCA
+
+# session definition
+[SESSION]
+# inherit FileStorePath, FileLogPath, ConnectionType, 
+#  ReconnectInterval and SenderCompID from default
+BeginString=FIX.4.1
+TargetCompID=TW
+StartTime=12:30:00
+EndTime=23:30:00
+HeartBtInt=20
+SocketAcceptPort=9823
+DataDictionary=somewhere/FIX41.xml
+
+[SESSION]
+BeginString=FIX.4.0
+TargetCompID=TW
+StartTime=12:00:00
+EndTime=23:00:00
+HeartBtInt=30
+SocketAcceptPort=8323
+DataDictionary=somewhere/FIX40.xml
+
+[SESSION]
+BeginString=FIX.4.2
+TargetCompID=TW
+StartTime=12:30:00
+EndTime=21:30:00
+# overide default setting for RecconnectInterval
+ReconnectInterval=30
+HeartBtInt=30
+SocketAcceptPort=6523
+# (optional) only listen for incoming connections on a specific host
+SocketAcceptHost=127.0.0.1
+DataDictionary=somewhere/FIX42.xml</pre>
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/quickfix-site/"><img src="/quickfix-site/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/quickfix-site/">Home</a>
+</li>
+<li>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/quickfix-site/c/">/C++</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/quickfix-site/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/quickfix-site/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/n Docs: Repeating Groups - QuickFIX Engine</title>
+<link href="/quickfix-site/stylesheets/reset.css" rel="stylesheet" />
+<link href="/quickfix-site/stylesheets/site.css" rel="stylesheet" />
+<script src="/quickfix-site/javascripts/main.js"></script>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/quickfix-site/" class="custom-logo-link"><img src="/quickfix-site/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>n</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>n</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/quickfix-site/n/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/quickfix-site/n/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/quickfix-site/n/download">Download</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/quickfix-site/n/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/quickfix-site/c/">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/n/" class="active">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/n</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+<a href="/quickfix-site/n/documentation/creating-an-application.html">Creating An Application</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/sending-messages.html">Sending Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/receiving-messages.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/repeating-groups.html" class="active">Repeating Groups</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/configuration.html">Configuration</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/example-apps.html">Example Apps</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/custom-fields-groups-messages.html">Custom Fields, Groups, and Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/httpserver-tool.html">HttpServer Tool</a>
+</li>
+</ul>
+
+</div>
+
+<div class='content'>
+<h2>Repeating Groups</h2>
+<p>QuickFIX/n creates and reads repeating groups in FIX messages.</p>
+<h3>Creating Groups</h3>
+<p>Creating groups is straightforward.  Instantiate the specific group class then add it to the message:</p>
+<pre>var tcr = new QuickfiFix.FIX44.TradeCaptureReport();
+var sidesGrp1 = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
+sidesGrp1.Account = new Account(&quot;Silvio&quot;);
+sidesGrp1.OrderID = new OrderID(&quot;09011900&quot;);
+sidesGrp1.Side = new Side(Side.BUY);
+
+var sidesGrp2 = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
+sidesGrp2.Account = new Account(&quot;Sven&quot;);
+sidesGrp2.OrderID = new OrderID(&quot;2000&quot;);
+sidesGrp2.Side = new Side(Side.BUY);
+
+tcr.AddGroup(sidesGrp1);
+tcr.AddGroup(sidesGrp2);</pre>
+<p>We can create gorups inside of groups, too:</p>
+<pre>var tcr = new QuickFix.FIX44.TradeCaptureReport();
+var sidesGrp = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
+sidesGrp.Side = new Side(Side.BUY);
+sidesGrp.Account = new Account(&quot;Piola&quot;);
+sidesGrp.OrderID = new OrderID(&quot;09011900&quot;);
+var partyIdsGrp = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup.NoPartyIDsGroup();
+partyIdsGrp.PartyID = new PartyID(&quot;Nesta13&quot;);
+sidesGrp.AddGroup(partyIdsGrp);
+tcr.AddGroup(sidesGrp);</pre>
+<h3>Reading Groups</h3>
+<p>
+To read a group from a message, we use
+<code>GetGroup()</code>
+and supply a reference to a new group object of the appropriate type.
+The extracted group gets assigned to this parameter.
+</p>
+<pre>var sidesGrp1 = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
+tcr.GetGroup(1, sidesGrp1);
+// sidesGrp1 now has all fields populated
+var sidesGrp2 = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
+tcr.GetGroup(2, sidesGrp2);</pre>
+<p>Group indexes start at 1.</p>
+<p>
+To iterate the groups, we can use a
+<code>for</code>
+loop with the value of the group field:
+</p>
+<pre>var noSidesGrp = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
+for(int grpIndex = 1; grpIndex&lt;= message.GetInt(Tags.NoSides); grpIndex += 1)
+{
+    message.GetGroup(grpIndex, noSidesGrp);
+    // ...do stuff with noSidesGrp...
+}</pre>
+<h3>New in 1.13: ReadGroups() iterator</h3>
+<p>
+In version 1.13 we introduced a new method, <code>ReadGroups</code>,
+that allows you to iterate through a set of groups with <code>foreach</code>:
+</p>
+<pre>foreach (var grp in msg.ReadGroups&lt;QuickFix.FIX44.TradeCaptureReport.NoSidesGroup&gt;(552)) {
+  // ...do stuff with grp...
+}</pre>
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/quickfix-site/"><img src="/quickfix-site/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/quickfix-site/">Home</a>
+</li>
+<li>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/quickfix-site/c/">/C++</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/quickfix-site/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/quickfix-site/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>

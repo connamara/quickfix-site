@@ -167,7 +167,7 @@ or
 <code>getTrailer()</code>
 on the message to access them.
 </p>
-<h4>Typesafe Messages and Fields</h4>
+<h4>Type safe Messages and Fields</h4>
 <p>QuickFIX has a class for all messages defined in the standard spec.</p>
 <pre>void fromApp( const FIX::Message&amp; message, const FIX::SessionID&amp; sessionID )
   throw( FIX::FieldNotFound&amp;, FIX::IncorrectDataFormat&amp;, FIX::IncorrectTagValue&amp;, FIX::UnsupportedMessageType&amp; )
@@ -221,7 +221,7 @@ exception.
 class MyApplication
 : public FIX::Application,
   public FIX::MessageCracker</pre>
-<h4>Typesafe Fields Only</h4>
+<h4>Type safe Fields Only</h4>
 <p>
 Use the
 <code>getField</code>

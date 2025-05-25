@@ -984,6 +984,12 @@ div.doc-main {
         display: block; }
       div.doc-main div.nav > ul > li ul > li a.active {
         background-color: orange; }
+  div.doc-main div.nav > ul > li > a {
+    display: block; }
+  div.doc-main div.nav > ul > li > a.active {
+    background-color: orange;
+    margin: -10px 0 -10px -10px;
+    padding: 10px 0 10px 10px; }
   div.doc-main div.content {
     padding-left: 20px;
     padding-bottom: 60px;
@@ -997,7 +1003,10 @@ div.doc-main {
       font-size: 30px;
       margin-bottom: 12px;
       padding-bottom: 1px;
-      border-bottom: 2px solid #2246b5; }
+      border-bottom: 2px solid #2246b5;
+      margin-top: 40px; }
+    div.doc-main div.content h2 + h3 {
+      margin-top: 0; }
     div.doc-main div.content h4 {
       font-size: 22px;
       margin-bottom: 12px;
@@ -1005,14 +1014,16 @@ div.doc-main {
     div.doc-main div.content h3 + h4 {
       margin-top: 0; }
     div.doc-main div.content h5 {
-      font-size: 14px;
+      font-size: 18px;
       margin-bottom: 12px;
-      margin-top: 24px;
-      font-weight: bold; }
+      margin-top: 24px; }
     div.doc-main div.content h4 + h5 {
       margin-top: 0; }
+    div.doc-main div.content p, div.doc-main div.content li {
+      max-width: 800px; }
     div.doc-main div.content p {
-      margin-bottom: 20px; }
+      margin-bottom: 20px;
+      max-width: 800px; }
     div.doc-main div.content pre {
       font-family: "Roboto Mono", monospace, fixed;
       border: 1px solid #C4CFE5;
@@ -1033,14 +1044,19 @@ div.doc-main {
         font-family: "Kanit", sans-serif; }
       div.doc-main div.content table pre {
         width: auto; }
+    div.doc-main div.content ol, div.doc-main div.content ul {
+      -webkit-padding-start: 40px;
+              padding-inline-start: 40px;
+      margin-bottom: 20px; }
     div.doc-main div.content ul {
       list-style-type: disc;
       -webkit-padding-start: 40px;
               padding-inline-start: 40px;
       margin-bottom: 20px; }
-    div.doc-main div.content div.code, div.doc-main div.content code {
-      color: blue;
-      font-family: "Roboto Mono", monospace, fixed; }
+    div.doc-main div.content table ul {
+      margin-bottom: 0;
+      -webkit-padding-start: 15px;
+              padding-inline-start: 15px; }
     div.doc-main div.content ul.nobullets {
       -webkit-padding-start: 0;
               padding-inline-start: 0;
@@ -1049,6 +1065,11 @@ div.doc-main {
       margin-left: 20px; }
       div.doc-main div.content ul.nobullets li {
         margin-bottom: 8px; }
+    div.doc-main div.content ol {
+      list-style-type: decimal; }
+    div.doc-main div.content div.code, div.doc-main div.content code {
+      color: blue;
+      font-family: "Roboto Mono", monospace, fixed; }
 
 div.doc-main div.content.table-of-contents ul > li {
   font-weight: bold;
@@ -1065,6 +1086,34 @@ div.doc-main div.content.table-of-contents ul > li {
     font-weight: normal;
     font-size: 20px;
     padding-top: 10px; }
+
+div.doc-main div.content table.doxtable {
+  table-layout: fixed; }
+  div.doc-main div.content table.doxtable tr.header th {
+    color: white;
+    background-color: #1c2355; }
+  div.doc-main div.content table.doxtable .highlight {
+    background-color: #ffe680; }
+  div.doc-main div.content table.doxtable .bold {
+    letter-spacing: 0.02em;
+    font-weight: 700; }
+  div.doc-main div.content table.doxtable p + p {
+    margin-top: 12px; }
+  div.doc-main div.content table.doxtable p {
+    line-height: 16px;
+    margin-bottom: 0; }
+  div.doc-main div.content table.doxtable th {
+    letter-spacing: 0.02em;
+    font-weight: 500; }
+  div.doc-main div.content table.doxtable tr td, div.doc-main div.content table.doxtable tr th {
+    text-align: left;
+    vertical-align: middle; }
+  div.doc-main div.content table.doxtable tr.header-band th {
+    background-color: #dddddd;
+    text-align: center; }
+  div.doc-main div.content table.doxtable tr.sub-band td {
+    background-color: #f7f7f7;
+    text-align: center; }
 
 /************************************
  Header and top menu and stuff
