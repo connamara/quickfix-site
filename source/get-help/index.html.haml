@@ -22,15 +22,53 @@ add_body_class: get-help
 
 
 %div.main.section#main
-  %div.section-inner
+  %div.section-inner.contact-us-form
     %h2 Contact Us
     %p
       If you have any questions simply contact us
       %br/
       with the form below.
-    %p{style: "border: 1px orange solid; padding: 30px;"} TODO: insert formspree.io form here
+    %form{method: 'POST', action: 'https://formcarry.com/s/5IxsJg_owcl', enctype: 'multipart/form-data'}
+      %div.col-left
+        %div
+          %label.text-input
+            Email Address
+            %input{type: 'email', name: 'submitter-email', placeholder: 'Enter your email'}
+        %div
+          %label.text-input
+            Name
+            %input{type: 'text', name: 'submitter-name', placeholder: 'Enter your name'}
+        %div
+          %label.text-input
+            Telephone number (optional)
+            %input{type: 'tel', name: 'submitter-tel', placeholder: 'Enter your phone number'}
 
+      %div.col-right
+        %div
+          %label.dropdown
+            Language
+            %select{name: 'language'}
+              %option Select your QF language
+              %option{value: '/C++'} /C++ (Python/Ruby)
+              %option{value: '/n'} /n (.NET)
+              %option{value: 'go'} /go
+              %option{value: 'J'} /J
+        %div
+          %label.text-input
+            Message
+            %textarea{name: 'message', placeholder: 'Enter your message'}
+        %div
+          %label.checkbox
+            %div.control
+              %input{type: 'checkbox', name: 'is-commercial-support', value: 'is about commercial support'}
+            %div.text
+              This message is about commercial support
 
+        %div.submit
+          %button{type: 'submit'} Submit
+
+    
+    
 -# This style is in _main.scss also (even though it's not really main)
 %div.commercial-support.section
   %div.section-inner
