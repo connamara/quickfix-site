@@ -79,14 +79,68 @@ or engineering
 </div>
 </div>
 <div class='main section' id='main'>
-<div class='section-inner'>
+<div class='section-inner contact-us-form'>
 <h2>Contact Us</h2>
 <p>
 If you have any questions simply contact us
 <br>
 with the form below.
 </p>
-<p style='border: 1px orange solid; padding: 30px;'>TODO: insert formspree.io form here</p>
+<form action='https://formcarry.com/s/5IxsJg_owcl' enctype='multipart/form-data' method='POST'>
+<div class='col-left'>
+<div>
+<label class='text-input'>
+Email Address
+<input name='submitter-email' placeholder='Enter your email' type='email'>
+</label>
+</div>
+<div>
+<label class='text-input'>
+Name
+<input name='submitter-name' placeholder='Enter your name' type='text'>
+</label>
+</div>
+<div>
+<label class='text-input'>
+Telephone number (optional)
+<input name='submitter-tel' placeholder='Enter your phone number' type='tel'>
+</label>
+</div>
+</div>
+<div class='col-right'>
+<div>
+<label class='dropdown'>
+Language
+<select name='language'>
+<option>Select your QF language</option>
+<option value='/C++'>/C++ (Python/Ruby)</option>
+<option value='/n'>/n (.NET)</option>
+<option value='go'>/go</option>
+<option value='J'>/J</option>
+</select>
+</label>
+</div>
+<div>
+<label class='text-input'>
+Message
+<textarea name='message' placeholder='Enter your message'></textarea>
+</label>
+</div>
+<div>
+<label class='checkbox'>
+<div class='control'>
+<input name='is-commercial-support' type='checkbox' value='is about commercial support'>
+</div>
+<div class='text'>
+This message is about commercial support
+</div>
+</label>
+</div>
+<div class='submit'>
+<button type='submit'>Submit</button>
+</div>
+</div>
+</form>
 </div>
 </div>
 <div class='commercial-support section'>

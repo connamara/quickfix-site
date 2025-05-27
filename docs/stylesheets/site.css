@@ -1115,6 +1115,87 @@ div.doc-main div.content table.doxtable {
     background-color: #f7f7f7;
     text-align: center; }
 
+div.contact-us-form form {
+  margin-top: 30px;
+  letter-spacing: 0.02em; }
+  div.contact-us-form form label {
+    display: block;
+    margin-bottom: 15px; }
+    div.contact-us-form form label input, div.contact-us-form form label select, div.contact-us-form form label textarea {
+      font-family: "Nunito Sans", sans-serif; }
+  div.contact-us-form form label.text-input input, div.contact-us-form form label.text-input textarea {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    display: block;
+    height: 48px;
+    width: 100%;
+    border: 2px solid #f5f7f7;
+    line-height: 1.5;
+    border-radius: 6px;
+    font-weight: 400;
+    font-size: 16px;
+    margin-top: 4px; }
+  div.contact-us-form form label.text-input input {
+    padding: 0 16px; }
+  div.contact-us-form form label.text-input textarea {
+    padding: 16px;
+    height: 100px; }
+  div.contact-us-form form label.dropdown select {
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    display: block;
+    height: 48px;
+    width: 100%;
+    border: 2px solid #f5f7f7;
+    padding: 0 16px;
+    line-height: 1.5;
+    border-radius: 6px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    font-size: 16px;
+    margin-top: 4px; }
+  div.contact-us-form form label.checkbox {
+    cursor: pointer; }
+    div.contact-us-form form label.checkbox div {
+      display: inline-block; }
+    div.contact-us-form form label.checkbox div.control {
+      vertical-align: text-top; }
+      div.contact-us-form form label.checkbox div.control input {
+        height: 18px;
+        width: 18px; }
+  div.contact-us-form form div.submit {
+    margin-top: 40px;
+    text-align: right; }
+    div.contact-us-form form div.submit button {
+      -webkit-transition: 0.3s all;
+      transition: 0.3s all;
+      text-align: center;
+      border: solid 3px #ec644b;
+      background-color: #ec644b;
+      color: white;
+      padding: 8px 50px;
+      font-weight: 600;
+      font-size: 18px;
+      font-family: "Kanit", sans-serif;
+      cursor: pointer; }
+    div.contact-us-form form div.submit button:hover {
+      border: solid 3px #2246b5;
+      background-color: #2246b5;
+      color: white; }
+
+@media (min-width: 768px) {
+  div.contact-us-form form {
+    display: flex; }
+  div.contact-us-form div.col-left, div.contact-us-form div.col-right {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-basis: 0;
+    overflow: hidden; }
+  div.contact-us-form div.col-left {
+    padding-right: 20px; }
+  div.contact-us-form div.col-right {
+    padding-left: 20px; } }
+
 /************************************
  Header and top menu and stuff
 */
