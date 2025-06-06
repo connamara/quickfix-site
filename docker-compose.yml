@@ -1,0 +1,16 @@
+services:
+
+  app:
+    container_name: quickfix-site-ruby
+    build:
+      context: .
+      dockerfile: Dockerfile
+      no_cache: true
+    shm_size: 128mb
+    ports:
+      - 4567:4567
+    volumes:
+      - .:/app
+    tty: true
+
+
