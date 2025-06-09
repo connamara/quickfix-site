@@ -1,5 +1,7 @@
 source 'https://rubygems.org'
 
+gem 'logger'
+gem 'benchmark'
 gem 'middleman', '4.5.0'
 gem 'middleman-autoprefixer', '~> 3.0'
 gem 'terser', '~> 1.1'
