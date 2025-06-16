@@ -7,6 +7,9 @@
     = stylesheet_link_tag 'reset'
     = stylesheet_link_tag 'site'
     = javascript_include_tag 'main'
+    %link{rel: 'icon', href: root_url('images/qf-favicon.png'), sizes: '16x16'}
+    %link{rel: 'icon', href: root_url('images/qf-favicon.png'), sizes: '192x192'}
+    %link{rel: 'apple-touch-icon', href: root_url('images/qf-favicon.png')}
 
   :ruby
     is_doc = current_page.url.include?('documentation')
