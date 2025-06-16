@@ -27,14 +27,14 @@ is very easy to read and maintain.  It is implemented in Ruby, but
 *If you can run a Docker container, then you won't even need to install Ruby!*
 
 A Ruby gem (i.e. library) called [Middleman](https://middlemanapp.com/)
-processes the HAML and generate the HTML site that is actually displayed.
+processes the Haml and generates the HTML site that is actually displayed.
 
-The HAML source is in `source/`.  This is what you edit.
+The Haml source is in `source/`.  This is what you edit.
 
 * [Haml language reference](https://haml.info/docs/yardoc/file.REFERENCE.html)
 
 The destination of the generated site code is `docs/`.
-The site is hosted by github pages, which serves **ONLY** files
+The site is hosted by GitHub Pages, which serves **ONLY** files
 from within this directory.
 
 
@@ -90,7 +90,7 @@ Point your browser at `http://localhost:4567` to see the site.
 
 ## To build the site for deployment
 
-Github-pages does not do any HAML processing; it only serves files that are committed in `docs/`.
+GitHub Pages does not do any HAML processing; it only serves files that are committed in `docs/`.
 
 Therefore, to deploy a site update, you first need to run the Middleman builder,
 then commit the changes to `docs/`.
@@ -110,7 +110,7 @@ Just submit a PR!
 
 ## To deploy
 
-Github-pages will serve the site using the content in 'docs/' that is on branch `main`.  Any PR that is merged by a project maintainer will automatically go live!
+GitHub Pages will serve the site using the content in 'docs/' that is on branch `main`.  Any PR that is merged by a project maintainer will automatically go live!
 
 
 ## Any questions?
