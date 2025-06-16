@@ -57,7 +57,7 @@ div.doc-main {
             font-size: 14px;
 
             a {
-                padding: 5px 0 5px 10px;
+                padding: 5px 5px 5px 10px;
                 display: block;
             }
 
@@ -152,6 +152,7 @@ div.doc-main {
             }
 
             pre {
+                font-size: 12px;
                 width: auto;
             }
         }
@@ -207,7 +208,6 @@ div.doc-main div.content.table-of-contents {
             color: blue;
         }
 
-        // second level, if I use it
         ul > li {
             list-style-type: disc;
             padding-left: 10px;
