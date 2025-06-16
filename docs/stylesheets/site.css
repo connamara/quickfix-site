@@ -980,7 +980,7 @@ div.doc-main {
       font-weight: normal;
       font-size: 14px; }
       div.doc-main div.nav > ul > li ul > li a {
-        padding: 5px 0 5px 10px;
+        padding: 5px 5px 5px 10px;
         display: block; }
       div.doc-main div.nav > ul > li ul > li a.active {
         background-color: orange; }
@@ -1043,6 +1043,7 @@ div.doc-main {
       div.doc-main div.content table thead, div.doc-main div.content table th {
         font-family: "Kanit", sans-serif; }
       div.doc-main div.content table pre {
+        font-size: 12px;
         width: auto; }
     div.doc-main div.content ol, div.doc-main div.content ul {
       -webkit-padding-start: 40px;
@@ -1458,6 +1459,14 @@ body header div.site-branding {
           border-radius: 0 35px 35px 0; }
         body.language-page nav div.primary-menu-container ul#primary-menu li.extra-margin {
           margin-right: 400px; }
+        body.language-page nav div.primary-menu-container ul#primary-menu li.top-level.active a:after {
+          position: absolute;
+          content: "" !important;
+          width: 100%;
+          bottom: -4px;
+          height: 3px;
+          background-color: #ec644b;
+          left: 0; }
     body.language-page nav li.lang-item {
       background-color: #212f79; }
   nav {
