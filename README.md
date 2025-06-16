@@ -40,21 +40,22 @@ from within this directory.
 
 ## Setup Ruby and gems
 
-If you are a Rubyist, you already know how Bundler and stuff works.  Do that.
+If you are a Rubyist, you already know how Bundler and stuff works.
+You know what to do.
 Check the Dockerfile to see what version of Ruby this is currently using.
 
 ### Not a Rubyist?  Or maybe you are, but you don't want to deal with another Ruby install?
 
 No problem, you can use a Docker-based Ruby!
 
-You might want to use this Dockerfile if:
+You might want to use Docker if:
 
 * you're not a Rubyist
 * you're on a Mac, which is sometimes fiddly with Ruby
 * you just don't want to deal with any installation nonsense
 
-The included `docker-compose.yml` specifies an
-image with a proven Ruby and installs the dependencies
+The included `docker-compose.yml` specifies a
+container with a proven Ruby and installs the dependencies
 needed to have you running a dev site in no time.
 
 (This document is not going to teach you Docker.
@@ -64,10 +65,10 @@ The teardown is on you.)
 **Build the docker image**  
 `docker compose up`
 
-**Open a bash shell on the image**
+**Open a bash shell on the image**  
 `docker exec -it quickfix-site-ruby /bin/bash`
 
-**Then install the Ruby gems**
+**Then install the Ruby gems**  
 `bash> bundle install`
 
 This docker config mounts this repo's root dir to `app/` and maps
@@ -90,12 +91,13 @@ Point your browser at `http://localhost:4567` to see the site.
 
 ## To build the site for deployment
 
-GitHub Pages does not do any HAML processing; it only serves files that are committed in `docs/`.
+GitHub Pages does not do any Haml processing; it only serves files that are committed in `docs/`.
 
-Therefore, to deploy a site update, you first need to run the Middleman builder,
+Therefore, to deploy a site update, you first need to
+run the Middleman builder and generate the HTML files,
 then commit the changes to `docs/`.
 
-Run this command:
+Run this command to generate the HTML site:
 
 ```
 # (If using docker, run this in your docker bash shell)
@@ -105,14 +107,15 @@ bundle exec middleman build
 
 ## To submit a change
 
-Just submit a PR!
+Just create a PR!
 
 
 ## To deploy
 
-GitHub Pages will serve the site using the content in 'docs/' that is on branch `main`.  Any PR that is merged by a project maintainer will automatically go live!
+GitHub Pages will serve the site using the content in `docs/` that is on branch `main`.  Any PR that is merged by a project maintainer will automatically go live!
 
 
 ## Any questions?
 
-Submit an issue or reach out to Grant Birchmeier: @gbirchmeier
+Submit an issue or reach out to Grant Birchmeier:
+[@gbirchmeier](https://github.com/gbirchmeier)
