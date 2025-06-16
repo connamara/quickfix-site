@@ -12,8 +12,8 @@ hosts the main documentation resources for those.
 
 The QF/n and QF/C++ doc directories are:
 
-* `source/c/documentation
-* `source/n/documentation
+* `source/c/documentation`
+* `source/n/documentation`
 
 The rest of the site is not intended for outside contributions
 (though we would not reject typo corrections if you spot something).
