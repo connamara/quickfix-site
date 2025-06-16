@@ -21,26 +21,31 @@ The rest of the site is not intended for outside contributions
 
 ## How this site works
 
-The site is wrtten in HAML, and a Ruby gem called Middleman
-processes the HAML to generate the HTML site that is actually displayed.
+The site is wrtten in [Haml](https://haml.info/), which is a compile-to-HTML markup language that
+is very easy to read and maintain.  It is implemented in Ruby, but
+**you don't need to learn Ruby** (in most cases) to contribute to this site.
+*If you can run a Docker container, then you won't even need to install Ruby!*
+
+A Ruby gem (i.e. library) called [Middleman](https://middlemanapp.com/)
+processes the HAML and generate the HTML site that is actually displayed.
 
 The HAML source is in `source/`.  This is what you edit.
 
+* [Haml language reference](https://haml.info/docs/yardoc/file.REFERENCE.html)
+
 The destination of the generated site code is `docs/`.
-The site is hosted by github pages, which **ONLY** serves files
+The site is hosted by github pages, which serves **ONLY** files
 from within this directory.
 
 
 ## Setup Ruby and gems
 
-You'll need to use Ruby to develop this site.
-
 If you are a Rubyist, you already know how Bundler and stuff works.  Do that.
 Check the Dockerfile to see what version of Ruby this is currently using.
 
-### (Maybe you want to use the Ruby from this Dockerfile)
+### Not a Rubyist?  Or maybe you are, but you don't want to deal with another Ruby install?
 
-Sometimes installing/managing Ruby can be annoying.
+No problem, you can use a Docker-based Ruby!
 
 You might want to use this Dockerfile if:
 
@@ -48,15 +53,16 @@ You might want to use this Dockerfile if:
 * you're on a Mac, which is sometimes fiddly with Ruby
 * you just don't want to deal with any installation nonsense
 
-The included Docker-Compose file contains an
+The included `docker-compose.yml` specifies an
 image with a proven Ruby and installs the dependencies
 needed to have you running a dev site in no time.
 
-(This document is not going to teach you Docker.  The following commands are
-just for quick reference in setup.  The teardown is on you.)
+(This document is not going to teach you Docker.
+The following commands are for quick setup reference.
+The teardown is on you.)
 
 **Build the docker image**  
-`docker-compose -f docker-compose.yml up --build`
+`docker compose up`
 
 **Open a bash shell on the image**
 `docker exec -it quickfix-site-ruby /bin/bash`
@@ -64,11 +70,8 @@ just for quick reference in setup.  The teardown is on you.)
 **Then install the Ruby gems**
 `bash> bundle install`
 
-This image mounts this repo dir to `app/` and maps
+This docker config mounts this repo's root dir to `app/` and maps
 the Middleman server port 4567 to your host 4567.
-
-In the documentation that follows,
-any Ruby commands can be run from a shell on this docker image.
 
 ### 
 
@@ -78,6 +81,7 @@ any Ruby commands can be run from a shell on this docker image.
 Run the Middleman dev server, which regenerates the site on every request:
 
 ```
+# (If using docker, run this in your docker bash shell)
 bundle exec middleman server
 ```
 
@@ -94,16 +98,21 @@ then commit the changes to `docs/`.
 Run this command:
 
 ```
+# (If using docker, run this in your docker bash shell)
 bundle exec middleman build
 ```
 
 
+## To submit a change
+
+Just submit a PR!
+
+
 ## To deploy
 
-Github-pages will serve the site using the content in 'docs/' that is on branch `main`,
-so deployment is as easy as merging a PR to this branch.
+Github-pages will serve the site using the content in 'docs/' that is on branch `main`.  Any PR that is merged by a project maintainer will automatically go live!
+
 
 ## Any questions?
 
 Submit an issue or reach out to Grant Birchmeier: @gbirchmeier
-
