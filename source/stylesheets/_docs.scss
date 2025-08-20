@@ -20,6 +20,8 @@ div.doc-hero {
 // mono: "Roboto Mono"
 
 div.doc-main {
+    br.sidebar-br { display: none; }
+
     display: flex;
     flex-wrap: nowrap;
 
@@ -30,6 +32,8 @@ div.doc-main {
     font-size: 14px;
 
     div.nav {
+        br.sidebar-br { display: inline; }
+
         box-sizing: border-box;
         max-width: 180px;
         min-width: 180px;

@@ -86,7 +86,9 @@
                         \/C++
                         %div.lang-subtext (Python, Ruby)
                     %li
-                      =link_to('/n', root_url('/n/'), class: pagelang=='n' && 'active')
+                      =link_to(root_url('n/'), class: pagelang=='n' && 'active') do
+                        \/n
+                        %div.lang-subtext (.NET)
                     %li
                       =link_to('/Go', root_url('/go/'), class: pagelang=='go' && 'active')
                     %li
