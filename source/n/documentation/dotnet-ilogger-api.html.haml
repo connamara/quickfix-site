@@ -1,0 +1,220 @@
+---
+title: "QF/n Docs: Support for Microsoft.Extensions.Logging - QuickFIX Engine"
+layout: language-page
+language: n
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/n
+
+%div.doc-main
+  = partial(:'partials/n-docs-nav')
+
+  %div.content
+    %h2 New in v1.14: Logging via the .NET ILogger API
+
+    %p
+      Version 1.14 introduced support for logging via the
+      #{link_to '.NET ILogger API', 'https://learn.microsoft.com/en-us/dotnet/core/extensions/logging'}.
+
+    %p
+      QuickFIX/n now has constructors for
+      %code SocketInitiator
+      and
+      %code ThreadedSocketAcceptor
+      that take a paramater of type
+      <code>Microsoft.Extensions.Logging.ILoggerFactory</code>.
+
+    %p
+      (The existing constructors that take <code>QuickFix.Logger.ILogFactory</code> are still present
+      and will be supported for the foreseeable future.)
+
+    %p
+      We do not yet offer any built-in implementations of <code>ILoggerFactory</code>,
+      but this change offers developers the option of using
+      any existing logging frameworks that support this interface.
+
+    %p
+      %strong Note:
+      This change adds the NuGet dependency 
+      %code Microsoft.Extensions.Logging.Abstractions
+      to QuickFIX/n.
+
+
+    %h3 Let's Get Our Terms Straight
+
+    %p
+      Unfortunately, the terminology between the legacy QuickFIX/n logging framework
+      and this new framework is similar, so let's make sure nobody's confused:
+
+    %table
+      %tr
+        %th
+        %th{style: 'width: 270px;'} New Logging Framework
+        %th{style: 'width: 270px;'} Legacy QF/n Logging Framework
+      %tr
+        %th namespace
+        %td
+          %code Microsoft.Extensions.Logging
+        %td
+          %code QuickFIX.Logger
+      %tr
+        %th factory<br/>interface
+        %td
+          %code ILoggerFactory
+        %td
+          %code ILogFactory
+      %tr
+        %th logger<br/>interface
+        %td
+          %code ILogger
+        %td
+          %code ILog
+
+
+    %h3 What Can I Do With This?
+
+    %p
+      Instead of being limited to the pre-v1.14 built-in loggers or your own custom implementations,
+      you can now use any logger implementation that supports the .NET ILogger API.
+
+
+    %h4 Simple example with Microsoft's Console Logger
+
+    %p
+      Here is a simple example that demonstrates creating an acceptor using Microsoft's
+      #{link_to('Console logger', 'https://www.nuget.org/packages/Microsoft.Extensions.Logging.Console')}:
+      %br
+      %em
+        (This is taken from the
+        #{link_to('Executor example application', 'https://github.com/connamara/quickfixn/blob/master/Examples/Executor/Program.cs')})
+
+    %pre
+      :escaped
+        using ILoggerFactory loggerFactory = LoggerFactory.Create(builder =>
+        {
+            builder.SetMinimumLevel(LogLevel.Trace);
+            builder.AddConsole();
+        });
+        ThreadedSocketAcceptor acceptor =
+            new ThreadedSocketAcceptor(executorApp, storeFactory, settings, loggerFactory);
+
+    %p
+      %strong Note: Unfortunately, Microsoft does not provide an implementation for a file logger.
+
+
+    %h4 Example App That Uses the Serilog Logging Library
+
+    %p #{link_to 'Serilog', 'https://serilog.net/'} is one logging library that supports the .NET ILogger API.
+
+    %p
+      See the
+      #{link_to 'SerilogLog example app', 'https://github.com/connamara/quickfixn/tree/master/Examples/Standalone/SerilogLog'}.
+      It demonstrates usage of a few features that the legacy QF/n loggers don't offer.
+
+    %p (This example is not intended to be an explicit endorsement of Serilog over any competitor.)
+
+
+    %h3 Implementation Notes
+
+    %h4 Distinguishing Different Categories of Logs
+
+    %p
+      This section is vital if you are configuring your log filters or
+      implementing your own logger.
+
+    %p
+      QuickFIX/n has three different categories of logs, and certain log properties
+      can be used to distinguish them:
+
+    %table
+      %tr
+        %th{width: '120px;'} Log type
+        %th Description
+        %th Filter identifiers
+      %tr
+        %th Message logs
+        %td The raw FIX messages that are sent and received.
+        %td
+          %strong Source:
+          QuickFix.SessionLogs.&lt;session-id&gt;
+          %br/
+          %strong EventId:
+          QuickFix.Logger.LogEventIds.IncomingMessage.Id
+          %br/
+          %span{style: 'margin-left: 20px;'} (7702) or .OutgoingMessage.Id (7703)
+      %tr
+        %th Event logs
+        %td
+          Contextual information about things that happen
+          %br/
+          in a session
+        %td
+          %strong Source:
+          QuickFix.SessionLogs.&lt;session-id&gt;
+          %br/
+          %strong EventId:
+          none
+      %tr
+        %th Non-session logs
+        %td
+          Unusual errors that cannot be attributed to any
+          %br/
+          specific session.
+        %td
+          %strong
+            Source:
+          %span{style: 'color: red'}
+            %em
+              %underline not
+            QuickFix.SessionLogs.*
+          %br/
+          %strong EventId:
+          none
+
+    %p
+      The #{link_to 'SerilogLog example app', 'https://github.com/connamara/quickfixn/tree/master/Examples/Standalone/SerilogLog'}
+      demonstrates a log configuration that uses these identifiers to configure its filters.
+      (This example is, of course, Serilog-specific, but should be illustrative enough that it can advice filter implementations
+      with other logging frameworks.)
+
+
+    %h4 Log Levels
+
+    %p
+      The new logging system introduces log levels to the engine's internal logging
+      (as you would expect from any modern logging system).
+
+    %h5 For message logs:
+    %p
+      All messages are logged at the <code>Info</code> level, no exceptions.
+      They are also logged with a scope "MessageType," set to the value of tag 35, if present.
+
+
+    %h5 For event logs:
+    %p
+      For release v1.14, all existing log messages have been assigned log levels
+      <code>Info</code>, <code>Warning</code>, or <code>Error</code> as appropriate.
+
+    %p
+      QuickFIX/n's event log has never been very &ldquo;noisy,&rdquo; so none of the logger calls were deemed
+      insignificant enough to count as <code>Debug</code> or <code>Trace</code>, nor was any
+      existing message deemed severe enough to be <code>critical</code> at this time.
+
+    %p
+      Future releases may add new log events at any level.
+
+
+
+    %h4 Backward compatibility with Legacy Loggers
+
+    %p
+      In v1.14, QuickFIX/n's logging implementation now uses the .NET Logger API internally.
+      However, the legacy logging interface is preserved so that everyone can
+      keep using <code>ILogFactory</code>-implementing classes such as
+      <code>FileLogFactory</code>, <code>ScreenLogFactory</code>, and the like.
+
+    %p
+      If you wish to keep using the legacy logging factories, you should not see a
+      significant change in your log outputs.

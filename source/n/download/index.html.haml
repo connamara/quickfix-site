@@ -12,10 +12,10 @@ language: n
     %h1
       The latest version
       %br
-      of QuickFIX/n is v1.13.0
+      of QuickFIX/n is v1.14.0
 
     %div.hero-download-buttons
-      = link_to('http://quickfixn.s3.amazonaws.com/quickfixn-v1.13.0.zip', class: 'loud') do
+      = link_to('http://quickfixn.s3.amazonaws.com/quickfixn-v1.14.0.zip', class: 'loud') do
         = download_icon
         \.zip
       = " "
@@ -27,20 +27,29 @@ language: n
   %div.section-inner.download-buttons-section
 
     %h2 NuGet
-    %p{style: 'margin-bottom: 30px'} (We began publishing NuGet packages starting with v1.10.0)
+
+    %div{style: 'margin-bottom: 30px'}
+      %p (We began publishing NuGet packages starting with v1.10.0)
+
+      %div{style: 'font-weight: bold; margin-top: 30px; margin-bottom: 50px;'}
+        %p{style: 'margin-bottom: 5px;'} NuGet users, please note that we changed the name of the messaging packages starting with v1.14.0!
+        %p{style: 'margin-top: 0px; margin-bottom: 5px;'} Packages no longer have a period between the digits of the FIX release numbers.
+        %p{style: 'margin-top: 0px; margin-bottom: 5px;'} For instance, “QuickFIXn.FIX4.4” is now “QuickFIXn.<u>FIX44</u>"
+        %p{style: 'margin-top: 0px; margin-bottom: 5px;'} Please update your projects accordingly!
+
     %div.download-buttons
       =link_to('https://www.nuget.org/packages/QuickFIXn.Core/', target: '_blank') do
         %div.primary-text QuickFIXn.Core
         %div.secondary-text The Engine Core
         = image_tag('arrow-up-right.svg', class: 'arrow')
       =link_to('https://www.nuget.org/packages/QuickFIXn.FIXT1.1/', target: '_blank') do
-        %div.primary-text QuickFIXn.FIXT1.1
+        %div.primary-text QuickFIXn.FIXT11
         %div.secondary-text Transport message definitions for FIX5+
         = image_tag('arrow-up-right.svg', class: 'arrow')
       -['4.0','4.1','4.2','4.3','4.4','5.0','5.0SP1','5.0SP2'].each do |ver|
-        =link_to("https://www.nuget.org/packages/QuickFIXn.FIX#{ver}/", target: '_blank') do
+        =link_to("https://www.nuget.org/packages/QuickFIXn.FIX#{ver.sub('.','')}/", target: '_blank') do
           %div.primary-text
-            = "QuickFIXn.FIX#{ver}"
+            = "QuickFIXn.FIX#{ver.sub('.','')}"
           %div.secondary-text
             = "FIX#{ver} message definitions"
           = image_tag('arrow-up-right.svg', class: 'arrow')
@@ -54,7 +63,7 @@ language: n
 
     %h2 Previous Versions
     %div.download-buttons
-      -['1.12.0','1.11.2','1.10.0','1.9.0','1.8.0','1.7.0','1.6.0'].each do |ver|
+      -['1.13.1','1.12.0','1.11.2','1.10.0','1.9.0','1.8.0','1.7.0','1.6.0'].each do |ver|
         =link_to("http://quickfixn.s3.amazonaws.com/quickfixn-v#{ver}.zip") do
           %div.primary-text
             = "v#{ver}"
