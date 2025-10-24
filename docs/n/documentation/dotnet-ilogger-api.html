@@ -1,0 +1,398 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/n Docs: Support for Microsoft.Extensions.Logging - QuickFIX Engine</title>
+<link href="/quickfix-site/stylesheets/reset.css" rel="stylesheet" />
+<link href="/quickfix-site/stylesheets/site.css" rel="stylesheet" />
+<script src="/quickfix-site/javascripts/main.js"></script>
+<link href='/quickfix-site/images/qf-favicon.png' rel='icon' sizes='16x16'>
+<link href='/quickfix-site/images/qf-favicon.png' rel='icon' sizes='192x192'>
+<link href='/quickfix-site/images/qf-favicon.png' rel='apple-touch-icon'>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/quickfix-site/" class="custom-logo-link"><img src="/quickfix-site/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>n</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>n</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/quickfix-site/n/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/quickfix-site/n/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/quickfix-site/n/download">Download</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/quickfix-site/n/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/quickfix-site/c/">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/n/" class="active">/n
+<div class='lang-subtext'>(.NET)</div>
+</a></li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/n</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+<a href="/quickfix-site/n/documentation/creating-an-application.html">Creating An Application</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/sending-messages.html">Sending Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/receiving-messages.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/repeating-groups.html">Repeating Groups</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/configuration.html">Configuration</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/example-apps.html">Example Apps</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/custom-fields-groups-messages.html">Custom Fields, Groups, and Messages</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/httpserver-tool.html">HttpServer Tool</a>
+</li>
+<li>
+<a href="/quickfix-site/n/documentation/dotnet-ilogger-api.html" class="active">New in v1.14: Logging via the .NET ILogger API</a>
+</li>
+</ul>
+
+</div>
+
+<div class='content'>
+<h2>New in v1.14: Logging via the .NET ILogger API</h2>
+<p>
+Version 1.14 introduced support for logging via the
+<a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/logging">.NET ILogger API</a>.
+</p>
+<p>
+QuickFIX/n now has constructors for
+<code>SocketInitiator</code>
+and
+<code>ThreadedSocketAcceptor</code>
+that take a paramater of type
+<code>Microsoft.Extensions.Logging.ILoggerFactory</code>.
+</p>
+<p>
+(The existing constructors that take <code>QuickFix.Logger.ILogFactory</code> are still present
+and will be supported for the foreseeable future.)
+</p>
+<p>
+We do not yet offer any built-in implementations of <code>ILoggerFactory</code>,
+but this change offers developers the option of using
+any existing logging frameworks that support this interface.
+</p>
+<p>
+<strong>Note:</strong>
+This change adds the NuGet dependency
+<code>Microsoft.Extensions.Logging.Abstractions</code>
+to QuickFIX/n.
+</p>
+<h3>Let's Get Our Terms Straight</h3>
+<p>
+Unfortunately, the terminology between the legacy QuickFIX/n logging framework
+and this new framework is similar, so let's make sure nobody's confused:
+</p>
+<table>
+<tr>
+<th></th>
+<th style='width: 270px;'>New Logging Framework</th>
+<th style='width: 270px;'>Legacy QF/n Logging Framework</th>
+</tr>
+<tr>
+<th>namespace</th>
+<td>
+<code>Microsoft.Extensions.Logging</code>
+</td>
+<td>
+<code>QuickFIX.Logger</code>
+</td>
+</tr>
+<tr>
+<th>factory<br/>interface</th>
+<td>
+<code>ILoggerFactory</code>
+</td>
+<td>
+<code>ILogFactory</code>
+</td>
+</tr>
+<tr>
+<th>logger<br/>interface</th>
+<td>
+<code>ILogger</code>
+</td>
+<td>
+<code>ILog</code>
+</td>
+</tr>
+</table>
+<h3>What Can I Do With This?</h3>
+<p>
+Instead of being limited to the pre-v1.14 built-in loggers or your own custom implementations,
+you can now use any logger implementation that supports the .NET ILogger API.
+</p>
+<h4>Simple example with Microsoft's Console Logger</h4>
+<p>
+Here is a simple example that demonstrates creating an acceptor using Microsoft's
+<a href="https://www.nuget.org/packages/Microsoft.Extensions.Logging.Console">Console logger</a>:
+<br>
+<em>
+(This is taken from the
+<a href="https://github.com/connamara/quickfixn/blob/master/Examples/Executor/Program.cs">Executor example application</a>)
+</em>
+</p>
+<pre>using ILoggerFactory loggerFactory = LoggerFactory.Create(builder =&gt;
+{
+    builder.SetMinimumLevel(LogLevel.Trace);
+    builder.AddConsole();
+});
+ThreadedSocketAcceptor acceptor =
+    new ThreadedSocketAcceptor(executorApp, storeFactory, settings, loggerFactory);</pre>
+<p>
+<strong>Note: Unfortunately, Microsoft does not provide an implementation for a file logger.</strong>
+</p>
+<h4>Example App That Uses the Serilog Logging Library</h4>
+<p><a href="https://serilog.net/">Serilog</a> is one logging library that supports the .NET ILogger API.</p>
+<p>
+See the
+<a href="https://github.com/connamara/quickfixn/tree/master/Examples/Standalone/SerilogLog">SerilogLog example app</a>.
+It demonstrates usage of a few features that the legacy QF/n loggers don't offer.
+</p>
+<p>(This example is not intended to be an explicit endorsement of Serilog over any competitor.)</p>
+<h3>Implementation Notes</h3>
+<h4>Distinguishing Different Categories of Logs</h4>
+<p>
+This section is vital if you are configuring your log filters or
+implementing your own logger.
+</p>
+<p>
+QuickFIX/n has three different categories of logs, and certain log properties
+can be used to distinguish them:
+</p>
+<table>
+<tr>
+<th width='120px;'>Log type</th>
+<th>Description</th>
+<th>Filter identifiers</th>
+</tr>
+<tr>
+<th>Message logs</th>
+<td>The raw FIX messages that are sent and received.</td>
+<td>
+<strong>Source:</strong>
+QuickFix.SessionLogs.&lt;session-id&gt;
+<br>
+<strong>EventId:</strong>
+QuickFix.Logger.LogEventIds.IncomingMessage.Id
+<br>
+<span style='margin-left: 20px;'>(7702) or .OutgoingMessage.Id (7703)</span>
+</td>
+</tr>
+<tr>
+<th>Event logs</th>
+<td>
+Contextual information about things that happen
+<br>
+in a session
+</td>
+<td>
+<strong>Source:</strong>
+QuickFix.SessionLogs.&lt;session-id&gt;
+<br>
+<strong>EventId:</strong>
+none
+</td>
+</tr>
+<tr>
+<th>Non-session logs</th>
+<td>
+Unusual errors that cannot be attributed to any
+<br>
+specific session.
+</td>
+<td>
+<strong>
+Source:
+</strong>
+<span style='color: red'>
+<em>
+<underline>not</underline>
+</em>
+QuickFix.SessionLogs.*
+</span>
+<br>
+<strong>EventId:</strong>
+none
+</td>
+</tr>
+</table>
+<p>
+The <a href="https://github.com/connamara/quickfixn/tree/master/Examples/Standalone/SerilogLog">SerilogLog example app</a>
+demonstrates a log configuration that uses these identifiers to configure its filters.
+(This example is, of course, Serilog-specific, but should be illustrative enough that it can advice filter implementations
+with other logging frameworks.)
+</p>
+<h4>Log Levels</h4>
+<p>
+The new logging system introduces log levels to the engine's internal logging
+(as you would expect from any modern logging system).
+</p>
+<h5>For message logs:</h5>
+<p>
+All messages are logged at the <code>Info</code> level, no exceptions.
+They are also logged with a scope "MessageType," set to the value of tag 35, if present.
+</p>
+<h5>For event logs:</h5>
+<p>
+For release v1.14, all existing log messages have been assigned log levels
+<code>Info</code>, <code>Warning</code>, or <code>Error</code> as appropriate.
+</p>
+<p>
+QuickFIX/n's event log has never been very &ldquo;noisy,&rdquo; so none of the logger calls were deemed
+insignificant enough to count as <code>Debug</code> or <code>Trace</code>, nor was any
+existing message deemed severe enough to be <code>critical</code> at this time.
+</p>
+<p>
+Future releases may add new log events at any level.
+</p>
+<h4>Backward compatibility with Legacy Loggers</h4>
+<p>
+In v1.14, QuickFIX/n's logging implementation now uses the .NET Logger API internally.
+However, the legacy logging interface is preserved so that everyone can
+keep using <code>ILogFactory</code>-implementing classes such as
+<code>FileLogFactory</code>, <code>ScreenLogFactory</code>, and the like.
+</p>
+<p>
+If you wish to keep using the legacy logging factories, you should not see a
+significant change in your log outputs.
+</p>
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/quickfix-site/"><img src="/quickfix-site/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/quickfix-site/">Home</a>
+</li>
+<li>
+<a href="/quickfix-site/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/quickfix-site/c/">/C++</a>
+</li>
+<li>
+<a href="/quickfix-site/go/">/Go</a>
+</li>
+<li>
+<a href="/quickfix-site/n/">/n</a>
+</li>
+<li>
+<a href="/quickfix-site/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/quickfix-site/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/quickfix-site/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>

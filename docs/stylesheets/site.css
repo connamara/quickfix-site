@@ -959,6 +959,8 @@ div.doc-main {
   padding-left: 30px;
   font-family: "Nunito Sans", sans-serif;
   font-size: 14px; }
+  div.doc-main br.sidebar-br {
+    display: none; }
   div.doc-main div.nav {
     -webkit-box-sizing: border-box;
             box-sizing: border-box;
@@ -967,6 +969,8 @@ div.doc-main {
     background-color: #eeeeee;
     padding: 10px 10px 30px 20px;
     margin-bottom: 20px; }
+    div.doc-main div.nav br.sidebar-br {
+      display: inline; }
     div.doc-main div.nav a, div.doc-main div.nav a:visited {
       color: #1c2355; }
   div.doc-main div.nav > ul > li {
@@ -1528,7 +1532,8 @@ body header div.site-branding {
             background-color: #2246b5; }
           nav ul#primary-menu li.versions ul.sub-menu div.lang-subtext {
             display: inline;
-            font-weight: 300; }
+            font-weight: 300;
+            margin-left: 6px; }
       nav ul#primary-menu li.versions:hover img.versions-arrow {
         -webkit-transform: scaleY(-1);
                 transform: scaleY(-1); }
