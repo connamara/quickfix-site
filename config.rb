@@ -2,7 +2,7 @@ configure :development do
 end
 
 configure :build do
-  set :http_prefix, '/quickfix-site/'
+  set :http_prefix, '/'
 end
 
 helpers do
