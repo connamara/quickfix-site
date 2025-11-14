@@ -1,0 +1,778 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta content='width=device-width, initial-scale=1, shrink-to-fit=no' name='viewport'>
+<title>QF/Go Docs: Getting Started&gt;Configuration - QuickFIX Engine</title>
+<link href="/stylesheets/reset.css" rel="stylesheet" />
+<link href="/stylesheets/site.css" rel="stylesheet" />
+<script src="/javascripts/main.js"></script>
+<link href='/images/qf-favicon.png' rel='icon' sizes='16x16'>
+<link href='/images/qf-favicon.png' rel='icon' sizes='192x192'>
+<link href='/images/qf-favicon.png' rel='apple-touch-icon'>
+</head>
+<body class='language-page'>
+<header id='header'>
+<div class='nav-hamburger'>
+<div class='ham-wrap'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+<div class='row'>
+<div class='header-container'>
+<div class='site-branding'>
+<a href="/" class="custom-logo-link"><img src="/images/logo-for-dark-bg.svg" alt="QuickFIX Engine Logo" width="173" height="71" />
+</a><div class='lang-version mobile'>
+<span class='slash'>/</span>
+<span class='lang'>Go</span>
+</div>
+</div>
+<nav class='site-navigation' id='site-navigation'>
+<div class='lang-version desktop'>
+<span class='lang'>Go</span>
+</div>
+<div class='primary-menu-container'>
+<ul id='primary-menu'>
+<li class='menu-item top-level lang-item' id='top-link-about'>
+<a href="/go/">About</a>
+</li>
+<li class='menu-item top-level lang-item active' id='top-link-documentation'>
+<a href="/go/documentation">Documentation</a>
+</li>
+<li class='menu-item top-level lang-item' id='top-link-download'>
+<a href="/go/releases">Releases</a>
+</li>
+<li class='menu-item top-level lang-item rounded-right' id='top-link-support'>
+<a href="/go/support">Support</a>
+</li>
+<li class='menu-item versions'>
+<span class='version-label' id='versions-sub-menu-toggler'>
+<span class='version-label-inner'>Other versions</span>
+<span>
+<img class='versions-arrow'>
+</span>
+</span>
+<ul class='sub-menu' id='versions-sub-menu'>
+<li>
+<a href="/c/">/C++
+<div class='lang-subtext'>(Python, Ruby)</div>
+</a></li>
+<li>
+<a href="/n/">/n
+<div class='lang-subtext'>(.NET)</div>
+</a></li>
+<li>
+<a href="/go/" class="active">/Go</a>
+</li>
+<li>
+<a href="/j/">/J</a>
+</li>
+</ul>
+</li>
+<li class='menu-item top-level' id='top-link-get-help'>
+<a href="/get-help/">Get Help</a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<div class='doc-hero'>
+<div class='inner'>
+<h1>Documentation for QuickFIX/Go</h1>
+</div>
+</div>
+<div class='doc-main'>
+<div class='nav'>
+<ul>
+<li>
+<a href="/go/documentation/installation.html">Installation</a>
+</li>
+<li>
+Getting Started
+<ul>
+<li>
+<a href="/go/documentation/getting-started/creating-your-application.html">Creating Your Application</a>
+</li>
+<li>
+<a href="/go/documentation/getting-started/configuration.html" class="active">Configuration &amp; Settings</a>
+</li>
+<li>
+<a href="/go/documentation/getting-started/validation.html">Validation</a>
+</li>
+</ul>
+</li>
+<li>
+Working With Messages
+<ul>
+<li>
+<a href="/go/documentation/working-with-messages/receiving.html">Receiving Messages</a>
+</li>
+<li>
+<a href="/go/documentation/working-with-messages/sending.html">Sending Messages</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="/go/documentation/resources.html">Resources</a>
+<ul>
+<li>
+<a href="/go/documentation/resources.html">API Docs</a>
+</li>
+<li>
+<a href="/go/documentation/resources.html">Example Applications</a>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+
+<div class='content'>
+<h2>Getting Started</h2>
+<h3>Configuration &amp; Settings</h3>
+<p>
+A QuickFIX/Go acceptor or initiator can maintain multiple FIX sessions.
+A FIX session is defined in QuickFIX/Go as a unique combination of a
+<strong>BeginString</strong>
+(the FIX version number), a
+<strong>SenderCompID</strong>
+(your ID), and a
+<strong>TargetCompID</strong>
+(the ID of your counterparty).  A
+<strong>SessionQualifier</strong>
+can also be used to disambiguate otherwise identical sessions.
+</p>
+<p>
+The Settings type has the ability to parse settings out of any
+<code>io.Reader</code>
+such as a file.
+If you decide to write your own components (storage for a particular database, a new kind of connection, etc.),
+you can programatically configure QuickFIX/Go using the methods of a
+<code>Settings</code>
+instance.
+</p>
+<p>
+A settings file is set up with two types of headings, a
+<strong>[DEFAULT]</strong>
+and a
+<strong>[SESSION]</strong>
+heading.
+<strong>[SESSION]</strong>
+tells QuickFIX/Go that a new Session is being defined.
+<strong>[DEFAULT]</strong>
+is a where you can define settings that all sessions use by default.
+If you do not provide a setting that QuickFIX/Go needs, calling Start on a configured Acceptor or Initiator will
+return an error telling you what setting is missing or improperly formatted.
+</p>
+<h4>Sample Settings File</h4>
+<pre># default settings for sessions
+[DEFAULT]
+ReconnectInterval=60
+SenderCompID=TW
+
+# session definition
+[SESSION]
+# inherit ReconnectInterval and SenderCompID from default
+BeginString=FIX.4.1
+TargetCompID=ARCA
+StartTime=12:30:00
+EndTime=23:30:00
+HeartBtInt=20
+SocketConnectPort=9823
+SocketConnectHost=123.123.123.123
+DataDictionary=somewhere/FIX41.xml
+
+[SESSION]
+BeginString=FIX.4.0
+TargetCompID=ISLD
+StartTime=12:00:00
+EndTime=23:00:00
+HeartBtInt=30
+SocketConnectPort=8323
+SocketConnectHost=23.23.23.23
+DataDictionary=somewhere/FIX40.xml
+
+[SESSION]
+BeginString=FIX.4.2
+TargetCompID=INCA
+StartTime=12:30:00
+EndTime=21:30:00
+# overide default setting for RecconnectInterval
+ReconnectInterval=30
+HeartBtInt=30
+SocketConnectPort=6523
+SocketConnectHost=3.3.3.3
+# (optional) alternate connection ports and hosts to cycle through on failover
+SocketConnectPort1=8392
+SocketConnectHost1=8.8.8.8
+SocketConnectPort2=2932
+SocketConnectHost2=12.12.12.12
+DataDictionary=somewhere/FIX42.xml</pre>
+<h4>Settings</h4>
+<strong>Configuration Categories</strong>
+<ul>
+<li>
+<a href="#session">Session</a>
+</li>
+<li>
+<a href="#validation">Validation</a>
+</li>
+<li>
+<a href="#initiator">Initiator</a>
+</li>
+<li>
+<a href="#acceptor">Acceptor</a>
+</li>
+<li>
+<a href="#secure-communication">Secure Communication</a>
+</li>
+<li>
+<a href="#storage">Storage</a>
+</li>
+<li>
+<a href="#logging">Logging</a>
+</li>
+</ul>
+<table class='doxtable'>
+<tr>
+<th>ID</th>
+<th>Description</th>
+<th>Valid Values</th>
+<th>Default</th>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='session'>Session</th>
+</tr>
+<tr>
+<th>BeginString</th>
+<td>Version of FIX this session should use</td>
+<td>
+<ul>
+<li>FIXT.1.1</li>
+<li>FIX.4.4</li>
+<li>FIX.4.3</li>
+<li>FIX.4.2</li>
+<li>FIX.4.1</li>
+<li>FIX.4.0</li>
+</ul>
+</td>
+<td></td>
+</tr>
+<tr>
+<th>SenderCompID</th>
+<td>Your ID as associated with this FIX session</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>SenderSubID</th>
+<td>(Optional) Your subID as associated with this FIX session</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>SenderLocationID</th>
+<td>(Optional) Your locationID as associated with this FIX session</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>TargetCompID</th>
+<td>Counter parties ID as associated with this FIX session</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>TargetSubID</th>
+<td>(Optional) Counterparty's subID as associated with this FIX session</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>TargetLocationID</th>
+<td>(Optional) Counterparty's locationID as associated with this FIX session</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>SessionQualifier</th>
+<td>Additional qualifier to disambiguate otherwise identical sessions</td>
+<td>case-sensitive alpha-numeric string</td>
+<td></td>
+</tr>
+<tr>
+<th>DefaultApplVerID</th>
+<td>
+<p>
+Required only for FIXT 1.1 (and newer).
+Ignored for earlier transport versions.
+Specifies the default application version ID for the session.
+This can either be the ApplVerID enum (see the ApplVerID field)
+or the BeginString for the default version.
+</p>
+</td>
+<td>
+<ul>
+<li>FIX.5.0SP2</li>
+<li>FIX.5.0SP1</li>
+<li>FIX.5.0</li>
+<li>FIX.4.4</li>
+<li>FIX.4.3</li>
+<li>FIX.4.2</li>
+<li>FIX.4.1</li>
+<li>FIX.4.0</li>
+<li>9</li>
+<li>8</li>
+<li>7</li>
+<li>6</li>
+<li>5</li>
+<li>4</li>
+<li>3</li>
+<li>2</li>
+</ul>
+</td>
+<td></td>
+</tr>
+<tr>
+<th>TimeZone</th>
+<td>Time zone for this session; if specified, the session start and end will be converted from this zone to UTC.</td>
+<td>
+<ul>
+<li>IANA Time zone ID (America/New_York, Asia/Tokyo, Europe/London, etc.)</li>
+<li>Local (The Zone on host)</li>
+</ul>
+</td>
+<td>UTC</td>
+</tr>
+<tr>
+<th>StartTime</th>
+<td>Time of day that this FIX session becomes activated.</td>
+<td>Time in the format of HH:MM:SS, time is represented in time zone configured by TimeZone</td>
+<td></td>
+</tr>
+<tr>
+<th>EndTime</th>
+<td>Time of day that this FIX session becomes deactivated.</td>
+<td>Time in the format of HH:MM:SS, time is represented in time zone configured by TimeZone</td>
+<td></td>
+</tr>
+<tr>
+<th>StartDay</th>
+<td>For week long sessions, the starting day of week for the session. Use in combination with StartTime.</td>
+<td>Full day of week in English, or 3 letter abbreviation (i.e. Monday and Mon are valid)</td>
+<td></td>
+</tr>
+<tr>
+<th>EndDay</th>
+<td>For week long sessions, the ending day of week for the session. Use in combination with EndTime.</td>
+<td>Full day of week in English, or 3 letter abbreviation (i.e. Monday and Mon are valid)</td>
+<td></td>
+</tr>
+<tr>
+<th>ResetOnLogon</th>
+<td>Determines if sequence numbers should be reset when recieving a logon request. Acceptors only.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>N</td>
+</tr>
+<tr>
+<th>ResetOnLogout</th>
+<td>Determines if sequence numbers should be reset to 1 after a normal logout termination.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>N</td>
+</tr>
+<tr>
+<th>ResetOnDisconnect</th>
+<td>Determines if sequence numbers should be reset to 1 after an abnormal termination.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>N</td>
+</tr>
+<tr>
+<th>RefreshOnLogon</th>
+<td>Determines if session state should be restored from persistence layer when logging on. Useful for creating hot failover sessions.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>N</td>
+</tr>
+<tr>
+<th>EnableLastMsgSeqNumProcessed</th>
+<td>Add the last message sequence number processed in the header (optional tag 369).</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>N</td>
+</tr>
+<tr>
+<th>ResendRequestChunkSize</th>
+<td>
+<p>Setting to limit the size of a resend request in case of missing messages. This is useful when the remote FIX engine does not allow to ask for more than n message for a ResendRequest.</p>
+<p>E.g. if the ResendRequestChunkSize is set to 5 and a gap of 7 messages is detected, a first resend request will be sent for 5 messages. When this gap has been filled, another resend request for 2 messages will be sent. If the ResendRequestChunkSize is set to 0, only one ResendRequest for all the missing messages will be sent.</p>
+</td>
+<td>Value must be a positive integer</td>
+<td>0 (disables splitting)</td>
+</tr>
+<tr>
+<th>TimeStampPrecision</th>
+<td>
+<p>Determines precision for timestamps in (Orig)SendingTime fields that are sent out. Only available for FIX.4.2 and greater, FIX versions earlier than FIX.4.2 will use timestamp resolution in seconds.</p>
+</td>
+<td>
+<ul>
+<li>SECONDS</li>
+<li>MILLIS</li>
+<li>MICROS</li>
+<li>NANOS</li>
+</ul>
+</td>
+<td>MILLIS</td>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='validation'>Validation</th>
+</tr>
+<tr>
+<th>DataDictionary</th>
+<td>
+<p>XML definition file for validating incoming FIX messages. If no DataDictionary is supplied, only basic message validation will be done.</p>
+<p>This setting should only be used with FIX transport versions older than FIXT.1.1. See TransportDataDictionary and AppDataDictionary for FIXT.1.1 settings.</p>
+</td>
+<td>
+<p>
+Value must be a valid XML data dictionary file. QuickFIX/Go comes with the following defaults in the
+<code>spec/</code>
+directory
+</p>
+<ul>
+<li>FIX44.xml</li>
+<li>FIX43.xml</li>
+<li>FIX42.xml</li>
+<li>FIX41.xml</li>
+<li>FIX40.xml</li>
+</ul>
+</td>
+<td></td>
+</tr>
+<tr>
+<th>TransportDataDictionary</th>
+<td>
+<p>
+XML definition file for validating admin (transport) messages.
+This setting is only valid for FIXT.1.1 (or newer) sessions.
+See DataDictionary for older transport versions (FIX.4.0 - FIX.4.4) for additional information.
+</p>
+</td>
+<td>
+<p>
+Value must be a valid XML data dictionary file, QuickFIX/Go comes with the following defaults in the
+<code>spec/</code>
+directory
+</p>
+<ul>
+<li>FIXT1.1.xml</li>
+</ul>
+</td>
+<td></td>
+</tr>
+<tr>
+<th>AppDataDictionary</th>
+<td>
+<p>XML definition file for validating application messages. This setting is only valid for FIXT.1.1 (or newer) sessions. See DataDictionary for older transport versions (FIX.4.0 - FIX.4.4) for additional information.</p>
+<p>This setting supports the possibility of a custom application data dictionary for each session. This setting would only be used with FIXT 1.1 and new transport protocols. This setting can be used as a prefix to specify multiple application dictionaries for the FIXT transport. For example:</p>
+<pre>DefaultApplVerID=FIX.4.2
+# For default application version ID
+AppDataDictionary=FIX42.xml
+# For nondefault application version ID
+# Use BeginString suffix for app version
+AppDataDictionary.FIX.4.4=FIX44.xml</pre>
+</td>
+<td>
+<p>
+Value must be a valid XML data dictionary file. QuickFIX/Go comes with the following defaults in the
+<code>spec/</code>
+directory
+</p>
+<ul>
+<li>FIX50SP2.xml</li>
+<li>FIX50SP1.xml</li>
+<li>FIX50.xml</li>
+<li>FIX44.xml</li>
+<li>FIX43.xml</li>
+<li>FIX42.xml</li>
+<li>FIX41.xml</li>
+<li>FIX40.xml</li>
+</ul>
+</td>
+<td></td>
+</tr>
+<tr>
+<th>ValidateFieldsOutOfOrder</th>
+<td>If set to N, fields that are out of order (i.e. body fields in the header, or header fields in the body) will not be rejected. Useful for connecting to systems which do not properly order fields.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>Y</td>
+</tr>
+<tr>
+<th>CheckLatency</th>
+<td>If set to Y, messages must be received from the counterparty within a defined number of seconds (see MaxLatency). It is useful to turn this off if a system uses localtime for it's timestamps instead of GMT.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>Y</td>
+</tr>
+<tr>
+<th>MaxLatency</th>
+<td>If CheckLatency is set to Y, this defines the number of seconds latency allowed for a message to be processed.</td>
+<td>Value must be positive integer.</td>
+<td>120</td>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='initiator'>Initiator</th>
+</tr>
+<tr>
+<th>ReconnectInterval</th>
+<td>Time between reconnection attempts in seconds. Only used for initiators.</td>
+<td>Value must be positive integer.</td>
+<td>30</td>
+</tr>
+<tr>
+<th>HeartBtInt</th>
+<td>Heartbeat interval in seconds. Only used for initiators.</td>
+<td>Value must be positive integer.</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketConnectPort</th>
+<td>Socket port for connecting to a session. Only used for initiators.</td>
+<td>Must be positive integer</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketConnectHost</th>
+<td>Host to connect to. Only used for initiators.</td>
+<td>Value must be a valid IPv4 or IPv6 address or a domain name</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketConnectPort&lt;n&gt;</th>
+<td>Alternate socket ports for connecting to a session for failover, where n is a positive integer. (i.e.) SocketConnectPort1, SocketConnectPort2... must be consecutive and have a matching SocketConnectHost[n].</td>
+<td>Value must be a positive integer.</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketConnectHost&lt;n&gt;</th>
+<td>Alternate socket hosts for connecting to a session for failover, where n is a positive integer. (i.e.) SocketConnectHost1, SocketConnectHost2... must be consecutive and have a matching SocketConnectPort[n].</td>
+<td>Value must be a valid IPv4 or IPv6 address or a domain name</td>
+<td></td>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='acceptor'>Acceptor</th>
+</tr>
+<tr>
+<th>SocketAcceptHost</th>
+<td>Socket host address for listening on incoming connections, only used for acceptors.</td>
+<td>Valid interface</td>
+<td>All available interfaces.</td>
+</tr>
+<tr>
+<th>SocketAcceptPort</th>
+<td>Socket port for listening to incoming connections, only used for acceptors.</td>
+<td>Value must be a positive integer, valid open socket port.</td>
+<td></td>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='secure-communication'>Secure Communication</th>
+</tr>
+<tr>
+<th>SocketPrivateKeyFile</th>
+<td>Private key to use for secure TLS connections. Must be used with SocketCertificateFile.</td>
+<td>File Path</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketCertificateFile</th>
+<td>Certificate to use for secure TLS connections. Must be used with SocketPrivateKeyFile.</td>
+<td>File Path</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketCAFile</th>
+<td>Optional root CA to use for secure TLS connections. For acceptors, client certificates will be verified against this CA. For initiators, clients will use the CA to verify the server certificate. If not configurated, initiators will verify the server certificate using the host's root CA set.</td>
+<td>File Path</td>
+<td></td>
+</tr>
+<tr>
+<th>SocketInsecureSkipVerify</th>
+<td>
+Controls whether a client verifies the server's certificate chain and host name. If InsecureSkipVerify is true, TLS accepts any certificate presented by the server and any host name in that certificate. In this mode, TLS is susceptible to man-in-the-middle attacks.
+<em>This should be used only for testing.</em>
+</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>N</td>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='storage'>Storage</th>
+</tr>
+<tr>
+<th>PersistMessages</th>
+<td>If set to N, no messages will be persisted. This will force QuickFIX/Go to always send GapFills instead of resending messages. Use this if you know you never want to resend a message. Useful for market data streams.</td>
+<td>
+<ul>
+<li>Y</li>
+<li>N</li>
+</ul>
+</td>
+<td>Y</td>
+</tr>
+<tr>
+<th>FileStorePath</th>
+<td>Directory to store sequence number and message files. Only used with FileStoreFactory.</td>
+<td>Valid directory for storing files, must have write access</td>
+<td></td>
+</tr>
+<tr>
+<th>SQLStoreDriver</th>
+<td>The name of the database driver to use. Only used with SqlStoreFactory.</td>
+<td>
+See
+<a href='https://github.com/golang/go/wiki/SQLDrivers'>https://github.com/golang/go/wiki/SQLDrivers</a>
+for the list of available drivers
+</td>
+<td></td>
+</tr>
+<tr>
+<th>SQLStoreDataSourceName</th>
+<td>The driver-specific data source name of the database to use. Only used with SqlStoreFactory.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<th>SQLStoreConnMaxLifetime</th>
+<td>
+<p>SQLStoreConnMaxLifetime sets the maximum duration of time that a database connection may be reused (see https://golang.org/pkg/database/sql/#DB.SetConnMaxLifetime). Defaults to zero, which causes connections to be reused forever. Only used with SqlStoreFactory.</p>
+<p>If your database server has a config option to close inactive connections after some duration (e.g. MySQL "wait_timeout"), set SQLStoreConnMaxLifetime to a value less than that duration.</p>
+</td>
+<td>
+<p>Example Values:</p>
+<pre># 14400 seconds
+SQLStoreConnMaxLifetime=14400s
+# 2 hours and 45 minutes
+SQLStoreConnMaxLifetime=2h45m</pre>
+</td>
+<td></td>
+</tr>
+<tr class='header-band'>
+<th colspan='4' id='logging'>Logging</th>
+</tr>
+<tr>
+<th>FileLogPath</th>
+<td>Directory to store logs.</td>
+<td>Value must be valid directory for storing files, application must have write access.</td>
+<td></td>
+</tr>
+</table>
+
+</div>
+</div>
+
+<footer class='site-footer'>
+<div class='site-footer-inner'>
+<div class='top-footer'>
+<div class='site-branding'>
+<a href="/"><img src="/images/logo-for-white-bg.png" alt="" />
+</a></div>
+<div class='menu-container'>
+<ul class='menu'>
+<li>
+<a href="/">Home</a>
+</li>
+<li>
+<a href="/get-help/">Get Help</a>
+</li>
+<li>
+<a href="/c/">/C++</a>
+</li>
+<li>
+<a href="/go/">/Go</a>
+</li>
+<li>
+<a href="/n/">/n</a>
+</li>
+<li>
+<a href="/j/">/J</a>
+</li>
+</ul>
+</div>
+<div class='link-to-fixorg'>
+<a href="https://www.fixtrading.org" target="_blank">fixtrading.org
+<svg class='svg replaced-svg' fill='none' height='11' viewBox='0 0 11 11' width='11' xmlns='http://www.w3.org/2000/svg'>
+<path d='M8.19762 10.0005H11.0011V0.0590345H1.05962V2.86254L6.19937 2.87248L0.0654678 9.00639L2.05377 10.9947L8.18767 4.86078L8.19762 10.0005Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+<div class='bottom-footer'>
+<div class='privacy-policy'>
+<a href="/privacy-policy/">Privacy Policy</a>
+</div>
+<div class='copyright'>
+FIX Engine Ltd &copy;
+2025
+| All Rights Reserved
+</div>
+<div class='sponsor'>
+<a href="https://www.connamara.com" target="_blank"><img src="/images/sponsored-by-connamara.png" alt="" />
+</a></div>
+</div>
+<script>
+  function goToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  ready(function() {
+    document.getElementById('click-to-top').onclick = goToTop;
+  });
+</script>
+<div class='hide' id='click-to-top'>
+<a href="javascript:"><svg class='svg replaced-svg' fill='none' height='16' viewBox='0 0 15 16' width='15' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5.67135 13.0473L7.65373 15.0297L14.6834 8.00001L7.65373 0.970306L5.67135 2.95268L9.29868 6.59407H0.624023V9.40595H9.29868L5.67135 13.0473Z' fill='#EC644B'></path>
+</svg>
+</a></div>
+</div>
+</footer>
+
+</body>
+</html>
