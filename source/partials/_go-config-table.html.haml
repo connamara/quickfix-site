@@ -1,0 +1,391 @@
+%strong Configuration Categories
+%ul
+  %li
+    =link_to 'Session', '#session'
+  %li
+    =link_to 'Validation', '#validation'
+  %li
+    =link_to 'Initiator', '#initiator'
+  %li
+    =link_to 'Acceptor', '#acceptor'
+  %li
+    =link_to 'Secure Communication', '#secure-communication'
+  %li
+    =link_to 'Storage', '#storage'
+  %li
+    =link_to 'Logging', '#logging'
+
+%table.doxtable
+
+  %tr
+    %th ID
+    %th Description
+    %th Valid Values
+    %th Default
+
+  %tr.header-band
+    %th#session{:colspan => "4"} Session
+  %tr
+    %th BeginString
+    %td Version of FIX this session should use
+    %td
+      %ul
+        %li FIXT.1.1
+        %li FIX.4.4
+        %li FIX.4.3
+        %li FIX.4.2
+        %li FIX.4.1
+        %li FIX.4.0
+    %td
+  %tr
+    %th SenderCompID
+    %td Your ID as associated with this FIX session
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th SenderSubID
+    %td (Optional) Your subID as associated with this FIX session
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th SenderLocationID
+    %td (Optional) Your locationID as associated with this FIX session
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th TargetCompID
+    %td Counter parties ID as associated with this FIX session
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th TargetSubID
+    %td (Optional) Counterparty's subID as associated with this FIX session
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th TargetLocationID
+    %td (Optional) Counterparty's locationID as associated with this FIX session
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th SessionQualifier
+    %td Additional qualifier to disambiguate otherwise identical sessions
+    %td case-sensitive alpha-numeric string
+    %td
+  %tr
+    %th DefaultApplVerID
+    %td
+      %p
+        Required only for FIXT 1.1 (and newer).
+        Ignored for earlier transport versions.
+        Specifies the default application version ID for the session.
+        This can either be the ApplVerID enum (see the ApplVerID field)
+        or the BeginString for the default version.
+    %td
+      %ul
+        %li FIX.5.0SP2
+        %li FIX.5.0SP1
+        %li FIX.5.0
+        %li FIX.4.4
+        %li FIX.4.3
+        %li FIX.4.2
+        %li FIX.4.1
+        %li FIX.4.0
+        %li 9
+        %li 8
+        %li 7
+        %li 6
+        %li 5
+        %li 4
+        %li 3
+        %li 2
+    %td
+  %tr
+    %th TimeZone
+    %td Time zone for this session; if specified, the session start and end will be converted from this zone to UTC.
+    %td
+      %ul
+        %li IANA Time zone ID (America/New_York, Asia/Tokyo, Europe/London, etc.)
+        %li Local (The Zone on host)
+    %td UTC
+  %tr
+    %th StartTime
+    %td Time of day that this FIX session becomes activated.
+    %td Time in the format of HH:MM:SS, time is represented in time zone configured by TimeZone
+    %td
+  %tr
+    %th EndTime
+    %td Time of day that this FIX session becomes deactivated.
+    %td Time in the format of HH:MM:SS, time is represented in time zone configured by TimeZone
+    %td
+  %tr
+    %th StartDay
+    %td For week long sessions, the starting day of week for the session. Use in combination with StartTime.
+    %td Full day of week in English, or 3 letter abbreviation (i.e. Monday and Mon are valid)
+    %td
+  %tr
+    %th EndDay
+    %td For week long sessions, the ending day of week for the session. Use in combination with EndTime.
+    %td Full day of week in English, or 3 letter abbreviation (i.e. Monday and Mon are valid)
+    %td
+  %tr
+    %th ResetOnLogon
+    %td Determines if sequence numbers should be reset when recieving a logon request. Acceptors only.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td N
+  %tr
+    %th ResetOnLogout
+    %td Determines if sequence numbers should be reset to 1 after a normal logout termination.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td N
+  %tr
+    %th ResetOnDisconnect
+    %td Determines if sequence numbers should be reset to 1 after an abnormal termination.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td N
+  %tr
+    %th RefreshOnLogon
+    %td Determines if session state should be restored from persistence layer when logging on. Useful for creating hot failover sessions.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td N
+  %tr
+    %th EnableLastMsgSeqNumProcessed
+    %td Add the last message sequence number processed in the header (optional tag 369).
+    %td
+      %ul
+        %li Y
+        %li N
+    %td N
+  %tr
+    %th ResendRequestChunkSize
+    %td
+      %p Setting to limit the size of a resend request in case of missing messages. This is useful when the remote FIX engine does not allow to ask for more than n message for a ResendRequest.
+      %p E.g. if the ResendRequestChunkSize is set to 5 and a gap of 7 messages is detected, a first resend request will be sent for 5 messages. When this gap has been filled, another resend request for 2 messages will be sent. If the ResendRequestChunkSize is set to 0, only one ResendRequest for all the missing messages will be sent.
+    %td Value must be a positive integer
+    %td 0 (disables splitting)
+  %tr
+    %th TimeStampPrecision
+    %td
+      %p Determines precision for timestamps in (Orig)SendingTime fields that are sent out. Only available for FIX.4.2 and greater, FIX versions earlier than FIX.4.2 will use timestamp resolution in seconds.
+    %td
+      %ul
+        %li SECONDS
+        %li MILLIS
+        %li MICROS
+        %li NANOS
+    %td MILLIS
+  %tr.header-band
+    %th#validation{:colspan => '4'} Validation
+  %tr
+    %th DataDictionary
+    %td
+      %p XML definition file for validating incoming FIX messages. If no DataDictionary is supplied, only basic message validation will be done.
+      %p This setting should only be used with FIX transport versions older than FIXT.1.1. See TransportDataDictionary and AppDataDictionary for FIXT.1.1 settings.
+    %td
+      %p
+        Value must be a valid XML data dictionary file. QuickFIX/Go comes with the following defaults in the
+        %code spec/
+        directory
+      %ul
+        %li FIX44.xml
+        %li FIX43.xml
+        %li FIX42.xml
+        %li FIX41.xml
+        %li FIX40.xml
+    %td
+  %tr
+    %th TransportDataDictionary
+    %td
+      %p
+        XML definition file for validating admin (transport) messages.
+        This setting is only valid for FIXT.1.1 (or newer) sessions.
+        See DataDictionary for older transport versions (FIX.4.0 - FIX.4.4) for additional information.
+    %td
+      %p
+        Value must be a valid XML data dictionary file, QuickFIX/Go comes with the following defaults in the
+        %code spec/
+        directory
+      %ul
+        %li FIXT1.1.xml
+    %td
+  %tr
+    %th AppDataDictionary
+    %td
+      %p XML definition file for validating application messages. This setting is only valid for FIXT.1.1 (or newer) sessions. See DataDictionary for older transport versions (FIX.4.0 - FIX.4.4) for additional information.
+      %p This setting supports the possibility of a custom application data dictionary for each session. This setting would only be used with FIXT 1.1 and new transport protocols. This setting can be used as a prefix to specify multiple application dictionaries for the FIXT transport. For example:
+      %pre
+        :escaped
+          DefaultApplVerID=FIX.4.2
+          # For default application version ID
+          AppDataDictionary=FIX42.xml
+          # For nondefault application version ID
+          # Use BeginString suffix for app version
+          AppDataDictionary.FIX.4.4=FIX44.xml
+    %td
+      %p
+        Value must be a valid XML data dictionary file. QuickFIX/Go comes with the following defaults in the
+        %code spec/
+        directory
+      %ul
+        %li FIX50SP2.xml
+        %li FIX50SP1.xml
+        %li FIX50.xml
+        %li FIX44.xml
+        %li FIX43.xml
+        %li FIX42.xml
+        %li FIX41.xml
+        %li FIX40.xml
+    %td
+  %tr
+    %th ValidateFieldsOutOfOrder
+    %td If set to N, fields that are out of order (i.e. body fields in the header, or header fields in the body) will not be rejected. Useful for connecting to systems which do not properly order fields.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td Y
+  %tr
+    %th CheckLatency
+    %td If set to Y, messages must be received from the counterparty within a defined number of seconds (see MaxLatency). It is useful to turn this off if a system uses localtime for it's timestamps instead of GMT.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td Y
+  %tr
+    %th MaxLatency
+    %td If CheckLatency is set to Y, this defines the number of seconds latency allowed for a message to be processed.
+    %td Value must be positive integer.
+    %td 120
+  %tr.header-band
+    %th#initiator{:colspan => '4'} Initiator
+  %tr
+    %th ReconnectInterval
+    %td Time between reconnection attempts in seconds. Only used for initiators.
+    %td Value must be positive integer.
+    %td 30
+  %tr
+    %th HeartBtInt
+    %td Heartbeat interval in seconds. Only used for initiators.
+    %td Value must be positive integer.
+    %td
+  %tr
+    %th SocketConnectPort
+    %td Socket port for connecting to a session. Only used for initiators.
+    %td Must be positive integer
+    %td
+  %tr
+    %th SocketConnectHost
+    %td Host to connect to. Only used for initiators.
+    %td Value must be a valid IPv4 or IPv6 address or a domain name
+    %td
+  %tr
+    %th SocketConnectPort&lt;n&gt;
+    %td Alternate socket ports for connecting to a session for failover, where n is a positive integer. (i.e.) SocketConnectPort1, SocketConnectPort2... must be consecutive and have a matching SocketConnectHost[n].
+    %td Value must be a positive integer.
+    %td
+  %tr
+    %th SocketConnectHost&lt;n&gt;
+    %td Alternate socket hosts for connecting to a session for failover, where n is a positive integer. (i.e.) SocketConnectHost1, SocketConnectHost2... must be consecutive and have a matching SocketConnectPort[n].
+    %td Value must be a valid IPv4 or IPv6 address or a domain name
+    %td
+  %tr.header-band
+    %th#acceptor{:colspan => '4'} Acceptor
+  %tr
+    %th SocketAcceptHost
+    %td Socket host address for listening on incoming connections, only used for acceptors.
+    %td Valid interface
+    %td All available interfaces.
+  %tr
+    %th SocketAcceptPort
+    %td Socket port for listening to incoming connections, only used for acceptors.
+    %td Value must be a positive integer, valid open socket port.
+    %td
+  %tr.header-band
+    %th#secure-communication{:colspan => '4'} Secure Communication
+  %tr
+    %th SocketPrivateKeyFile
+    %td Private key to use for secure TLS connections. Must be used with SocketCertificateFile.
+    %td File Path
+    %td
+  %tr
+    %th SocketCertificateFile
+    %td Certificate to use for secure TLS connections. Must be used with SocketPrivateKeyFile.
+    %td File Path
+    %td
+  %tr
+    %th SocketCAFile
+    %td Optional root CA to use for secure TLS connections. For acceptors, client certificates will be verified against this CA. For initiators, clients will use the CA to verify the server certificate. If not configurated, initiators will verify the server certificate using the host's root CA set.
+    %td File Path
+    %td
+  %tr
+    %th SocketInsecureSkipVerify
+    %td
+      Controls whether a client verifies the server's certificate chain and host name. If InsecureSkipVerify is true, TLS accepts any certificate presented by the server and any host name in that certificate. In this mode, TLS is susceptible to man-in-the-middle attacks.
+      %em This should be used only for testing.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td N
+  %tr.header-band
+    %th#storage{:colspan => '4'} Storage
+  %tr
+    %th PersistMessages
+    %td If set to N, no messages will be persisted. This will force QuickFIX/Go to always send GapFills instead of resending messages. Use this if you know you never want to resend a message. Useful for market data streams.
+    %td
+      %ul
+        %li Y
+        %li N
+    %td Y
+  %tr
+    %th FileStorePath
+    %td Directory to store sequence number and message files. Only used with FileStoreFactory.
+    %td Valid directory for storing files, must have write access
+    %td
+  %tr
+    %th SQLStoreDriver
+    %td The name of the database driver to use. Only used with SqlStoreFactory.
+    %td
+      See
+      %a{:href => "https://github.com/golang/go/wiki/SQLDrivers"} https://github.com/golang/go/wiki/SQLDrivers
+      for the list of available drivers
+    %td
+  %tr
+    %th SQLStoreDataSourceName
+    %td The driver-specific data source name of the database to use. Only used with SqlStoreFactory.
+    %td
+    %td
+  %tr
+    %th SQLStoreConnMaxLifetime
+    %td
+      %p SQLStoreConnMaxLifetime sets the maximum duration of time that a database connection may be reused (see https://golang.org/pkg/database/sql/#DB.SetConnMaxLifetime). Defaults to zero, which causes connections to be reused forever. Only used with SqlStoreFactory.
+      %p If your database server has a config option to close inactive connections after some duration (e.g. MySQL "wait_timeout"), set SQLStoreConnMaxLifetime to a value less than that duration.
+    %td
+      %p Example Values:
+      %pre
+        :escaped
+          # 14400 seconds
+          SQLStoreConnMaxLifetime=14400s
+          # 2 hours and 45 minutes
+          SQLStoreConnMaxLifetime=2h45m
+    %td
+  %tr.header-band
+    %th#logging{:colspan => '4'} Logging
+  %tr
+    %th FileLogPath
+    %td Directory to store logs.
+    %td Value must be valid directory for storing files, application must have write access.
+    %td

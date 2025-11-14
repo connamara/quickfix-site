@@ -1,0 +1,48 @@
+---
+title: "QF/Go Docs: Installation - QuickFIX Engine"
+layout: language-page
+language: go 
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/Go
+
+%div.doc-main
+  = partial(:'partials/go-docs-nav')
+
+  %div.content
+    %h2 Installation
+
+    %h3 Build and Install
+    %p
+      QuickFIX/Go requires Go to be installed on your machine (version 1.6+ is <em>required</em>).
+      To install QuickFIX/Go and its dependencies, use <code>go get</code>:
+ 
+    %pre go get github.com/quickfixgo/quickfix
+
+
+    %h3 Staying Up To Date
+    %p
+      To update QuickFIX/Go to the latest version, use:
+ 
+      %pre go get -u github.com/quickfixgo/quickfix
+
+
+    %h3 Generating QuickFIX/Go Databases
+    %p
+      Everything needed to generate your database is in the
+      %code _sql
+      directory.
+      For MySQL, there are the script and batch files
+      %code create.sh
+      and <code>create.bat</code>.
+      These scripts will work on a newly installed MySQL database with default permissions.
+      The scripts will try to generate the database using the root MySQL account with no password.
+      If you need to use a different account or need a password, you will have to edit the script.
+      To select a different user, simply change 'root' to another user.
+      To add a password, use pass the
+      %code -p
+      option after the username.
+      Similar scripts are provided for MSSQL, PostgreSQL and Oracle.
+    
