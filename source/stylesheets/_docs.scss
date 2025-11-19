@@ -268,3 +268,19 @@ div.doc-main div.content table.doxtable {
         text-align: center;
     }
 }
+
+div.doc-main div.arrow-link {
+    font-family: "Kanit", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-size: 24px;
+
+    a {
+        color: $loud-text;
+        text-decoration: none;
+    }
+    a:hover {
+        color: $loud-text;
+    }
+}
+
