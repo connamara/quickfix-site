@@ -38,18 +38,26 @@ div.doc-main {
         max-width: 180px;
         min-width: 180px;
         background-color: #eeeeee;
-        padding: 10px 10px 30px 20px;
+        padding: 15px 10px 30px 10px;
         margin-bottom: 20px;
 
         a, a:visited {
             color: $standard-text-color;
         }
+
+        .active {
+            background-color: orange; // the $loud-text orange is too red here
+        }
+
+        ul, li, a { border-radius: 5px; }
     }
 
     div.nav > ul > li {
         font-weight: bold;
         font-size: 16px;
-        padding-top: 20px;
+        padding-top: 10px;
+        padding-left: 10px;
+        padding-bottom: 10px;
         line-height: 1.2;
 
         ul {
@@ -64,17 +72,12 @@ div.doc-main {
                 padding: 5px 5px 5px 10px;
                 display: block;
             }
-
-            a.active {
-              background-color: orange;
-            }
         }
     }
 
     // These two entries target the top-level links (for QF/n), not the second-level links (for QF/C++)
     div.nav > ul > li > a { display: block; }
     div.nav > ul > li > a.active {
-        background-color: orange;
         margin: -10px 0 -10px -10px;
         padding: 10px 0 10px 10px;
     }
