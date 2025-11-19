@@ -17,10 +17,12 @@
         = link_to 'Receiving Messages', '/go/documentation/working-with-messages/receiving.html', class: current_page.url.include?('receiving') && 'active'
       %li
         = link_to 'Sending Messages', '/go/documentation/working-with-messages/sending.html', class: current_page.url.include?('sending') && 'active'
-  %li
+
+  %li{class: current_page.url.include?('resources') && 'active'}
     = link_to 'Resources', '/go/documentation/resources.html', class: current_page.url.include?('resources') && 'active'
+
     %ul
       %li
-        = link_to 'API Docs', '/go/documentation/resources.html', class: current_page.url.include?('resources') && 'active'
+        = link_to 'API Docs', '/go/documentation/resources.html'
       %li
         = link_to 'Example Applications', '/go/documentation/resources.html', class: current_page.url.include?('resources') && 'active'
