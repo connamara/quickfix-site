@@ -6,7 +6,7 @@ language: n
 
 :javascript
   ready(function() {
-    document.getElementById('jump-to-mailing-list').addEventListener('click', function(){ smoothScrollTo('mailing-list') })
+    document.getElementById('jump-to-socials').addEventListener('click', function(){ smoothScrollTo('socials') })
     document.getElementById('jump-to-stackoverflow').addEventListener('click', function(){ smoothScrollTo('stackoverflow') })
     document.getElementById('jump-to-github').addEventListener('click', function(){ smoothScrollTo('github') })
   });
@@ -25,9 +25,9 @@ language: n
   %div.nav-links-wrapper
     %div.nav-links-inner
       %div.nav-links
-        =link_to('javascript:', id: 'jump-to-mailing-list') do
+        =link_to('javascript:', id: 'jump-to-socials') do
           %div.link-content
-            %div.text Mailing list
+            %div.text Announcements &amp; Discussions
             =image_tag('arrow-down.svg')
         =link_to('javascript:', id: 'jump-to-stackoverflow') do
           %div.link-content
@@ -39,9 +39,36 @@ language: n
             =image_tag('arrow-down.svg')
           
 
-  %div.main.section.odd.first-section#mailing-list
+  %div.main.section.odd.first-section#socials
     %div.section-inner
-      %h2 Mailing list
+      %h2 Announcements &amp; Discussions
+
+      %h3 Socials
+
+
+      %div.socials
+        %p QuickFIX/n has established a presence on multiple platforms.  
+
+        %ul
+          %li
+            = image_tag('Bluesky_Logo.svg', alt: 'Bluesky logo')
+            Follow
+            = link_to('@QuickFIXn.bsky.social', 'https://bsky.app/profile/quickfixn.bsky.social')
+            on Bluesky
+          %li
+            = image_tag('Reddit_Icon_2Color_FullBleed.svg', alt: 'Reddit logo', style: 'border-radius: 5px;')
+            Check out 
+            = link_to('the r/QuickFIXn subreddit', 'https://reddit.com/r/QuickFIXn')
+            on Reddit
+          %li
+            = image_tag('linkedin.svg', alt: 'Bluesky logo')
+            Join
+            = link_to('our QuickFIXn group', 'https://www.linkedin.com/groups/4745848/')
+            on LinkedIn
+
+
+      %h3 Mailing list
+
       %p
         Our
         =link_to('mailing list', 'http://lists.quickfixn.com/listinfo.cgi/quickfixn-quickfixn.com')
@@ -49,9 +76,15 @@ language: n
         It's the preferred method of user support from the QF/n team.
 
       %p
-        Sign up there or send an email to:
+        Sign up at the link or send an email to
         %code quickfixn-subscribe@lists.quickfixn.com
         to subscribe.
+        %br/
+        %span{style: 'color: #ff0000'}
+          %strong Note:
+          This list has recently started failing to send to users with Gmail.com addresses.  We are working on this.
+
+
 
       %div.bang-container
         = image_tag('bang-circle.svg')
@@ -72,14 +105,15 @@ language: n
 
       %p
         There are several developers that monitor QuickFIX/n questions on
-        #{link_to('https://stackoverflow.com', 'StackOverflow')}.
+        #{link_to('StackOverflow', 'https://stackoverflow.com/questions/tagged/quickfixn')}.
         %br/
         Just post your question and tag it
         %strong &ldquo;quickfixn&rdquo;!
 
       %div.arrow-link
-        =link_to('https://stackoverflow.com', target: '_blank') do
-          Go to StackOverflow
+        =link_to('https://stackoverflow.com/questions/tagged/quickfixn', target: '_blank') do
+          Go to
+          = image_tag('stackoverflow-logo.svg', alt: 'StackOverflow logo', height: '30', width: '150', style: 'margin: 0 0 0 5px; vertical-align: top')
           = arrow_up_right
 
   %div.section.odd.third-section#github
