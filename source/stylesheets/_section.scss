@@ -43,6 +43,14 @@ div.section {
         }
     }
 
+    h3 {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+	margin-bottom: 10px;
+    }
+
     p+h1, p+h2, p+h3,
     div+h1, div+h2, div+h3 {
         margin-top: 70px;
@@ -77,6 +85,21 @@ div.section {
         @media (max-width: 767px) {
             padding-left: 23px;
             padding-right: 23px;
+        }
+    }
+
+    div.socials {
+        ul {
+            list-style: none;
+            li {
+                margin-top: 22px;
+            }
+        }
+        img {
+            height: 32px;
+            width: 32px;
+            margin-right: 10px;
+            vertical-align: top;
         }
     }
 }
