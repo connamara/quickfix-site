@@ -352,11 +352,23 @@ language: n
             %strong Note:
             This is a global setting.  This setting will apply to ALL sessions.
         %td.valid
-          An value that is a valid parameter to `System.Text.Encoding.GetEncoding()` on your platform.
+          An value that is a valid parameter to
+          %code System.Text.Encoding.GetEncoding()
+          on your platform.
           For instance: iso-8859-1, windows-1251, utf-8
         %td.default iso-8859-1
-
-
+      %tr
+        %th CmeEnhancedResend
+        %td.description
+          %p The session should operate using CME's Enhanced Resend procedures.
+          %p
+            See
+            = link_to 'CME Enhanced Resend', root_url('/n/documentation/cme-enhanced-resend.html')
+            for more information.
+        %td.valid
+          %div Y
+          %div N
+        %td.default N
 
 
     %h4#validation Validation

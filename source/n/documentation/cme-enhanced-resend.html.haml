@@ -1,0 +1,115 @@
+---
+title: "QF/n Docs: CME Enhanced Resend"
+layout: language-page
+language: n
+---
+
+%div.doc-hero
+  %div.inner
+    %h1 Documentation for QuickFIX/n
+
+%div.doc-main
+  = partial(:'partials/n-docs-nav')
+
+  %div.content
+    %h2 Experimental/Unreleased: CME Enhanced Resend
+
+    %p
+      %strong
+        This feature is experimental.
+        The implementation and documentation is subject to change.
+        This code is in the master branch
+        (#{link_to 'PR #986', 'https://github.com/connamara/quickfixn/pull/986'}, merged 2026Jan28)
+        and will likely be in v1.14.1 or higher.
+
+    %p
+      QuickFIX/n now has experimental support for CME Enhanced Resend functionality.
+      A customer of ours contracted us to write this functionality for a prototype QF/n app,
+      and generously allowed us to integrate that work into the public source of QuickFIX/n.
+
+    %p
+      Please try it out, but (as always) do diligent testing on your software before putting it into production.
+
+    %p
+      For an explanation of EnhancedResend behavior, see the CME documentation for
+      =link_to 'Drop Copy 4.0 Session Layer - Resend Request', 'https://cmegroupclientsite.atlassian.net/wiki/x/FICnJw'
+
+
+    %h2 What Is Needed to Connect to CME
+
+    %h3 Step 1: Implement CME's "Secure Logon" Procedure
+
+    %p
+      %strong QuickFIX/n doesn't provide this part right now.
+
+    %p
+      CME requires Login messages to include some HMAC-calculated fields,
+      and this prodedure is wholly separate from EnhancedResend.
+      This implementation has not yet been contributed to QuickFIX/n,
+      so you'll have to implement it yourself.
+
+    %p
+      See the CME docs
+      =link_to 'Drop Copy 4.0 Session Layer - Logon Procedure', 'https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/665092109/Drop+Copy+4.0+Session+Layer+-+Logon#Logon-Procedure'
+      for technical specifications and code samples about that.
+
+
+    %h3 Step 2: Configuration
+
+    %p Use these settings to enable CME Enhanced Resend behavior:
+
+    %pre
+      :escaped
+        CmeEnhancedResend=Y
+        MaxMessagesInResendRequest=<2500 or less>
+        EnableLastMsgSeqNumProcessed=Y
+
+    -#
+      Possibly needed?
+      RequiresOrigSendingTime=N
+      (It allows SequenceReset messages and PossDup messages to be accepted if they lack 122,
+      but I don't see examples of that in my Autocert success logs)
+
+    %p
+      An explanation of these settings:
+
+    %ul
+      %li
+        %strong CmeEnhancedResend
+        \- causes two behavior changes needed for compliance:
+        %ul
+          %li
+            When CME sends a Logout with 789/NextExpectedMsgSeqNum=1,
+            then the logout response must be seq=1,
+            and the following login message must be seq=2.
+          %li Enable CME's variant gap-fill behavior
+      %li
+        %strong MaxMessagesInResendRequest
+        \- CME requires this, and it must be 2500 or less
+      %li
+        %strong EnableLastMsgSeqNumProcessed - CME wants tag 369 (LastMsgSeqNumProcessed) in message headers
+
+
+    %h3 Step 3: Be aware that CME includes NextExpectedMsgSeqNum (789) in the body of CME's Logout message
+
+    %p
+      You don't need to do anything, but you should be aware.
+    %p
+      This tag is probably not in your DataDictionary for the Logout message,
+      but it's okay &mdash; the engine will not reject it.
+
+
+    %h3 Step 4: DataDictionary customizations (if using FIX4.2)
+
+    %p CME uses the "XMLNonFIX" message, type <code>n</code>, which wasn't introduced until FIX4.3.
+
+    %p FIX4.2 applications will need it added to their DataDictionary.
+      
+    %p
+      Add this message definition:
+      %pre
+        :escaped
+          <message name="XMLnonFIX" msgtype="n" msgcat="admin">
+            <!-- this message has no body fields -->
+          </message>
+
