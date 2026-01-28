@@ -115,6 +115,9 @@
 <li>
 <a href="/n/documentation/dotnet-ilogger-api.html">New in v1.14: Logging via the .NET ILogger API</a>
 </li>
+<li>
+<a href="/n/documentation/cme-enhanced-resend.html">Experimental / Unreleased: CME Enhanced Resend</a>
+</li>
 </ul>
 
 </div>
@@ -534,10 +537,28 @@ This is a global setting.  This setting will apply to ALL sessions.
 </p>
 </td>
 <td class='valid'>
-An value that is a valid parameter to `System.Text.Encoding.GetEncoding()` on your platform.
+An value that is a valid parameter to
+<code>System.Text.Encoding.GetEncoding()</code>
+on your platform.
 For instance: iso-8859-1, windows-1251, utf-8
 </td>
 <td class='default'>iso-8859-1</td>
+</tr>
+<tr>
+<th>CmeEnhancedResend</th>
+<td class='description'>
+<p>The session should operate using CME's Enhanced Resend procedures.</p>
+<p>
+See
+<a href="/n/documentation/cme-enhanced-resend.html">CME Enhanced Resend</a>
+for more information.
+</p>
+</td>
+<td class='valid'>
+<div>Y</div>
+<div>N</div>
+</td>
+<td class='default'>N</td>
 </tr>
 </table>
 <h4 id='validation'>Validation</h4>
