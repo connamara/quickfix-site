@@ -87,7 +87,8 @@ language: n
         %strong MaxMessagesInResendRequest
         \- CME requires this, and it must be 2500 or less
       %li
-        %strong EnableLastMsgSeqNumProcessed - CME wants tag 369 (LastMsgSeqNumProcessed) in message headers
+        %strong EnableLastMsgSeqNumProcessed
+        \- CME wants tag 369 (LastMsgSeqNumProcessed) in message headers
 
 
     %h3 Step 3: Be aware that CME includes NextExpectedMsgSeqNum (789) in the body of CME's Logout message
