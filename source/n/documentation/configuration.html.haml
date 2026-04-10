@@ -483,7 +483,7 @@ language: n
           ValidateFieldsHaveValues
         %td.description
           %p
-            If set to N, fields without values (e.g. "<code>|44=|</code>", i.e. nothing after the "=")
+            If set to N, fields without values (e.g. "<code>|44=|</code>", with nothing after the equal sign)
             will not be rejected. Useful for connecting to systems that improperly send empty tags.
           %p
             %strong Warning: The QF/n engine will not try to convert empty strings to non-string types.
@@ -799,8 +799,8 @@ language: n
         %td.valid Valid directory for storing files, must have write access
         %td.default
           Value of
-          %tt FileLogPath
-          if present, else "log".
+          %strong FileLogPath
+          if present, else "log"
       %tr
         %th
           ScreenLogShowIncoming
@@ -825,6 +825,32 @@ language: n
           %div Y
           %div N
         %td.default N
+      %tr
+        %th
+          RedactFieldsInLogs
+        %td.description
+          %p Specifies tags whose values will be redacted in logs.  May be desired for fields such as tag 554 (Password).
+          %p In logs, such values will be replaced with the the value specified by config <strong>RedactionLogText</strong>.
+          %p e.g. a log of <code>554=p@ssw0rd</code> will be replaced with <code>554=&lt;redacted&gt;</code>
+        %td.valid
+          Comma-separated list of ints, e.g.
+          %br/
+          "<code>554</code>" or
+          %br/
+          "<code>553,554,925</code>"
+        %td.default -
+      %tr
+        %th
+          RedactionLogText
+        %td.description
+          What to display for values redacted by the
+          %strong RedactFieldsInLogs
+          config setting.
+        %td.valid
+          A string
+        %td.default
+          "&lt;redacted&gt;"
+
 
 
 
