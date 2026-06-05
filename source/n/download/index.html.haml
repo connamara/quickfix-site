@@ -12,10 +12,10 @@ language: n
     %h1
       The latest version
       %br
-      of QuickFIX/n is v1.14.0
+      of QuickFIX/n is v1.14.1
 
     %div.hero-download-buttons
-      = link_to('http://quickfixn.s3.amazonaws.com/quickfixn-v1.14.0.zip', class: 'loud') do
+      = link_to('http://quickfixn.s3.amazonaws.com/quickfixn-v1.14.1.zip', class: 'loud') do
         = download_icon
         \.zip
       = " "
@@ -29,8 +29,6 @@ language: n
     %h2 NuGet
 
     %div{style: 'margin-bottom: 30px'}
-      %p (We began publishing NuGet packages starting with v1.10.0)
-
       %div{style: 'font-weight: bold; margin-top: 30px; margin-bottom: 50px;'}
         %p{style: 'margin-bottom: 5px;'} NuGet users, please note that we changed the name of the messaging packages starting with v1.14.0!
         %p{style: 'margin-top: 0px; margin-bottom: 5px;'} Packages no longer have a period between the digits of the FIX release numbers.
@@ -63,7 +61,7 @@ language: n
 
     %h2 Previous Versions
     %div.download-buttons
-      -['1.13.1','1.12.0','1.11.2','1.10.0','1.9.0','1.8.0','1.7.0','1.6.0'].each do |ver|
+      -['1.14.0','1.13.1','1.12.0','1.11.2','1.10.0','1.9.0','1.8.0','1.7.0','1.6.0'].each do |ver|
         =link_to("http://quickfixn.s3.amazonaws.com/quickfixn-v#{ver}.zip") do
           %div.primary-text
             = "v#{ver}"

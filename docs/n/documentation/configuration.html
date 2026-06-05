@@ -707,7 +707,7 @@ ValidateFieldsHaveValues
 </th>
 <td class='description'>
 <p>
-If set to N, fields without values (e.g. "<code>|44=|</code>", i.e. nothing after the "=")
+If set to N, fields without values (e.g. "<code>|44=|</code>", with nothing after the equal sign)
 will not be rejected. Useful for connecting to systems that improperly send empty tags.
 </p>
 <p>
@@ -1105,8 +1105,8 @@ DebugFileLogPath
 <td class='valid'>Valid directory for storing files, must have write access</td>
 <td class='default'>
 Value of
-<tt>FileLogPath</tt>
-if present, else "log".
+<strong>FileLogPath</strong>
+if present, else "log"
 </td>
 </tr>
 <tr>
@@ -1141,6 +1141,40 @@ ScreenLogShowEvents
 <div>N</div>
 </td>
 <td class='default'>N</td>
+</tr>
+<tr>
+<th>
+RedactFieldsInLogs
+</th>
+<td class='description'>
+<p>Specifies tags whose values will be redacted in logs.  May be desired for fields such as tag 554 (Password).</p>
+<p>In logs, such values will be replaced with the the value specified by config <strong>RedactionLogText</strong>.</p>
+<p>e.g. a log of <code>554=p@ssw0rd</code> will be replaced with <code>554=&lt;redacted&gt;</code></p>
+</td>
+<td class='valid'>
+Comma-separated list of ints, e.g.
+<br>
+"<code>554</code>" or
+<br>
+"<code>553,554,925</code>"
+</td>
+<td class='default'>-</td>
+</tr>
+<tr>
+<th>
+RedactionLogText
+</th>
+<td class='description'>
+What to display for values redacted by the
+<strong>RedactFieldsInLogs</strong>
+config setting.
+</td>
+<td class='valid'>
+A string
+</td>
+<td class='default'>
+"&lt;redacted&gt;"
+</td>
 </tr>
 </table>
 <h4 id='ssl'>SSL</h4>
