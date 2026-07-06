@@ -849,9 +849,19 @@ language: n
         %td.valid
           A string
         %td.default
-          "&lt;redacted&gt;"
-
-
+          &lt;redacted&gt;
+      %tr
+        %th
+          FieldSeparatorInMessageLogs
+        %td.description
+          %p Specify an alternate field-separator char to replace the non-visible SOH char in logs (and ONLY in logs).
+          %p
+            WARNING: This is a naive replacement implementation.  In the rare case that SOH appears in binary-data fields,
+            you will see those replaced as well.
+        %td.valid
+          A single character
+        %td.default
+          |
 
 
     %h4#ssl SSL
