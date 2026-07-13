@@ -10,6 +10,12 @@ body {
   body p {
     font-family: "Nunito Sans", sans-serif; }
 
+div.target-with-offset {
+  display: block;
+  position: relative;
+  top: -100px;
+  visibility: hidden; }
+
 h1, h2, h3, h4 {
   -webkit-transition: 0.3s all;
   transition: 0.3s all; }

@@ -19,6 +19,14 @@ body {
     }
 }
 
+// use this to create a link target that will be offset from the page, so that it won't be behind the header
+div.target-with-offset {
+    display: block;
+    position: relative;
+    top: -100px;
+    visibility: hidden;
+}
+
 h1,h2,h3,h4 {
     transition: 0.3s all;
 }
