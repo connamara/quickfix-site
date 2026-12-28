@@ -205,10 +205,10 @@ functionality provided with QuickFIX/n, followed by an example.
 <strong>Sample Config Files</strong>
 <ul>
 <li>
-<a href="#sample-initiator-config-file">Sample Initiator Config File</a>
+<a href="#sample-initiator-settings-file">Sample Initiator Config File</a>
 </li>
 <li>
-<a href="#sample-acceptor-config-file">Sample Acceptor Config File</a>
+<a href="#sample-acceptor-settings-file">Sample Acceptor Config File</a>
 </li>
 </ul>
 <h4 id='session'>Session</h4>
@@ -629,7 +629,7 @@ See DataDictionary for older transport versions (FIX.4.0-FIX.4.4) for additional
 <td class='valid'>
 <p>Valid XML data dictionary file. QuickFIX/N comes with the following defaults in the spec/fix directory:</p>
 <ul>
-<li>FIXT1.1.xml</li>
+<li>FIXT11.xml</li>
 <li>(that's the only one)</li>
 </ul>
 </td>
@@ -1369,7 +1369,7 @@ BeginString=FIX.4.2
 TargetCompID=INCA
 StartTime=12:30:00
 EndTime=21:30:00
-# overide default setting for RecconnectInterval
+# override default setting for ReconnectInterval
 ReconnectInterval=30
 HeartBtInt=30
 SocketConnectPort=6523
@@ -1417,7 +1417,7 @@ BeginString=FIX.4.2
 TargetCompID=TW
 StartTime=12:30:00
 EndTime=21:30:00
-# overide default setting for RecconnectInterval
+# override default setting for ReconnectInterval
 ReconnectInterval=30
 HeartBtInt=30
 SocketAcceptPort=6523

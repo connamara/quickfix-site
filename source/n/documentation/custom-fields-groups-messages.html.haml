@@ -33,9 +33,9 @@ language: n
         [Session]
         SenderCompID=CONNAMARA
         TargetCompID=CBOE
-        BeginString=FIX4.2
+        BeginString=FIX.4.2
         UseDataDictionary=Y
-        DataDictionary=./spec/FIX4.2.xml
+        DataDictionary=./spec/fix/FIX42.xml
 
     %p The XML-based document is fairly straightforward.
 
@@ -85,7 +85,7 @@ language: n
 
 
 
-    %h3 Customing Your Data Dictionary
+    %h3 Customizing Your Data Dictionary
 
     %h4 Adding Custom Fields to Existing Messages
     %p Many counterparties' customizations are limited to only adding custom fields to existing FIX messages.
