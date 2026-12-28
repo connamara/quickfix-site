@@ -140,9 +140,9 @@ We specify data dictionary for a session in the config file:
 <pre>[Session]
 SenderCompID=CONNAMARA
 TargetCompID=CBOE
-BeginString=FIX4.2
+BeginString=FIX.4.2
 UseDataDictionary=Y
-DataDictionary=./spec/FIX4.2.xml</pre>
+DataDictionary=./spec/fix/FIX42.xml</pre>
 <p>The XML-based document is fairly straightforward.</p>
 <p>A Data Dictionary defines all FIX <strong>Fields</strong>:</p>
 <pre>&lt;fields&gt;
@@ -176,7 +176,7 @@ within a Message:
     &lt;field name=&quot;MsgDirection&quot; required=&quot;N&quot;/&gt;
   &lt;/group&gt;
 &lt;/message&gt;</pre>
-<h3>Customing Your Data Dictionary</h3>
+<h3>Customizing Your Data Dictionary</h3>
 <h4>Adding Custom Fields to Existing Messages</h4>
 <p>Many counterparties' customizations are limited to only adding custom fields to existing FIX messages.</p>
 <h5>Create the field:</h5>

@@ -20,7 +20,7 @@ language: n
 
     %pre
       :escaped
-        var tcr = new QuickfiFix.FIX44.TradeCaptureReport();
+        var tcr = new QuickFix.FIX44.TradeCaptureReport();
         var sidesGrp1 = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
         sidesGrp1.Account = new Account("Silvio");
         sidesGrp1.OrderID = new OrderID("09011900");
@@ -34,7 +34,7 @@ language: n
         tcr.AddGroup(sidesGrp1);
         tcr.AddGroup(sidesGrp2);
 
-    %p We can create gorups inside of groups, too:
+    %p We can create groups inside of groups, too:
 
     %pre
       :escaped

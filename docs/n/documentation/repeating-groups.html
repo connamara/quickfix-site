@@ -127,7 +127,7 @@
 <p>QuickFIX/n creates and reads repeating groups in FIX messages.</p>
 <h3>Creating Groups</h3>
 <p>Creating groups is straightforward.  Instantiate the specific group class then add it to the message:</p>
-<pre>var tcr = new QuickfiFix.FIX44.TradeCaptureReport();
+<pre>var tcr = new QuickFix.FIX44.TradeCaptureReport();
 var sidesGrp1 = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
 sidesGrp1.Account = new Account(&quot;Silvio&quot;);
 sidesGrp1.OrderID = new OrderID(&quot;09011900&quot;);
@@ -140,7 +140,7 @@ sidesGrp2.Side = new Side(Side.BUY);
 
 tcr.AddGroup(sidesGrp1);
 tcr.AddGroup(sidesGrp2);</pre>
-<p>We can create gorups inside of groups, too:</p>
+<p>We can create groups inside of groups, too:</p>
 <pre>var tcr = new QuickFix.FIX44.TradeCaptureReport();
 var sidesGrp = new QuickFix.FIX44.TradeCaptureReport.NoSidesGroup();
 sidesGrp.Side = new Side(Side.BUY);

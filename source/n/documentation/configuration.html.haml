@@ -88,9 +88,9 @@ language: n
     %strong Sample Config Files
     %ul
       %li
-        =link_to 'Sample Initiator Config File', '#sample-initiator-config-file'
+        =link_to 'Sample Initiator Config File', '#sample-initiator-settings-file'
       %li
-        =link_to 'Sample Acceptor Config File', '#sample-acceptor-config-file'
+        =link_to 'Sample Acceptor Config File', '#sample-acceptor-settings-file'
 
 
 
@@ -422,7 +422,7 @@ language: n
         %td.valid
           %p Valid XML data dictionary file. QuickFIX/N comes with the following defaults in the spec/fix directory:
           %ul
-            %li FIXT1.1.xml
+            %li FIXT11.xml
             %li (that's the only one)
         %td.default -
       %tr
@@ -1011,7 +1011,7 @@ language: n
         TargetCompID=INCA
         StartTime=12:30:00
         EndTime=21:30:00
-        # overide default setting for RecconnectInterval
+        # override default setting for ReconnectInterval
         ReconnectInterval=30
         HeartBtInt=30
         SocketConnectPort=6523
@@ -1063,7 +1063,7 @@ language: n
         TargetCompID=TW
         StartTime=12:30:00
         EndTime=21:30:00
-        # overide default setting for RecconnectInterval
+        # override default setting for ReconnectInterval
         ReconnectInterval=30
         HeartBtInt=30
         SocketAcceptPort=6523

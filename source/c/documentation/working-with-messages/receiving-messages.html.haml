@@ -141,7 +141,7 @@ language: c++
         void fromApp( const FIX::Message& message, const FIX::SessionID& sessionID )
           throw( FIX::FieldNotFound&, FIX::IncorrectDataFormat&, FIX::IncorrectTagValue&, FIX::UnsupportedMessageType& )
         {
-          // retreive value into string with integer field ID
+          // retrieve value into string with integer field ID
           std::string value;
           value = message.getField(44);
 
@@ -149,7 +149,7 @@ language: c++
           FIX::FieldBase field(44, "");
           message.getField(field);
 
-          // retreive value with an enumeration, a little better
+          // retrieve value with an enumeration, a little better
           message.getField(FIX::FIELD::Price);
         }
 
